@@ -627,6 +627,109 @@ h1, h2 { text-wrap: balance; }
   }
 }
 
+/* Premium motion polish: changes only interaction states and transform/opacity. */
+@media (hover: hover) and (min-width: 768px) {
+  .section-heading h2,
+  .about-statement h2,
+  .toolkit-heading h2,
+  .contact-heading h2,
+  .service-details-title h3,
+  .footer-brand {
+    transition: color .4s ease, transform .4s ease;
+  }
+
+  .section-heading:hover h2,
+  .about-statement:hover h2,
+  .toolkit-heading:hover h2,
+  .contact-heading:hover h2,
+  .service-details-panel:hover .service-details-title h3 {
+    transform: translateY(-1px);
+  }
+
+  .section-heading:hover h2 em,
+  .about-statement:hover h2 span,
+  .toolkit-heading:hover h2 em,
+  .contact-heading:hover h2 em,
+  .service-details-panel:hover .service-details-title h3 {
+    color: var(--accent);
+  }
+
+  .section-heading:hover .section-copy,
+  .about-statement:hover .about-biography p,
+  .toolkit-heading:hover > p:last-child,
+  .contact-heading:hover > p:last-child,
+  .contact-form-heading:hover > p:last-child {
+    filter: brightness(1.08);
+  }
+
+  .about-professional-cards article,
+  .portfolio-flow-card,
+  .service-navigation-row,
+  .toolkit-grid article,
+  .contact-action-card,
+  .contact-service-card,
+  .service-preview-card {
+    transition: transform .4s ease, border-color .4s ease, background-color .4s ease, box-shadow .4s ease;
+  }
+
+  .about-professional-cards article:hover,
+  .service-navigation-row:hover,
+  .contact-service-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(217, 118, 82, .72);
+  }
+
+  .about-professional-cards article:hover,
+  .toolkit-grid article:hover,
+  .contact-service-card:hover {
+    background-color: rgba(255, 255, 255, .085);
+  }
+
+  .portfolio-flow-card:hover,
+  .contact-action-card:hover,
+  .service-preview-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .about-professional-cards article:hover svg,
+  .contact-action-card:hover svg,
+  .contact-service-card:hover .contact-service-card-icon,
+  .service-navigation-row:hover .service-navigation-icon,
+  .toolkit-grid article:hover .tool-logo {
+    transform: scale(1.05);
+  }
+
+  .about-professional-cards article svg,
+  .contact-action-card svg,
+  .contact-service-card-icon,
+  .service-navigation-icon,
+  .tool-logo {
+    transition: transform .4s ease, color .4s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-heading h2,
+  .about-statement h2,
+  .toolkit-heading h2,
+  .contact-heading h2,
+  .service-details-title h3,
+  .about-professional-cards article,
+  .portfolio-flow-card,
+  .service-navigation-row,
+  .toolkit-grid article,
+  .contact-action-card,
+  .contact-service-card,
+  .service-preview-card,
+  .about-professional-cards article svg,
+  .contact-action-card svg,
+  .contact-service-card-icon,
+  .service-navigation-icon,
+  .tool-logo {
+    transition-duration: .01ms !important;
+  }
+}
+
 @media (max-width: 767px) {
   .about-upper-layout {
     display: block;
@@ -4979,5 +5082,22 @@ h2,
   .contact-links a {
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
+  }
+}
+
+/* Keep the interaction polish last in the cascade without changing resting layout. */
+@media (hover: hover) and (min-width: 768px) {
+  .about-professional-cards article:hover,
+  .service-navigation-row:hover,
+  .contact-service-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(217, 118, 82, .72);
+  }
+
+  .section-heading:hover h2,
+  .about-statement:hover h2,
+  .toolkit-heading:hover h2,
+  .contact-heading:hover h2 {
+    transform: translateY(-1px);
   }
 }
