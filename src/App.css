@@ -1262,6 +1262,50 @@ h1, h2 { text-wrap: balance; }
   }
 }
 
+/* Category filters use one original card per project; only All Works flows with clones. */
+.portfolio-flow-stage.is-static {
+  min-height: 0;
+  padding: 18px 0 8px;
+  overflow: visible;
+  cursor: default;
+  touch-action: auto;
+}
+
+.portfolio-flow-track.is-static {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 370px));
+  justify-content: center;
+  gap: 20px;
+  transform: none !important;
+}
+
+.portfolio-flow-track.is-static .portfolio-flow-card {
+  width: 100%;
+  min-width: 0;
+}
+
+.portfolio-slider.is-static .portfolio-controls,
+.portfolio-slider.is-static .portfolio-hint {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .portfolio-flow-stage.is-static {
+    padding-top: 16px;
+    padding-bottom: 6px;
+  }
+
+  .portfolio-flow-track.is-static {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .portfolio-flow-track.is-static .portfolio-flow-card {
+    border-radius: 18px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .about-profile-frame,
   .about-profile-frame img,
