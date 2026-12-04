@@ -708,6 +708,148 @@ h1, h2 { text-wrap: balance; }
   }
 }
 
+/* Restrained ambient motion on existing elements only. */
+@keyframes amalki-heading-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -2px, 0); }
+}
+
+@keyframes amalki-text-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .88; }
+}
+
+@keyframes amalki-profile-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.018); }
+}
+
+@keyframes amalki-card-breathe {
+  0%, 100% { box-shadow: inset 0 1px 0 var(--glass-highlight), 0 8px 32px rgba(0, 0, 0, .15); }
+  50% { box-shadow: inset 0 1px 0 rgba(245, 243, 240, .08), 0 10px 34px rgba(33, 16, 37, .2); }
+}
+
+@keyframes amalki-tag-wave {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1px); }
+}
+
+.section-heading h2,
+.toolkit-heading h2,
+.contact-heading h2,
+.about-statement h2 {
+  animation: amalki-heading-float 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.section-heading .section-copy,
+.toolkit-heading > p:last-child,
+.contact-heading > p:last-child,
+.about-biography p,
+.about-philosophy blockquote {
+  animation: amalki-text-breathe 7s ease-in-out infinite;
+}
+
+.about-profile-frame img {
+  animation: amalki-profile-breathe 10s ease-in-out infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.about-lower-layout .about-professional-cards article,
+.service-navigation-row,
+.toolkit-grid article,
+.contact-action-card,
+.contact-service-card {
+  animation: amalki-card-breathe 8s ease-in-out infinite;
+  will-change: box-shadow;
+}
+
+.about-lower-layout .about-professional-cards article:nth-child(2),
+.service-navigation-row:nth-child(2),
+.toolkit-grid article:nth-child(2),
+.contact-action-card:nth-child(2),
+.contact-service-card:nth-child(2) { animation-delay: -2s; }
+
+.about-lower-layout .about-professional-cards article:nth-child(3),
+.service-navigation-row:nth-child(3),
+.toolkit-grid article:nth-child(3),
+.contact-action-card:nth-child(3),
+.contact-service-card:nth-child(3) { animation-delay: -4s; }
+
+.about-approach > div span {
+  animation: amalki-tag-wave 6s ease-in-out infinite;
+}
+
+.about-approach > div span:nth-child(2) { animation-delay: -.8s; }
+.about-approach > div span:nth-child(3) { animation-delay: -1.6s; }
+.about-approach > div span:nth-child(4) { animation-delay: -2.4s; }
+.about-approach > div span:nth-child(5) { animation-delay: -3.2s; }
+
+.toolkit-grid article .tool-logo {
+  animation: amalki-tag-wave 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.toolkit-grid article:nth-child(2) .tool-logo { animation-delay: -2s; }
+.toolkit-grid article:nth-child(3) .tool-logo { animation-delay: -4s; }
+
+@media (hover: hover) {
+  .about-lower-layout .about-professional-cards article:hover,
+  .service-navigation-row:hover,
+  .toolkit-grid article:hover,
+  .contact-action-card:hover,
+  .contact-service-card:hover,
+  .about-approach > div span:hover,
+  .toolkit-grid article:hover .tool-logo {
+    animation-play-state: paused;
+  }
+}
+
+@media (max-width: 767px) {
+  .section-heading h2,
+  .toolkit-heading h2,
+  .contact-heading h2,
+  .about-statement h2 {
+    animation-duration: 8s;
+  }
+
+  .about-profile-frame img {
+    animation-duration: 12s;
+  }
+
+  .about-lower-layout .about-professional-cards article,
+  .service-navigation-row,
+  .toolkit-grid article,
+  .contact-action-card,
+  .contact-service-card {
+    animation-duration: 10s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-heading h2,
+  .toolkit-heading h2,
+  .contact-heading h2,
+  .about-statement h2,
+  .section-heading .section-copy,
+  .toolkit-heading > p:last-child,
+  .contact-heading > p:last-child,
+  .about-biography p,
+  .about-philosophy blockquote,
+  .about-profile-frame img,
+  .about-lower-layout .about-professional-cards article,
+  .service-navigation-row,
+  .toolkit-grid article,
+  .contact-action-card,
+  .contact-service-card,
+  .about-approach > div span,
+  .toolkit-grid article .tool-logo {
+    animation: none !important;
+    will-change: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .section-heading h2,
   .about-statement h2,
