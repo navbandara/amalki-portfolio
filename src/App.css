@@ -2635,6 +2635,31 @@ h1, h2 { text-wrap: balance; }
     padding-right: 16px;
     padding-left: 16px;
   }
+
+  main,
+  .section-shell,
+  .footer,
+  .portfolio-cover,
+  .portfolio-cover-layout,
+  .portfolio-cover-copy,
+  .portfolio-cover-panels,
+  .about-grid,
+  .section-heading,
+  .service-showcase,
+  .toolkit-grid,
+  .contact-layout {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .portfolio-filter-row {
+    max-width: 100%;
+  }
+
+  .portfolio-flow-stage,
+  .portfolio-flow-stage.is-static {
+    max-width: 100%;
+  }
 }
 
 /* Selected Works uses the shared gallery boundary on desktop; mobile remains centred. */
