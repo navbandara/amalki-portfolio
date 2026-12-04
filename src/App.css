@@ -565,6 +565,99 @@ h1, h2 { text-wrap: balance; }
   .art-modal { width: 100%; }
 }
 
+/* About Me desktop balance: upper editorial pair, then full-width professional details. */
+.about-upper-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .3fr) minmax(0, .7fr);
+  gap: clamp(40px, 3.5vw, 48px);
+  align-items: center;
+}
+
+.about-upper-layout .about-profile {
+  width: 100%;
+  max-width: 380px;
+  margin: 0;
+}
+
+.about-upper-layout .about-statement {
+  min-width: 0;
+  margin: 0;
+}
+
+.about-lower-layout {
+  display: grid;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.about-lower-layout .about-professional-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+.about-lower-layout .about-professional-cards article {
+  min-height: 104px;
+  margin: 0;
+}
+
+.about-lower-layout .about-approach,
+.about-lower-layout .about-cta {
+  margin: 0 auto;
+}
+
+.about-lower-layout .about-approach {
+  width: 100%;
+  text-align: center;
+}
+
+.about-lower-layout .about-approach > div {
+  justify-content: center;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .about-upper-layout {
+    grid-template-columns: minmax(220px, .34fr) minmax(0, .66fr);
+    gap: 32px;
+  }
+
+  .about-lower-layout {
+    margin-top: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .about-upper-layout {
+    display: block;
+  }
+
+  .about-upper-layout .about-profile,
+  .about-upper-layout .about-statement {
+    max-width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .about-upper-layout .about-statement {
+    margin-top: 28px;
+  }
+
+  .about-lower-layout {
+    margin-top: 28px;
+  }
+
+  .about-lower-layout .about-professional-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .about-lower-layout .about-professional-cards article {
+    min-height: 104px;
+    padding: 14px 8px;
+  }
+}
+
 @media (max-width: 480px) {
   .site-nav { top: max(10px, env(safe-area-inset-top)); width: calc(100% - 24px); padding-left: 16px; }
   .section-shell, .footer { width: calc(100% - 32px); }
