@@ -4871,4 +4871,20 @@ h2,
     padding-right: 16px;
     padding-left: 16px;
   }
+
+  /* Keep the mobile glass treatment light enough for scrolling devices. */
+  .site-nav,
+  .mobile-nav,
+  .portfolio-cover-contact-links a,
+  .about-profile-frame,
+  .about-philosophy,
+  .about-professional-cards article,
+  .service-row,
+  .toolkit-grid article,
+  .contact-enquiry-form,
+  .contact-card,
+  .contact-links a {
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
 }
