@@ -27,7 +27,6 @@ function Background() {
   useEffect(() => {
     const video = videoRef.current
     if (!video) return undefined
-    let idleHandle
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     let availableTravel = 0
     let frame = 0
@@ -54,13 +53,6 @@ function Background() {
       if (shouldPause) video.pause()
       else video.play().catch(() => {})
     }
-    const startVideo = () => {
-      if (!video.src) {
-        video.src = video.dataset.src
-        video.load()
-      }
-      syncPlayback()
-    }
     const handleVisibility = () => { hidden = document.hidden; syncPlayback() }
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; syncPlayback() }, { threshold: 0 })
     const handleMotionPreference = () => { syncPlayback(); updatePosition() }
@@ -71,11 +63,8 @@ function Background() {
     reducedMotion.addEventListener('change', handleMotionPreference)
     observer.observe(video)
     updateTravel()
-    const runWhenIdle = window.requestIdleCallback || ((callback) => window.setTimeout(callback, 0))
-    idleHandle = runWhenIdle(startVideo, { timeout: 1500 })
+    syncPlayback()
     return () => {
-      if (window.cancelIdleCallback && idleHandle) window.cancelIdleCallback(idleHandle)
-      else if (idleHandle) window.clearTimeout(idleHandle)
       if (frame) window.cancelAnimationFrame(frame)
       video.removeEventListener('loadedmetadata', updateTravel)
       window.removeEventListener('resize', updateTravel)
@@ -86,7 +75,7 @@ function Background() {
     }
   }, [])
 
-  return <><div className="background-video-layer" aria-hidden="true"><video ref={videoRef} className="background-video" data-src="/videos/portfolio-background.mp4" autoPlay loop muted playsInline preload="none" /><div className="background-video-overlay" /></div><div className="ambient" aria-hidden="true"><div className="ambient-orb ambient-orb-one" /><div className="ambient-orb ambient-orb-two" /><div className="ambient-grid" /></div></>
+  return <><div className="background-video-layer" aria-hidden="true"><video ref={videoRef} className="background-video" src="/videos/portfolio-background.mp4" poster="/images/portfolio-poster.svg" autoPlay loop muted playsInline preload="none" /><div className="background-video-overlay" /></div><div className="ambient" aria-hidden="true"><div className="ambient-orb ambient-orb-one" /><div className="ambient-orb ambient-orb-two" /><div className="ambient-grid" /></div></>
 }
 function Navbar({ active }) { const [open, setOpen] = useState(false); return <header className={`site-nav ${open ? 'is-open' : ''}`}><a className="brand-lockup" href="#home" aria-label="AMALKI home"><img src="/images/logo.png" alt="AMALKI" decoding="async" /></a><nav className="desktop-nav" aria-label="Primary navigation">{navItems.map(([label, id]) => <a key={id} className={active === id ? 'active' : ''} href={`#${id}`}>{label}</a>)}</nav><a className="nav-cta" href="#contact">Let's connect <ArrowUpRight size={15} /></a><button className="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>{open && <nav className="mobile-nav" aria-label="Mobile navigation">{navItems.map(([label, id]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}<ArrowUpRight size={15} /></a>)}</nav>}</header> }
 function SectionHeading({ eyebrow, title, copy }) { return <div className="section-heading reveal"><p className="eyebrow">{eyebrow}</p><h2>{title}</h2>{copy && <p className="section-copy">{copy}</p>}</div> }
