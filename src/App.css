@@ -2953,6 +2953,10 @@ h1, h2 { text-wrap: balance; }
   margin-left: auto;
 }
 
+.service-details-previews:empty {
+  display: none;
+}
+
 @media (max-width: 767px) {
   .work-section .section-heading,
   .services-section .section-heading {

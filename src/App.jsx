@@ -1,21 +1,21 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, BookOpen, BriefcaseBusiness, Check, Eye, Fingerprint, GraduationCap, LayoutTemplate as Layers, LockKeyhole, Mail, MapPin, Menu, Palette, PenLine, PenTool, Phone, UserRound, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, BookOpen, BriefcaseBusiness, Check, Eye, GraduationCap, LayoutTemplate as Layers, LockKeyhole, Mail, MapPin, Menu, Palette, PenLine, PenTool, Phone, Share2, UserRound, X } from 'lucide-react'
 import projects from './data/projects.json'
 import './App.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const navItems = [['Home', 'home'], ['About', 'about'], ['Work', 'work'], ['Services', 'services'], ['Toolkit', 'toolkit'], ['Contact', 'contact']]
-const serviceItems = [['Digital Illustrations', 'Transforming imagination into expressive and captivating visual experiences through artistic detail, colour and creative composition.', Palette, ['/images/projects/naga-queen.webp', '/images/projects/moon-goddess.webp']], ['Character Illustrations', 'Creating distinctive characters filled with personality, emotion, depth and visual storytelling.', PenTool, ['/images/projects/warrior-queen.webp', '/images/projects/red-haired-girl.webp']], ["Children's Book Illustrations", 'Bringing magical stories to life through imaginative characters and enchanting illustrations for young readers.', BookOpen, ['/images/projects/the-secret-library.webp', '/images/projects/little-girl.webp']], ['Poster Designs', 'Creating eye-catching posters through bold typography, thoughtful composition and impactful visual communication.', Layers, ['/images/projects/beauty-lives-in-the-details.webp', '/images/projects/sandakada-pahana.webp']], ['Logo Designs', 'Crafting distinctive and memorable logos that communicate brand personality and establish a strong visual identity.', Fingerprint, ['/images/logo.png']]]
+const serviceItems = [['Digital Illustrations', 'Transforming imagination into expressive and captivating visual experiences through artistic detail, colour and creative composition.', Palette, ['/images/projects/naga-queen.webp', '/images/projects/moon-goddess.webp']], ['Character Illustrations', 'Creating distinctive characters filled with personality, emotion, depth and visual storytelling.', PenTool, ['/images/projects/warrior-queen.webp', '/images/projects/red-haired-girl.webp']], ["Children's Book Illustrations", 'Bringing magical stories to life through imaginative characters and enchanting illustrations for young readers.', BookOpen, ['/images/projects/the-secret-library.webp', '/images/projects/little-girl.webp']], ['Poster Designs', 'Creating eye-catching posters through bold typography, thoughtful composition and impactful visual communication.', Layers, ['/images/projects/beauty-lives-in-the-details.webp', '/images/projects/sandakada-pahana.webp']], ['Social Media Post Design', 'Creative and visually engaging social media designs tailored to your brand, helping you communicate effectively and stand out across digital platforms.', Share2, []]]
 const posterServicePreviews = projects.filter((project) => project.category === 'Poster Design').map(({ title, image }) => ({ title, image }))
 const servicePreviewMap = {
   'Digital Illustrations': [{ title: 'Gara Yakinni', image: '/images/projects/naga-queen.webp' }, { title: 'Moon Goddess', image: '/images/projects/moon-goddess.webp' }],
   'Character Illustrations': [{ title: 'Silver-Haired Elf', image: '/images/projects/silver-haired-elf.webp' }, { title: 'Gara Yakinni', image: '/images/projects/naga-queen.webp' }, { title: 'Mermaid Queen', image: '/images/projects/mermaid-queen.webp' }, { title: 'Warrior Queen', image: '/images/projects/warrior-queen.webp' }, { title: 'Red-Haired Girl', image: '/images/projects/red-haired-girl.webp' }],
   "Children's Book Illustrations": [{ title: 'The Secret Library', image: '/images/projects/the-secret-library.webp' }, { title: 'Little Girl', image: '/images/projects/little-girl.webp' }],
   'Poster Designs': posterServicePreviews,
-  'Logo Designs': [{ title: 'AMALKI Wordmark', image: '/images/logo.png' }]
+  'Social Media Post Design': []
 }
 const categories = ['All Works', 'Graphic Design', 'Editorial Design', 'Digital Illustration', 'Character Design', 'Cultural Art', 'Storybook Illustration']
 const categoryFor = (project) => { if (project.title === 'Sandakada Pahana' || project.title.includes('Lotus Tower')) return 'Editorial Design'; if (['Gara Yaka', 'Gara Yakinni', 'Hibiscus'].includes(project.title)) return 'Cultural Art'; if (project.title === 'The Secret Library' || project.title === 'Little Girl') return 'Storybook Illustration'; if (project.category === 'Poster Design' || project.category === 'Photo Manipulation') return 'Graphic Design'; return project.category }
@@ -163,7 +163,7 @@ function WhatsAppMark({ size = 18 }) { return <svg className="whatsapp-mark" wid
 function ContactSection() {
   const [form, setForm] = useState({ name: '', email: '', services: [], details: '' })
   const [formError, setFormError] = useState('')
-  const serviceOptions = [['Digital Illustrations', Palette], ['Character Illustrations', PenTool], ["Children's Book Illustrations", BookOpen], ['Poster Designs', Layers], ['Logo Designs', Fingerprint], ['Other Creative Projects', Layers]]
+  const serviceOptions = [['Digital Illustrations', Palette], ['Character Illustrations', PenTool], ["Children's Book Illustrations", BookOpen], ['Poster Designs', Layers], ['Social Media Post Design', Share2], ['Other Creative Projects', Layers]]
   const updateField = (event) => { const { name, value } = event.target; setForm((current) => ({ ...current, [name]: value })); if (formError) setFormError('') }
   const toggleService = (service) => { setForm((current) => ({ ...current, services: current.services.includes(service) ? current.services.filter((item) => item !== service) : [...current.services, service] })); if (formError) setFormError('') }
   const submitEnquiry = (event) => {
