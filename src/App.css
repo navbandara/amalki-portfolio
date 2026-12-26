@@ -8022,3 +8022,201 @@ body .footer-contact-links .whatsapp-mark {
   color: #fff;
   fill: #fff;
 }
+
+/* Five focused enhancements: reflections, route motion, lightbox controls, ambience and palettes. */
+.page-transition {
+  animation: page-transition-in .24s ease both;
+}
+
+@keyframes page-transition-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.button,
+.nav-cta,
+.portfolio-page-filter button,
+.service-detail-back,
+.artwork-lightbox-close,
+.artwork-lightbox-nav,
+.footer-contact-links a {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.button:not(.contact-submit)::after,
+.nav-cta::after,
+.portfolio-page-filter button::after,
+.service-detail-back::after,
+.artwork-lightbox-close::after,
+.artwork-lightbox-nav::after,
+.footer-contact-links a::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 22%, rgba(245, 243, 240, .16) 48%, transparent 70%);
+  opacity: 0;
+  transform: translateX(-35%);
+  transition: opacity .24s ease, transform .24s ease;
+}
+
+.button:not(.contact-submit):hover::after,
+.button:not(.contact-submit):focus-visible::after,
+.nav-cta:hover::after,
+.nav-cta:focus-visible::after,
+.portfolio-page-filter button:hover::after,
+.portfolio-page-filter button:focus-visible::after,
+.service-detail-back:hover::after,
+.service-detail-back:focus-visible::after,
+.artwork-lightbox-close:hover::after,
+.artwork-lightbox-close:focus-visible::after,
+.artwork-lightbox-nav:hover::after,
+.artwork-lightbox-nav:focus-visible::after,
+.footer-contact-links a:hover::after,
+.footer-contact-links a:focus-visible::after {
+  opacity: 1;
+  transform: translateX(35%);
+}
+
+.button > *,
+.nav-cta > *,
+.portfolio-page-filter button > *,
+.service-detail-back > *,
+.artwork-lightbox-close > *,
+.artwork-lightbox-nav > *,
+.footer-contact-links a > * {
+  position: relative;
+  z-index: 1;
+}
+
+.home-page .portfolio-cover {
+  background: radial-gradient(circle at 62% 42%, rgba(104, 80, 173, .09), transparent 35%);
+}
+
+.about-profile-frame::before {
+  position: absolute;
+  z-index: 0;
+  inset: -10%;
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(217, 118, 82, .12), transparent 68%);
+  filter: blur(18px);
+}
+
+.artwork-lightbox-backdrop::before {
+  position: absolute;
+  inset: 8% 18%;
+  content: '';
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(104, 80, 173, .16), transparent 68%);
+}
+
+.artwork-lightbox-nav {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  color: var(--text);
+  background: rgba(33, 16, 37, .78);
+  transform: translateY(-50%);
+  transition: border-color .24s ease, color .24s ease, background .24s ease;
+}
+
+.artwork-lightbox-nav:hover,
+.artwork-lightbox-nav:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(107, 7, 51, .72);
+}
+
+.artwork-lightbox-nav-prev { left: 14px; }
+.artwork-lightbox-nav-next { right: 14px; }
+.artwork-lightbox-media { touch-action: none; cursor: zoom-in; }
+.artwork-lightbox-media.is-zoomed { cursor: grab; }
+.artwork-lightbox-media.is-zoomed:active { cursor: grabbing; }
+.artwork-lightbox-media img { will-change: transform; transition: transform .2s ease; }
+
+.artwork-lightbox-palette {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.artwork-lightbox-palette h3 {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: var(--type-caption);
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.artwork-lightbox-swatches {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.artwork-lightbox-swatch {
+  display: flex;
+  min-width: 0;
+  min-height: 54px;
+  align-items: end;
+  justify-content: center;
+  padding: 5px;
+  overflow: hidden;
+  border: 1px solid rgba(245, 243, 240, .2);
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--swatch-color);
+  box-shadow: inset 0 1px 0 rgba(245, 243, 240, .12);
+}
+
+.artwork-lightbox-swatch small {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 10px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 3px rgba(33, 16, 37, .9);
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .artwork-lightbox-nav {
+    top: 34%;
+    width: 34px;
+    height: 34px;
+  }
+
+  .artwork-lightbox-nav-prev { left: 8px; }
+  .artwork-lightbox-nav-next { right: 8px; }
+  .artwork-lightbox-palette { margin-top: 18px; padding-top: 14px; }
+  .artwork-lightbox-swatch { min-height: 46px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition,
+  .button::after,
+  .nav-cta::after,
+  .portfolio-page-filter button::after,
+  .service-detail-back::after,
+  .artwork-lightbox-close::after,
+  .artwork-lightbox-nav::after,
+  .footer-contact-links a::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
