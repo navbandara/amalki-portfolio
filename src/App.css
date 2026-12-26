@@ -5894,6 +5894,68 @@ h2,
   }
 }
 
+/* Homepage editorial refinement. */
+.home-page .portfolio-cover { padding-top: clamp(92px, 8vw, 122px); padding-bottom: clamp(24px, 4vw, 44px); }
+.home-page .portfolio-cover-layout { gap: clamp(28px, 4vw, 56px); }
+.home-page .portfolio-cover-panels { height: clamp(360px, 48vw, 570px); }
+.home-page .home-introduction { padding: clamp(48px, 6vw, 72px) 0; border-top: 1px solid var(--line); }
+.home-page .home-introduction > .reveal { max-width: 760px; }
+.home-page .home-introduction h2 { margin: 0 auto 14px; font-size: clamp(2.15rem, 4.5vw, 3.75rem); }
+.home-page .home-introduction p { max-width: 620px; margin: 0 auto 22px; line-height: 1.7; }
+.home-page .home-services, .home-page .home-cta { padding: 52px 0 60px; }
+.home-page .home-services .section-heading { margin-bottom: 24px; }
+.home-page .home-service-grid { grid-template-columns: 1fr; gap: 0; overflow: visible; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; }
+.home-page .home-service-card { display: grid; min-height: 0; grid-template-columns: 28px minmax(0, 1fr) 20px; grid-template-rows: auto auto; column-gap: 16px; align-items: center; padding: 17px 8px; border-bottom: 1px solid var(--line); background: transparent; }
+.home-page .home-service-card:hover { background: rgba(104, 80, 173, .08); transform: none; }
+.home-page .home-service-number { display: none; }
+.home-page .home-service-card > svg:first-of-type { grid-column: 1; grid-row: 1 / span 2; margin: 0; color: var(--accent); }
+.home-page .home-service-card h3 { grid-column: 2; grid-row: 1; margin: 0; font-size: clamp(1.05rem, 2vw, 1.35rem); }
+.home-page .home-service-card p { grid-column: 2; grid-row: 2; margin: 4px 0 0; font-size: 15px; line-height: 1.45; }
+.home-page .home-service-card > svg:last-child { position: static; grid-column: 3; grid-row: 1 / span 2; color: var(--muted); transition: color .25s ease, transform .25s ease; }
+.home-page .home-service-card:hover > svg:last-child { color: var(--accent); transform: translate(3px, -3px); }
+.home-page .creative-philosophy, .home-page .creative-process { padding: 58px 0 68px; }
+.home-page .creative-principles { max-width: none; gap: 0; margin-top: 28px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.home-page .creative-principle { min-height: 0; padding: 20px 24px; border: 0; border-right: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; }
+.home-page .creative-principle:last-child { border-right: 0; }
+.home-page .creative-principle:hover { border-color: var(--line); background: rgba(104, 80, 173, .08); transform: none; }
+.home-page .creative-principle-index { display: none; }
+.home-page .creative-principle > svg { margin-bottom: 14px; }
+.home-page .creative-principle h3 { margin: 0 0 5px; }
+.home-page .creative-process { border-top: 1px solid var(--line); }
+.home-page .creative-process-track { gap: 16px; margin-top: 30px; }
+.home-page .creative-stage { padding: 0 10px; }
+.home-page .creative-stage p { max-width: 210px; }
+.home-page .home-cta { border-top: 1px solid var(--line); }
+.home-page .home-cta h2 { margin: 0 auto 18px; font-size: clamp(2rem, 4vw, 3.5rem); }
+.home-page .home-cta > .reveal { max-width: 800px; }
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .home-page .creative-philosophy, .home-page .creative-process { padding: 44px 0 52px; }
+  .home-page .creative-principles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-page .creative-principle { padding: 18px 16px; }
+  .home-page .creative-process-track { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  .home-page .creative-process-track::before { display: none; }
+}
+
+@media (max-width: 767px) {
+  .home-page .portfolio-cover { padding-top: 86px; padding-bottom: 24px; }
+  .home-page .portfolio-cover-panels { height: clamp(210px, 58vw, 300px); }
+  .home-page .home-introduction, .home-page .home-services, .home-page .home-cta { padding: 38px 0 46px; }
+  .home-page .home-introduction h2, .home-page .home-cta h2 { font-size: clamp(1.85rem, 8vw, 2.35rem); }
+  .home-page .creative-philosophy, .home-page .creative-process { padding: 42px 0 50px; }
+  .home-page .creative-principles { grid-template-columns: 1fr; margin-top: 22px; }
+  .home-page .creative-principle { padding: 17px 10px; border-right: 0; border-bottom: 1px solid var(--line); text-align: center; }
+  .home-page .creative-principle:last-child { border-bottom: 0; }
+  .home-page .creative-principle > svg { margin-bottom: 9px; }
+  .home-page .creative-process-track { margin-top: 24px; }
+  .home-page .home-service-card { grid-template-columns: 24px minmax(0, 1fr) 18px; column-gap: 11px; padding: 14px 2px; }
+  .home-page .home-service-card p { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page .home-service-card, .home-page .creative-principle { transition-duration: .01ms !important; }
+}
+
 /* Services editorial menu and dedicated detail views. */
 .services-page-intro { padding-top: 132px; padding-bottom: 28px; }
 .services-page-intro h1 { font-size: clamp(2.75rem, 6vw, 5rem); }
