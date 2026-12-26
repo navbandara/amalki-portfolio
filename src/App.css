@@ -7959,17 +7959,21 @@ h3 {
 
 /* Desktop hero heading scale: balanced against the four artwork panels. */
 @media (min-width: 1024px) and (max-width: 1279px) {
-  .portfolio-cover-copy h1 { font-size: 64px; }
+  .portfolio-cover-copy { min-width: 0; max-width: 100%; }
+  .portfolio-cover-copy h1 { max-width: 100%; font-size: clamp(36px, 3.2vw, 40px); white-space: nowrap; }
 }
 
 @media (min-width: 1280px) and (max-width: 1439px) {
-  .portfolio-cover-copy h1 { font-size: 76px; }
+  .portfolio-cover-copy { min-width: 0; max-width: 100%; }
+  .portfolio-cover-copy h1 { max-width: 100%; font-size: clamp(40px, 3.05vw, 44px); white-space: nowrap; }
 }
 
 @media (min-width: 1440px) and (max-width: 1919px) {
-  .portfolio-cover-copy h1 { font-size: 88px; }
+  .portfolio-cover-copy { min-width: 0; max-width: 100%; }
+  .portfolio-cover-copy h1 { max-width: 100%; font-size: clamp(44px, 3.33vw, 52px); white-space: nowrap; }
 }
 
 @media (min-width: 1920px) {
-  .portfolio-cover-copy h1 { font-size: 96px; }
+  .portfolio-cover-copy { min-width: 0; max-width: 100%; }
+  .portfolio-cover-copy h1 { max-width: 100%; font-size: clamp(52px, 2.9vw, 60px); white-space: nowrap; }
 }
