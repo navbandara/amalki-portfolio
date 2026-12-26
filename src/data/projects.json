@@ -206,5 +206,13 @@
     "description": "A cinematic digital painting celebrating Sri Lankan street culture through a classic red tuk-tuk, expressive brushwork and warm evening light.",
     "alt": "Streets of Ceylon cinematic digital painting of a red tuk-tuk in warm evening light.",
     "featured": false
+  },
+  {
+    "title": "REFLECT",
+    "category": "Poster Design",
+    "image": "/images/projects/reflect.webp",
+    "description": "A conceptual poster exploring the relationship between the human eye and the camera lens. Bold typography, monochromatic imagery, distressed textures and striking yellow accents create a powerful visual narrative about perception, reflection and visual storytelling.",
+    "alt": "REFLECT conceptual typography and photo manipulation poster exploring the human eye and camera lens with yellow accents.",
+    "featured": false
   }
 ]
