@@ -8169,3 +8169,42 @@ body .footer-contact-links .whatsapp-mark {
     transition: none !important;
   }
 }
+
+/* Artwork popup reliability: keep project information visible and controls inside the panel. */
+@media (min-width: 901px) {
+  .artwork-lightbox-info {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .artwork-lightbox-media {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+.artwork-lightbox-info {
+  position: relative;
+  z-index: 1;
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  color: var(--text);
+  transform: none;
+}
+
+.artwork-lightbox-info h2,
+.artwork-lightbox-info p {
+  visibility: visible;
+  opacity: 1;
+}
+
+@media (max-width: 599px) {
+  .artwork-lightbox-close {
+    position: absolute;
+    top: max(14px, env(safe-area-inset-top));
+    right: max(14px, env(safe-area-inset-right));
+    float: none;
+    margin: 0;
+  }
+}
