@@ -7398,3 +7398,39 @@ h2,
     transition-duration: .01ms !important;
   }
 }
+
+/* Contact page final balance and six-option service grid. */
+@media (min-width: 1024px) {
+  .contact-page-layout {
+    grid-template-columns: minmax(260px, .35fr) minmax(0, .65fr);
+    gap: clamp(36px, 4vw, 64px);
+    align-items: start;
+  }
+
+  .contact-page-intro {
+    padding-top: 0;
+  }
+}
+
+.contact-service-options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .contact-page-layout {
+    grid-template-columns: minmax(240px, .4fr) minmax(0, .6fr);
+    gap: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .contact-service-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .contact-service-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
