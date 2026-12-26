@@ -6615,6 +6615,74 @@ h2,
   }
 }
 
+/* About page professional approach content. */
+.about-page .about-intro-content .about-biography p + p {
+  margin-top: 16px !important;
+}
+
+.about-page .about-approach-minimal {
+  display: grid;
+  grid-template-columns: minmax(240px, .7fr) minmax(0, 1.3fr);
+  gap: clamp(40px, 8vw, 144px);
+  align-items: start;
+  padding-top: 48px;
+  padding-bottom: 48px;
+  border-top: 1px solid var(--line);
+}
+
+.about-page .about-approach-minimal-heading h2 {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: -.06em;
+  line-height: 1;
+}
+
+.about-page .about-approach-minimal-heading h2 em {
+  color: var(--accent);
+  font-style: normal;
+}
+
+.about-page .about-approach-minimal-copy {
+  display: grid;
+  max-width: 760px;
+  gap: 16px;
+}
+
+.about-page .about-approach-minimal-copy p {
+  margin: 0;
+  color: var(--secondary-text);
+  font-size: var(--type-body);
+  line-height: 1.65;
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .about-page .about-approach-minimal {
+    gap: 32px;
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .about-page .about-approach-minimal {
+    display: block;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .about-page .about-approach-minimal-heading {
+    margin-bottom: 18px;
+    text-align: center;
+  }
+
+  .about-page .about-approach-minimal-copy {
+    gap: 14px;
+  }
+}
+
 /* Homepage-only wide editorial composition. */
 @media (min-width: 1024px) {
   .home-page .section-shell {
