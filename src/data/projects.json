@@ -1,127 +1,127 @@
 [
   {
     "title": "Beauty Lives in the Details",
-    "category": "Poster Design",
+    "category": "poster-designs",
     "image": "/images/projects/beauty-lives-in-the-details.webp",
     "featured": true
   },
   {
     "title": "Gara Yakinni",
-    "category": "Digital Illustration",
+    "category": "character-illustrations",
     "image": "/images/projects/naga-queen.webp",
     "featured": true
   },
   {
     "title": "Gara Yaka",
-    "category": "Poster Design",
+    "category": "poster-designs",
     "image": "/images/projects/gara-yaka.webp",
     "featured": true
   },
   {
     "title": "Sandakada Pahana",
-    "category": "Editorial Design",
+    "category": "poster-designs",
     "image": "/images/projects/sandakada-pahana.webp",
     "featured": false
   },
   {
     "title": "Hibiscus",
-    "category": "Poster Design",
+    "category": "poster-designs",
     "image": "/images/projects/hibiscus.webp",
     "featured": true
   },
   {
     "title": "Scary",
-    "category": "Poster Design",
+    "category": "poster-designs",
     "image": "/images/projects/scary.webp",
     "featured": true
   },
   {
     "title": "Blueberry",
-    "category": "Poster Design",
+    "category": "poster-designs",
     "image": "/images/projects/blueberry.webp",
     "featured": false
   },
   {
     "title": "Sri Lanka — Lotus Tower",
-    "category": "Editorial Design",
+    "category": "poster-designs",
     "image": "/images/projects/sri-lanka-lotus-tower.webp",
     "featured": false
   },
   {
     "title": "Nissan GT-R",
-    "category": "Poster Design",
+    "category": "poster-designs",
     "image": "/images/projects/nissan-gt-r.webp",
     "featured": false
   },
   {
     "title": "Red-Haired Girl",
-    "category": "Character Design",
+    "category": "character-illustrations",
     "image": "/images/projects/red-haired-girl.webp",
     "featured": false
   },
   {
     "title": "Dreams Take Flight",
-    "category": "Photo Manipulation",
+    "category": "poster-designs",
     "image": "/images/projects/dreams-take-flight.webp",
     "featured": false
   },
   {
     "title": "Moon Goddess",
-    "category": "Digital Illustration",
+    "category": "character-illustrations",
     "image": "/images/projects/moon-goddess.webp",
     "featured": false
   },
   {
     "title": "Warrior Queen",
-    "category": "Character Design",
+    "category": "character-illustrations",
     "image": "/images/projects/warrior-queen.webp",
     "featured": false
   },
   {
     "title": "Sunflower Retreat",
-    "category": "Digital Illustration",
+    "category": "illustrations",
     "image": "/images/projects/sunflower-retreat.webp",
     "featured": false
   },
   {
     "title": "Mermaid Queen",
-    "category": "Digital Illustration",
+    "category": "character-illustrations",
     "image": "/images/projects/mermaid-queen.webp",
     "featured": false
   },
   {
     "title": "Little Girl",
-    "category": "Character Design",
+    "category": "childrens-book-illustrations",
     "image": "/images/projects/little-girl.webp",
     "featured": false
   },
   {
     "title": "Croissant",
-    "category": "Digital Illustration",
+    "category": "illustrations",
     "image": "/images/projects/croissant.webp",
     "featured": false
   },
   {
     "title": "Fire Hydrant",
-    "category": "Digital Illustration",
+    "category": "illustrations",
     "image": "/images/projects/fire-hydrant.webp",
     "featured": false
   },
   {
     "title": "Silver-Haired Elf",
-    "category": "Character Design",
+    "category": "character-illustrations",
     "image": "/images/projects/silver-haired-elf.webp",
     "featured": false
   },
   {
     "title": "The Secret Library",
-    "category": "Digital Illustration",
+    "category": "childrens-book-illustrations",
     "image": "/images/projects/the-secret-library.webp",
     "featured": true
   },
   {
     "title": "Golden Empress",
-    "category": "Character Design",
+    "category": "character-illustrations",
     "image": "/images/projects/golden-empress.webp",
     "description": "A fantasy character illustration combining royal elegance, ornamental details and warm atmospheric lighting.",
     "alt": "Golden Empress fantasy character illustration with royal elegance and warm atmospheric lighting.",
@@ -129,7 +129,7 @@
   },
   {
     "title": "Serenity Beneath",
-    "category": "Digital Illustration",
+    "category": "illustrations",
     "image": "/images/projects/serenity-beneath.webp",
     "description": "A peaceful aquatic composition featuring vibrant red fish, floating green leaves and soft reflections.",
     "alt": "Serenity Beneath aquatic illustration with red fish, floating green leaves and soft reflections.",
@@ -137,7 +137,7 @@
   },
   {
     "title": "Winter Blossom",
-    "category": "Character Design",
+    "category": "character-illustrations",
     "image": "/images/projects/winter-blossom.webp",
     "description": "A charming stylized character portrait featuring soft pastel colors, expressive eyes and cozy winter fashion.",
     "alt": "Winter Blossom stylized character portrait with pastel colors and cozy winter fashion.",
@@ -145,7 +145,7 @@
   },
   {
     "title": "Golden Hour",
-    "category": "Digital Illustration",
+    "category": "illustrations",
     "image": "/images/projects/golden-hour.webp",
     "description": "A softly rendered digital portrait exploring warm sunlight, delicate colors and a peaceful atmosphere.",
     "alt": "Golden Hour digital portrait with warm sunlight, delicate colors and a peaceful atmosphere.",
@@ -153,7 +153,7 @@
   },
   {
     "title": "Lost in Melody",
-    "category": "Digital Illustration",
+    "category": "illustrations",
     "image": "/images/projects/lost-in-melody.webp",
     "description": "A contemporary digital portrait capturing a quiet moment of musical escape through expressive lighting and realistic textures.",
     "alt": "Lost in Melody contemporary digital portrait with expressive lighting and realistic textures.",
@@ -161,7 +161,7 @@
   },
   {
     "title": "Peacock Enchantress",
-    "category": "Character Design",
+    "category": "character-illustrations",
     "image": "/images/projects/peacock-enchantress.webp",
     "description": "A fantasy character inspired by peacock motifs, luminous details, flowing hair and rich emerald tones.",
     "alt": "Peacock Enchantress fantasy character with peacock motifs, flowing hair and emerald tones.",
@@ -169,7 +169,7 @@
   },
   {
     "title": "Lavender Dreams",
-    "category": "Character Design",
+    "category": "character-illustrations",
     "image": "/images/projects/lavender-dreams.webp",
     "description": "An expressive stylized character portrait featuring lavender tones, floral elements and a dreamy atmosphere.",
     "alt": "Lavender Dreams stylized character portrait with lavender tones and floral elements.",
@@ -177,7 +177,7 @@
   },
   {
     "title": "A New Perspective",
-    "category": "Graphic Design",
+    "category": "poster-designs",
     "image": "/images/projects/a-new-perspective.webp",
     "description": "A conceptual poster combining expressive typography, refracted glass textures and a soft contemporary color palette.",
     "alt": "A New Perspective conceptual poster with expressive typography and refracted glass textures.",
@@ -185,7 +185,7 @@
   },
   {
     "title": "Whispers of the Forest",
-    "category": "Digital Illustration",
+    "category": "illustrations",
     "image": "/images/projects/whispers-of-the-forest.webp",
     "description": "An atmospheric nature illustration capturing a quiet moment surrounded by lush greenery and magical sunlight.",
     "alt": "Whispers of the Forest nature illustration surrounded by lush greenery and magical sunlight.",
@@ -193,7 +193,7 @@
   },
   {
     "title": "The Blue Window",
-    "category": "Digital Illustration",
+    "category": "illustrations",
     "image": "/images/projects/the-blue-window.webp",
     "description": "A painterly architectural illustration exploring vibrant color contrasts, floral details and everyday beauty.",
     "alt": "The Blue Window painterly architectural illustration with vibrant colors and floral details.",
@@ -201,7 +201,7 @@
   },
   {
     "title": "Streets of Ceylon",
-    "category": "Digital Illustration",
+    "category": "illustrations",
     "image": "/images/projects/streets-of-ceylon.webp",
     "description": "A cinematic digital painting celebrating Sri Lankan street culture through a classic red tuk-tuk, expressive brushwork and warm evening light.",
     "alt": "Streets of Ceylon cinematic digital painting of a red tuk-tuk in warm evening light.",
@@ -209,7 +209,7 @@
   },
   {
     "title": "REFLECT",
-    "category": "Poster Design",
+    "category": "poster-designs",
     "image": "/images/projects/reflect.webp",
     "description": "A conceptual poster exploring the relationship between the human eye and the camera lens. Bold typography, monochromatic imagery, distressed textures and striking yellow accents create a powerful visual narrative about perception, reflection and visual storytelling.",
     "alt": "REFLECT conceptual typography and photo manipulation poster exploring the human eye and camera lens with yellow accents.",
