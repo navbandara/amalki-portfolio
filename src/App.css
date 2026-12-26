@@ -7956,3 +7956,20 @@ h3 {
     font-size: .8125rem;
   }
 }
+
+/* Desktop hero heading scale: balanced against the four artwork panels. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .portfolio-cover-copy h1 { font-size: 64px; }
+}
+
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .portfolio-cover-copy h1 { font-size: 76px; }
+}
+
+@media (min-width: 1440px) and (max-width: 1919px) {
+  .portfolio-cover-copy h1 { font-size: 88px; }
+}
+
+@media (min-width: 1920px) {
+  .portfolio-cover-copy h1 { font-size: 96px; }
+}
