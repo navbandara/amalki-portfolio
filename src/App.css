@@ -6079,6 +6079,379 @@ h2,
   .artwork-lightbox-backdrop, .artwork-lightbox, .artwork-lightbox-media img, .artwork-lightbox-close { animation: none !important; transition-duration: .01ms !important; }
 }
 
+/* About page: bespoke editorial profile system. */
+.about-page .section-shell {
+  width: min(2200px, calc(100% - clamp(64px, 6vw, 128px)));
+}
+
+.about-profile-intro {
+  grid-template-columns: minmax(0, .4fr) minmax(0, .6fr);
+  gap: clamp(48px, 6vw, 112px);
+  padding-top: clamp(124px, 10vw, 168px);
+  padding-bottom: clamp(40px, 5vw, 64px);
+}
+
+.about-profile-column {
+  width: min(100%, 430px);
+  justify-self: start;
+}
+
+.about-profile-column .about-profile-frame {
+  border-color: rgba(104, 80, 173, .7);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(10, 7, 13, .28), inset 0 1px 0 var(--glass-highlight);
+}
+
+.about-profile-column .about-profile-frame img {
+  aspect-ratio: 1199 / 1312;
+  object-fit: cover;
+}
+
+.about-intro-content {
+  max-width: 900px;
+}
+
+.about-intro-content h1 {
+  font-size: clamp(3rem, 5.5vw, 5.8rem);
+  letter-spacing: -.075em;
+  line-height: .98;
+}
+
+.about-intro-content h1 em,
+.about-philosophy-copy h2 em,
+.about-specializations-heading h2 em,
+.about-toolkit-heading h2 em,
+.about-contact-cta h2 em {
+  color: var(--accent);
+  font-style: normal;
+}
+
+.about-designation {
+  margin-bottom: 22px;
+  letter-spacing: .01em;
+}
+
+.about-intro-content .about-biography {
+  max-width: 760px;
+}
+
+.about-professional-row {
+  margin-top: 28px;
+}
+
+.about-philosophy-section,
+.about-specializations-section,
+.about-toolkit-section {
+  width: min(2200px, calc(100% - clamp(64px, 6vw, 128px)));
+  padding-top: clamp(40px, 4vw, 56px);
+  padding-bottom: clamp(40px, 4vw, 56px);
+}
+
+.about-philosophy-section,
+.about-specializations-section,
+.about-toolkit-section {
+  border-top: 1px solid var(--line);
+}
+
+.about-philosophy-copy {
+  display: grid;
+  max-width: 1140px;
+  grid-template-columns: minmax(280px, .8fr) minmax(320px, 1fr);
+  column-gap: clamp(48px, 8vw, 160px);
+  align-items: end;
+}
+
+.about-section-kicker {
+  grid-column: 1 / -1;
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: var(--type-label);
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.about-philosophy-copy h2,
+.about-specializations-heading h2,
+.about-toolkit-heading h2,
+.about-contact-cta h2 {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: clamp(2.15rem, 4vw, 4.25rem);
+  font-weight: 500;
+  letter-spacing: -.065em;
+  line-height: .98;
+}
+
+.about-philosophy-copy blockquote {
+  grid-column: 2;
+  grid-row: 2;
+  max-width: 620px;
+  margin: 0 0 12px;
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 2vw, 1.8rem);
+  line-height: 1.35;
+  letter-spacing: -.025em;
+}
+
+.about-philosophy-copy > p:last-child {
+  grid-column: 2;
+  grid-row: 3;
+  max-width: 620px;
+  margin: 0;
+  color: var(--secondary-text);
+  font-size: var(--type-body);
+  line-height: 1.65;
+}
+
+.about-specializations-section {
+  display: grid;
+  grid-template-columns: minmax(260px, .7fr) minmax(0, 1.3fr);
+  gap: clamp(40px, 8vw, 160px);
+  align-items: start;
+}
+
+.about-specializations-heading {
+  position: sticky;
+  top: 120px;
+}
+
+.about-specialization-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  border-top: 1px solid var(--line);
+}
+
+.about-page .about-specialization-list > .about-specialization-link {
+  display: grid;
+  min-width: 0;
+  min-height: 84px;
+  grid-template-columns: 34px minmax(0, 1fr) 18px;
+  gap: 14px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  transition: color .3s ease, padding-left .3s ease, background .3s ease;
+}
+
+.about-page .about-specialization-link > span {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 4px;
+  color: inherit;
+}
+
+.about-page .about-specialization-link .about-specialization-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgba(217, 118, 82, .38);
+  border-radius: 50%;
+  color: var(--accent);
+}
+
+.about-page .about-specialization-link strong {
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-weight: 500;
+}
+
+.about-page .about-specialization-link small {
+  color: var(--secondary-text);
+  font-size: var(--type-caption);
+  line-height: 1.35;
+}
+
+.about-page .about-specialization-link > svg {
+  color: var(--muted);
+  transition: color .3s ease, transform .3s ease;
+}
+
+.about-page .about-specialization-link:hover,
+.about-page .about-specialization-link:focus-visible {
+  padding-left: 8px;
+  color: var(--accent);
+  background: rgba(104, 80, 173, .07);
+}
+
+.about-page .about-specialization-link:hover > svg,
+.about-page .about-specialization-link:focus-visible > svg {
+  color: var(--accent);
+  transform: translate(3px, -3px);
+}
+
+.about-toolkit-section {
+  grid-template-columns: minmax(260px, .7fr) minmax(0, 1.3fr);
+  gap: clamp(40px, 8vw, 160px);
+  align-items: center;
+}
+
+.about-toolkit-heading .about-section-kicker {
+  margin-bottom: 12px;
+}
+
+.about-toolkit-heading p:not(.about-section-kicker) {
+  display: none;
+}
+
+.about-toolkit-grid article {
+  min-height: 92px;
+  border-radius: 12px;
+}
+
+.about-contact-cta {
+  padding-top: clamp(40px, 4vw, 56px);
+  padding-bottom: clamp(56px, 6vw, 88px);
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.about-contact-cta > .reveal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.about-contact-cta h2 {
+  max-width: 780px;
+  text-align: left;
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .about-page .section-shell,
+  .about-philosophy-section,
+  .about-specializations-section,
+  .about-toolkit-section {
+    width: calc(100% - 48px);
+  }
+
+  .about-profile-intro {
+    gap: 36px;
+    padding-top: 132px;
+  }
+
+  .about-specializations-section,
+  .about-toolkit-section {
+    gap: 32px;
+  }
+
+  .about-page .about-specialization-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .about-page .section-shell,
+  .about-philosophy-section,
+  .about-specializations-section,
+  .about-toolkit-section {
+    width: calc(100% - 32px);
+  }
+
+  .about-profile-intro {
+    padding-top: 112px;
+    padding-bottom: 32px;
+  }
+
+  .about-profile-column {
+    width: min(240px, 70vw);
+    margin-bottom: 30px;
+  }
+
+  .about-intro-content h1 {
+    font-size: clamp(2.15rem, 10vw, 2.8rem);
+  }
+
+  .about-intro-content .about-biography {
+    text-align: left;
+  }
+
+  .about-philosophy-section,
+  .about-specializations-section,
+  .about-toolkit-section {
+    display: block;
+    padding-top: 32px;
+    padding-bottom: 40px;
+  }
+
+  .about-philosophy-copy {
+    display: block;
+  }
+
+  .about-philosophy-copy h2 {
+    margin-bottom: 18px;
+  }
+
+  .about-philosophy-copy blockquote {
+    margin-bottom: 14px;
+  }
+
+  .about-specializations-heading {
+    position: static;
+    margin-bottom: 22px;
+  }
+
+  .about-page .about-specialization-list {
+    grid-template-columns: 1fr;
+  }
+
+  .about-page .about-specialization-list > .about-specialization-link {
+    min-height: 72px;
+    grid-template-columns: 32px minmax(0, 1fr) 18px;
+    gap: 11px;
+  }
+
+  .about-page .about-specialization-link .about-specialization-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .about-toolkit-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 22px;
+  }
+
+  .about-toolkit-grid article {
+    min-height: 74px;
+    padding: 12px 14px;
+  }
+
+  .about-contact-cta {
+    padding-top: 36px;
+    padding-bottom: 56px;
+  }
+
+  .about-contact-cta > .reveal {
+    align-items: center;
+    flex-direction: column;
+  }
+
+  .about-contact-cta h2 {
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page .about-profile-column .about-profile-frame img,
+  .about-page .about-specialization-link,
+  .about-page .about-specialization-link > svg {
+    animation: none !important;
+    transition-duration: .01ms !important;
+  }
+}
+
 /* Homepage-only wide editorial composition. */
 @media (min-width: 1024px) {
   .home-page .section-shell {
