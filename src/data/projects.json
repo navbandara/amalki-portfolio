@@ -3,120 +3,140 @@
     "title": "Beauty Lives in the Details",
     "category": "poster-designs",
     "image": "/images/projects/beauty-lives-in-the-details.webp",
+    "description": "A refined poster study that turns close visual detail into the central idea. Carefully balanced typography, tonal contrast and an editorial composition create a polished presentation with a quiet, sophisticated atmosphere.",
     "featured": true
   },
   {
     "title": "Gara Yakinni",
     "category": "character-illustrations",
     "image": "/images/projects/naga-queen.webp",
+    "description": "A dramatic character portrait built around a commanding fantasy presence. Ornamental styling, expressive features and a deep atmospheric palette shape the composition, giving the figure a regal silhouette and strong visual personality.",
     "featured": true
   },
   {
     "title": "Gara Yaka",
     "category": "poster-designs",
     "image": "/images/projects/gara-yaka.webp",
+    "description": "A bold poster interpretation of a distinctive cultural subject, combining strong form, graphic contrast and an assertive composition. The design balances heritage-inspired character with contemporary visual impact and a memorable focal point.",
     "featured": true
   },
   {
     "title": "Sandakada Pahana",
     "category": "poster-designs",
     "image": "/images/projects/sandakada-pahana.webp",
+    "description": "A poster composition inspired by the ornamental rhythm of Sandakada Pahana. Layered pattern, carefully arranged detail and a restrained visual structure create a contemplative piece rooted in Sri Lankan artistic heritage.",
     "featured": false
   },
   {
     "title": "Hibiscus",
     "category": "poster-designs",
     "image": "/images/projects/hibiscus.webp",
+    "description": "A floral poster centered on the hibiscus bloom, using organic shapes and controlled composition to create visual focus. Rich color relationships and delicate detailing give the piece a graceful, decorative character.",
     "featured": true
   },
   {
     "title": "Scary",
     "category": "poster-designs",
     "image": "/images/projects/scary.webp",
+    "description": "A dark conceptual poster that uses unsettling imagery, dramatic contrast and concentrated composition to create tension. The visual treatment keeps the subject immediate while giving the piece a distinctive atmospheric and cinematic quality.",
     "featured": true
   },
   {
     "title": "Blueberry",
     "category": "poster-designs",
     "image": "/images/projects/blueberry.webp",
+    "description": "A playful poster study built around the blueberry as a simple visual subject. Rounded forms, fresh color and a clean arrangement create an approachable composition with a bright, contemporary graphic sensibility.",
     "featured": false
   },
   {
     "title": "Sri Lanka — Lotus Tower",
     "category": "poster-designs",
     "image": "/images/projects/sri-lanka-lotus-tower.webp",
+    "description": "A graphic poster celebrating the Lotus Tower through a focused architectural composition. Strong vertical structure, vivid color and deliberate framing turn a recognizable Sri Lankan landmark into an energetic visual statement.",
     "featured": false
   },
   {
     "title": "Nissan GT-R",
     "category": "poster-designs",
     "image": "/images/projects/nissan-gt-r.webp",
+    "description": "An automotive poster capturing the Nissan GT-R through a dynamic, performance-led composition. Sharp forms, directional energy and bold contrast emphasize the vehicle's sculpted presence while maintaining a polished editorial finish.",
     "featured": false
   },
   {
     "title": "Red-Haired Girl",
     "category": "character-illustrations",
     "image": "/images/projects/red-haired-girl.webp",
+    "description": "A stylized character portrait defined by vivid red hair, expressive features and a carefully composed gaze. Soft rendering and focused color contrast give the illustration a confident personality with an intimate, contemporary mood.",
     "featured": false
   },
   {
     "title": "Dreams Take Flight",
     "category": "poster-designs",
     "image": "/images/projects/dreams-take-flight.webp",
+    "description": "A conceptual poster about movement, aspiration and possibility. Airborne imagery, open visual space and a considered arrangement create a sense of lift, while the graphic treatment keeps the composition clear and purposeful.",
     "featured": false
   },
   {
     "title": "Moon Goddess",
     "category": "character-illustrations",
     "image": "/images/projects/moon-goddess.webp",
+    "description": "A fantasy character portrait shaped by lunar atmosphere and graceful styling. Cool tonal relationships, expressive features and ornamental detail create a serene, mysterious figure with a strong sense of mythic presence.",
     "featured": false
   },
   {
     "title": "Warrior Queen",
     "category": "character-illustrations",
     "image": "/images/projects/warrior-queen.webp",
+    "description": "A powerful fantasy character study portraying strength through posture, costume and expression. Structured forms, dramatic lighting and a commanding composition give the warrior queen a resilient presence and unmistakable visual authority.",
     "featured": false
   },
   {
     "title": "Sunflower Retreat",
     "category": "illustrations",
     "image": "/images/projects/sunflower-retreat.webp",
+    "description": "A warm illustrative scene centered on the calm presence of sunflowers. Gentle color, natural forms and an inviting composition create a peaceful retreat that feels bright, relaxed and grounded in everyday beauty.",
     "featured": false
   },
   {
     "title": "Mermaid Queen",
     "category": "character-illustrations",
     "image": "/images/projects/mermaid-queen.webp",
+    "description": "A fantasy character illustration presenting a mermaid queen with an elegant aquatic presence. Flowing forms, luminous color and expressive styling work together to create a graceful portrait with a rich underwater atmosphere.",
     "featured": false
   },
   {
     "title": "Little Girl",
     "category": "childrens-book-illustrations",
     "image": "/images/projects/little-girl.webp",
+    "description": "A gentle children's book illustration focused on the charm and curiosity of a young character. Soft shapes, approachable expression and a warm visual mood create a welcoming scene designed for storybook storytelling.",
     "featured": false
   },
   {
     "title": "Croissant",
     "category": "illustrations",
     "image": "/images/projects/croissant.webp",
+    "description": "A lighthearted illustration turning a croissant into a warm, tactile visual subject. Rounded contours, inviting tones and simple composition create an appealing piece that celebrates texture, comfort and everyday visual delight.",
     "featured": false
   },
   {
     "title": "Fire Hydrant",
     "category": "illustrations",
     "image": "/images/projects/fire-hydrant.webp",
+    "description": "A characterful illustration of an everyday fire hydrant, explored through clear shapes and playful visual emphasis. The composition gives an ordinary object personality while maintaining a clean, approachable and memorable graphic style.",
     "featured": false
   },
   {
     "title": "Silver-Haired Elf",
     "category": "character-illustrations",
     "image": "/images/projects/silver-haired-elf.webp",
+    "description": "A fantasy character portrait featuring silver hair, refined styling and an otherworldly mood. Delicate facial detail, cool tonal balance and elegant framing create a distinctive elf character with quiet visual presence.",
     "featured": false
   },
   {
     "title": "The Secret Library",
     "category": "childrens-book-illustrations",
     "image": "/images/projects/the-secret-library.webp",
+    "description": "A children's book illustration inviting viewers into a hidden world of books and imagination. Layered architectural detail, storybook atmosphere and carefully arranged visual clues create a sense of discovery and wonder.",
     "featured": true
   },
   {
