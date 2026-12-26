@@ -7977,3 +7977,48 @@ h3 {
   .portfolio-cover-copy { min-width: 0; max-width: 100%; }
   .portfolio-cover-copy h1 { max-width: 100%; font-size: clamp(52px, 2.9vw, 60px); white-space: nowrap; }
 }
+
+/* Final icon audit: shared Lucide alignment and reusable WhatsApp rendering. */
+body svg {
+  flex-shrink: 0;
+}
+
+body .whatsapp-mark {
+  display: block;
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  stroke: none;
+}
+
+body .portfolio-cover-contact-links .whatsapp-mark {
+  width: 17px;
+  height: 17px;
+  color: var(--accent);
+  fill: currentColor;
+}
+
+body .portfolio-cover-contact-links a:hover .whatsapp-mark,
+body .portfolio-cover-contact-links a:focus-visible .whatsapp-mark {
+  color: var(--text);
+}
+
+body .contact-action-icon .whatsapp-mark {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+}
+
+body .contact-submit .whatsapp-mark {
+  width: 18px;
+  height: 18px;
+  color: var(--bg);
+  fill: currentColor;
+}
+
+body .footer-contact-links .whatsapp-mark {
+  width: 16px;
+  height: 16px;
+  color: #fff;
+  fill: #fff;
+}
