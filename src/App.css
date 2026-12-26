@@ -7763,3 +7763,24 @@ h2,
     transition-duration: .01ms !important;
   }
 }
+
+@media (max-width: 599px) {
+  .home-page .creative-philosophy {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .home-page .creative-philosophy .section-heading,
+  .home-page .creative-philosophy .section-copy {
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    text-align: center;
+  }
+
+  .home-page .creative-philosophy .section-copy {
+    max-width: 640px;
+    margin-top: 12px;
+    line-height: 1.65;
+  }
+}
