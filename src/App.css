@@ -5978,7 +5978,7 @@ h2,
 
 /* Shared artwork lightbox for Portfolio and Services galleries. */
 .artwork-lightbox-backdrop { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; overflow-y: auto; padding: clamp(12px, 3vw, 40px); background: rgba(10, 7, 13, .86); -webkit-backdrop-filter: blur(16px) saturate(115%); backdrop-filter: blur(16px) saturate(115%); animation: artwork-lightbox-fade .22s ease both; }
-.artwork-lightbox { position: relative; display: grid; width: min(1180px, 100%); max-height: calc(100dvh - 80px); grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr); overflow: hidden; border: 1px solid var(--glass-border); border-radius: 18px; background: rgba(33, 16, 37, .94); box-shadow: 0 24px 80px rgba(0, 0, 0, .42), inset 0 1px 0 var(--glass-highlight); animation: artwork-lightbox-enter .28s cubic-bezier(.2, .65, .3, 1) both; }
+.artwork-lightbox { position: relative; display: grid; width: min(1180px, 100%); max-height: calc(100dvh - 80px); grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr); overflow: hidden; border: 1px solid var(--glass-border); border-radius: 18px; background: rgba(33, 16, 37, .94); box-shadow: 0 24px 80px rgba(0, 0, 0, .42), inset 0 1px 0 var(--glass-highlight); animation: artwork-lightbox-enter .28s cubic-bezier(.2, .65, .3, 1) both; }
 .artwork-lightbox-close { position: absolute; z-index: 2; top: 14px; right: 14px; display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--glass-border); border-radius: 50%; color: var(--text); background: rgba(33, 16, 37, .78); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition: border-color .25s ease, color .25s ease, background .25s ease, transform .25s ease; }
 .artwork-lightbox-close:hover, .artwork-lightbox-close:focus-visible { border-color: var(--accent); color: var(--accent); background: rgba(107, 7, 51, .45); transform: rotate(5deg); }
 .artwork-lightbox-media { display: grid; min-width: 0; min-height: 0; place-items: center; padding: 28px; background: rgba(10, 8, 13, .48); }
@@ -6001,8 +6001,8 @@ h2,
 
 @media (max-width: 599px) {
   .artwork-lightbox-backdrop { place-items: start center; padding: 10px; }
-  .artwork-lightbox { width: 100%; max-height: calc(100dvh - 20px); border-radius: 14px; }
-  .artwork-lightbox-close { top: 10px; right: 10px; width: 36px; height: 36px; }
+  .artwork-lightbox { width: 100%; max-height: calc(100dvh - 20px); overflow-x: hidden; overflow-y: auto; border-radius: 14px; }
+  .artwork-lightbox-close { position: sticky; top: max(10px, env(safe-area-inset-top)); z-index: 3; float: right; margin: max(10px, env(safe-area-inset-top)) 10px -46px 0; width: 36px; height: 36px; }
   .artwork-lightbox-media { max-height: none; padding: 14px 12px 12px; }
   .artwork-lightbox-media img { max-height: 58dvh; }
   .artwork-lightbox-info { max-height: none; padding: 20px 16px 24px; }
