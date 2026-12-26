@@ -627,6 +627,59 @@ h1, h2 { text-wrap: balance; }
   }
 }
 
+/* Global icon color audit: semantic colors only, with brand SVGs using currentColor. */
+.whatsapp-mark {
+  display: block;
+  fill: currentColor;
+  color: currentColor;
+}
+
+body .footer-contact-links a,
+body .footer-contact-links a:hover,
+body .footer-contact-links a:focus-visible,
+body .footer-contact-links a:active {
+  color: #fff;
+}
+
+body .footer-contact-links .whatsapp-mark {
+  fill: #fff;
+  color: #fff;
+}
+
+body .menu-toggle,
+body .mobile-nav a > svg,
+body .artwork-lightbox-close {
+  color: #fff;
+}
+
+body .nav-cta > svg,
+body .button-primary > svg,
+body .contact-submit > svg {
+  color: var(--bg);
+}
+
+body .services-menu-icon,
+body .home-page .home-service-card > svg:first-of-type,
+body .service-detail-empty > svg,
+body .contact-service-card-icon,
+body .contact-field-label svg,
+body .contact-action-icon {
+  color: var(--accent);
+}
+
+body .contact-form-fields label:focus-within .contact-field-label svg,
+body .contact-service-field:focus-within .contact-field-label svg,
+body .contact-action-card:hover .contact-action-icon,
+body .contact-action-card:focus-visible .contact-action-icon {
+  color: var(--accent);
+}
+
+body .artwork-lightbox-close:hover,
+body .artwork-lightbox-close:focus-visible,
+body .artwork-lightbox-close:active {
+  color: #fff;
+}
+
 /* Premium motion polish: changes only interaction states and transform/opacity. */
 @media (hover: hover) and (min-width: 768px) {
   .section-heading h2,
