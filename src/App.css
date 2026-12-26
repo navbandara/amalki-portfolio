@@ -2316,6 +2316,67 @@ main { min-height: 70vh; }
   .editorial-project-image img, .home-service-card, .editorial-project-view, .text-link, .services-page-nav button, .footer-contact-links a { transition-duration: .01ms !important; }
 }
 
+/* Final compact editorial audit pass. */
+:root {
+  --type-section: clamp(2rem, 3.5vw, 2.75rem);
+  --type-subheading: clamp(1.25rem, 2vw, 1.5rem);
+  --type-card: clamp(1.125rem, 1.5vw, 1.25rem);
+  --type-body: 16px;
+  --type-label: 12px;
+  --type-button: 15px;
+  --type-caption: 14px;
+}
+body { font-size: 16px; }
+.section-heading { display: block; max-width: 760px; margin: 0 auto 28px !important; text-align: center; }
+.section-heading h2 { font-size: var(--type-section); }
+.section-heading .section-copy { max-width: 640px; margin: 12px auto 0 !important; }
+.page-intro { padding-top: 148px; padding-bottom: 48px; }
+.page-intro h1 { font-size: clamp(2.75rem, 5vw, 4.25rem); }
+.home-introduction, .home-services, .creative-philosophy, .creative-process, .home-cta { padding-top: 64px; padding-bottom: 72px; }
+.home-introduction h2, .home-cta h2 { font-size: clamp(2rem, 4.5vw, 3.5rem); }
+.about-page-section, .toolkit-page-section, .portfolio-page-section, .services-page-section, .contact-page-section { padding-top: 0; padding-bottom: 80px; }
+.about-page-upper { gap: 64px; }
+.about-page-lower { margin-top: 56px; }
+.portfolio-page-filter { margin-bottom: 12px; }
+.services-page-detail { padding: 24px; }
+.services-editorial-grid { max-height: 560px; }
+.contact-page-layout { gap: 48px; }
+.project-page { padding-top: 136px; padding-bottom: 80px; }
+.project-page-art { min-height: min(620px, 68vh); }
+.project-page-navigation { margin-top: 36px; }
+.related-projects { margin-top: 80px; }
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .page-intro { padding-top: 132px; padding-bottom: 40px; }
+  .home-introduction, .home-services, .creative-philosophy, .creative-process, .home-cta { padding-top: 52px; padding-bottom: 60px; }
+  .home-service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .about-page-upper { gap: 40px; }
+  .about-page-lower { gap: 24px; }
+  .portfolio-editorial-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .contact-page-layout { gap: 32px; }
+}
+
+@media (max-width: 767px) {
+  :root { --type-body: 15px; --type-card: 18px; --type-button: 14px; --type-caption: 14px; }
+  .page-intro { padding-top: 120px; padding-bottom: 32px; }
+  .page-intro h1 { font-size: clamp(2rem, 10vw, 2.5rem); }
+  .page-intro p:last-child { max-width: 34rem; }
+  .section-heading { margin-bottom: 22px !important; }
+  .section-heading .section-copy { margin-top: 10px !important; }
+  .home-introduction, .home-services, .creative-philosophy, .creative-process, .home-cta { padding-top: 40px; padding-bottom: 48px; }
+  .home-introduction h2, .home-cta h2 { font-size: clamp(1.75rem, 8vw, 2.25rem); }
+  .about-page-section, .toolkit-page-section, .portfolio-page-section, .services-page-section, .contact-page-section { padding-bottom: 56px; }
+  .about-page-upper { gap: 40px; }
+  .about-page-lower { margin-top: 40px; }
+  .portfolio-result-count { margin-bottom: 16px; }
+  .services-page-detail { padding: 18px; }
+  .contact-page-layout { gap: 32px; }
+  .contact-enquiry-form { margin-top: 32px; }
+  .project-page { padding-top: 112px; padding-bottom: 64px; }
+  .project-page-navigation { margin-top: 28px; }
+  .related-projects { margin-top: 56px; }
+}
+
 /* Homepage philosophy and process editorial sections. */
 .creative-philosophy,
 .creative-process { padding: 88px 0 104px; }
