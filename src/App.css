@@ -680,6 +680,54 @@ body .artwork-lightbox-close:active {
   color: #fff;
 }
 
+/* Mobile glass contrast: keep the navigation nearly opaque over the video layer. */
+@media (max-width: 599px) {
+  html body .site-nav {
+    background: rgba(33, 16, 37, .92);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  html body .mobile-nav {
+    border-color: rgba(245, 243, 240, .16);
+    background: #211025;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  html body .mobile-nav a {
+    color: #f5f3f0;
+  }
+
+  html body .mobile-nav a[aria-current='page'] {
+    color: #d97652;
+  }
+
+  html body .menu-toggle {
+    color: #fff;
+  }
+
+  html body .contact-enquiry-form,
+  html body .artwork-lightbox {
+    background: rgba(33, 16, 37, .94);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  html body .contact-form-fields input,
+  html body .contact-form-fields select,
+  html body .contact-form-fields textarea,
+  html body .contact-service-card {
+    background: rgba(33, 16, 37, .72);
+  }
+
+  html body .contact-form-fields input::placeholder,
+  html body .contact-form-fields textarea::placeholder {
+    color: #c8b8ce;
+    opacity: 1;
+  }
+}
+
 /* Premium motion polish: changes only interaction states and transform/opacity. */
 @media (hover: hover) and (min-width: 768px) {
   .section-heading h2,
