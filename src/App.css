@@ -7528,3 +7528,137 @@ h2,
     overflow-wrap: anywhere;
   }
 }
+
+/* Final glass layer: keep repeated artwork surfaces lightweight and unblurred. */
+.site-nav,
+.mobile-nav,
+.contact-enquiry-form,
+.artwork-lightbox,
+.footer {
+  border-color: var(--glass-border);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+}
+
+.button-primary,
+.nav-cta,
+.contact-submit {
+  border-color: rgba(245, 243, 240, .22);
+  color: var(--bg);
+  background: linear-gradient(145deg, rgba(217, 118, 82, .96), rgba(217, 118, 82, .78));
+  box-shadow: inset 0 1px 0 rgba(245, 243, 240, .22), 0 8px 24px rgba(33, 16, 37, .22);
+}
+
+.button-primary:hover,
+.button-primary:focus-visible,
+.nav-cta:hover,
+.nav-cta:focus-visible,
+.contact-submit:hover,
+.contact-submit:focus-visible {
+  border-color: var(--glass-border-hover);
+  background: linear-gradient(145deg, rgba(217, 118, 82, 1), rgba(217, 118, 82, .88));
+}
+
+.button-ghost,
+.service-detail-back,
+.portfolio-page-filter,
+.footer-contact-links a,
+.artwork-lightbox-close,
+.menu-toggle {
+  border-color: var(--glass-border);
+  background: rgba(33, 16, 37, .42);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.button-ghost:hover,
+.button-ghost:focus-visible,
+.service-detail-back:hover,
+.service-detail-back:focus-visible,
+.footer-contact-links a:hover,
+.footer-contact-links a:focus-visible,
+.artwork-lightbox-close:hover,
+.artwork-lightbox-close:focus-visible,
+.menu-toggle:hover,
+.menu-toggle:focus-visible {
+  border-color: var(--glass-border-hover);
+  background: var(--glass-bg-hover);
+}
+
+.services-menu-row,
+.contact-action-card,
+.contact-service-card,
+.about-profile-frame,
+.creative-principle,
+.about-toolkit-grid article {
+  border-color: var(--glass-border);
+  background: rgba(33, 16, 37, .34);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+}
+
+.services-menu-row:hover,
+.services-menu-row:focus-visible,
+.contact-action-card:hover,
+.contact-action-card:focus-visible,
+.contact-service-card:hover,
+.contact-service-card:focus-within,
+.about-toolkit-grid article:hover {
+  border-color: var(--glass-border-hover);
+  background: var(--glass-bg-hover);
+}
+
+.contact-form-fields input,
+.contact-form-fields select,
+.contact-form-fields textarea {
+  border-color: var(--glass-border);
+  background: rgba(33, 16, 37, .38);
+  box-shadow: inset 0 1px 0 rgba(245, 243, 240, .03);
+}
+
+.contact-form-fields input:focus,
+.contact-form-fields select:focus,
+.contact-form-fields textarea:focus {
+  border-color: var(--glass-border-hover);
+  background: rgba(104, 80, 173, .12);
+}
+
+@supports not ((backdrop-filter: blur(1px))) {
+  .site-nav,
+  .mobile-nav,
+  .contact-enquiry-form,
+  .artwork-lightbox,
+  .footer,
+  .button-ghost,
+  .service-detail-back,
+  .portfolio-page-filter,
+  .footer-contact-links a,
+  .artwork-lightbox-close,
+  .menu-toggle {
+    background: rgba(33, 16, 37, .92);
+  }
+}
+
+@media (max-width: 599px) {
+  .site-nav,
+  .mobile-nav,
+  .contact-enquiry-form,
+  .artwork-lightbox,
+  .footer {
+    -webkit-backdrop-filter: blur(10px) saturate(115%);
+    backdrop-filter: blur(10px) saturate(115%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button-primary,
+  .button-ghost,
+  .nav-cta,
+  .contact-submit,
+  .contact-action-card,
+  .contact-service-card {
+    transition-duration: .01ms !important;
+  }
+}
