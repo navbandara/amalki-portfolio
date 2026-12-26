@@ -2454,6 +2454,76 @@ body { font-size: 16px; }
   .about-toolkit-grid article { transition-duration: .01ms; }
 }
 
+/* Portfolio exhibition and project-view refinement. */
+.portfolio-page-intro { padding-top: 136px; padding-bottom: 32px; }
+.portfolio-page-intro h1 { font-size: clamp(2.5rem, 4.8vw, 4rem); }
+.portfolio-page-intro p:last-child { max-width: 680px; }
+.portfolio-page-section { padding-top: 0; padding-bottom: 80px; }
+.portfolio-page-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; padding: 7px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255, 255, 255, .035); }
+.portfolio-page-filter button { min-height: 40px; padding: 8px 14px; border-color: transparent; border-radius: 10px; }
+.portfolio-page-filter button:hover { border-color: var(--line); background: rgba(104, 80, 173, .16); }
+.portfolio-page-filter button.active { border-color: var(--accent); box-shadow: 0 6px 18px rgba(33, 16, 37, .18); }
+.portfolio-editorial-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 18px; align-items: start; }
+.portfolio-editorial-grid .editorial-project-card { animation: portfolio-card-in .42s ease both; }
+@keyframes portfolio-card-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.editorial-project-image { aspect-ratio: auto; overflow: hidden; border-radius: 12px; background: rgba(33, 16, 37, .42); }
+.editorial-project-image img { width: 100%; height: auto; object-fit: contain; transition: transform .45s cubic-bezier(.2, .65, .3, 1); }
+.editorial-project-card:hover .editorial-project-image img { transform: scale(1.012); }
+.editorial-project-meta { padding-top: 11px; }
+.editorial-project-meta strong { font-size: 18px; }
+.editorial-project-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 12px; }
+.project-page { padding-top: 132px; padding-bottom: 80px; }
+.project-page-layout { grid-template-columns: minmax(0, 1.18fr) minmax(300px, .82fr); gap: 42px; align-items: start; }
+.project-page-art { min-height: 0; padding: 14px; align-self: start; }
+.project-page-art img { width: 100%; height: auto; max-height: 78vh; object-fit: contain; }
+.project-page-info { padding-top: 24px; }
+.project-page-info h1 { margin: 12px 0 18px; font-size: clamp(2.5rem, 4.5vw, 4.5rem); }
+.project-page-description { max-width: 600px; margin: 0; }
+.project-page-navigation { margin-top: 36px; }
+.related-projects { margin-top: 76px; }
+.related-project-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 16px; }
+
+@media (max-width: 1439px) and (min-width: 1024px) {
+  .portfolio-editorial-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .related-project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .portfolio-page-intro { padding-top: 124px; padding-bottom: 28px; }
+  .portfolio-editorial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+  .project-page-layout { grid-template-columns: minmax(0, 1.1fr) minmax(260px, .9fr); gap: 28px; }
+  .project-page-art { padding: 10px; }
+  .related-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  .portfolio-page-intro { padding-top: 112px; padding-bottom: 24px; }
+  .portfolio-page-intro h1 { font-size: clamp(2rem, 9vw, 2.6rem); }
+  .portfolio-page-filter { gap: 6px; margin-bottom: 20px; padding: 6px; }
+  .portfolio-page-filter button { min-height: 42px; padding: 8px 10px; font-size: 13px; }
+  .portfolio-editorial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 10px; }
+  .editorial-project-meta strong { font-size: 15px; }
+  .project-page { padding-top: 106px; padding-bottom: 56px; }
+  .project-page-layout { display: block; }
+  .project-page-art { margin-bottom: 26px; padding: 8px; }
+  .project-page-art img { max-height: none; }
+  .project-page-info { padding-top: 0; }
+  .project-page-info h1 { font-size: clamp(2.2rem, 10vw, 3.2rem); }
+  .project-page-navigation { margin-top: 28px; }
+  .related-projects { margin-top: 56px; }
+  .related-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 10px; }
+}
+
+@media (max-width: 379px) {
+  .portfolio-editorial-grid { grid-template-columns: 1fr; }
+  .portfolio-page-filter button { flex: 1 1 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-editorial-grid .editorial-project-card { animation: none; }
+  .editorial-project-image img { transition-duration: .01ms; }
+}
+
 /* Homepage philosophy and process editorial sections. */
 .creative-philosophy,
 .creative-process { padding: 88px 0 104px; }
