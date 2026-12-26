@@ -6078,3 +6078,90 @@ h2,
 @media (prefers-reduced-motion: reduce) {
   .artwork-lightbox-backdrop, .artwork-lightbox, .artwork-lightbox-media img, .artwork-lightbox-close { animation: none !important; transition-duration: .01ms !important; }
 }
+
+/* Homepage-only wide editorial composition. */
+@media (min-width: 1024px) {
+  .home-page .section-shell {
+    width: min(2200px, calc(100% - clamp(64px, 6vw, 128px)));
+  }
+
+  .home-page .portfolio-cover-layout {
+    grid-template-columns: minmax(0, 1.55fr) minmax(360px, .9fr);
+    gap: clamp(44px, 4vw, 72px);
+  }
+
+  .home-page .portfolio-cover-panels {
+    height: clamp(390px, 46vw, 640px);
+  }
+
+  .home-page .home-introduction > .reveal {
+    display: grid;
+    max-width: none;
+    grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr);
+    column-gap: clamp(44px, 6vw, 120px);
+    align-items: center;
+  }
+
+  .home-page .home-introduction h2 {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    max-width: 760px;
+    margin: 0;
+    text-align: left;
+  }
+
+  .home-page .home-introduction p {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: 620px;
+    margin: 0 0 22px;
+    text-align: left;
+  }
+
+  .home-page .home-introduction .button {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .home-page .creative-philosophy .section-heading,
+  .home-page .home-services .section-heading,
+  .home-page .creative-process .section-heading {
+    display: grid;
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, .75fr);
+    gap: clamp(32px, 5vw, 96px);
+    align-items: end;
+    margin-right: 0;
+    margin-left: 0;
+    text-align: left;
+  }
+
+  .home-page .creative-philosophy .section-heading .section-copy,
+  .home-page .home-services .section-heading .section-copy,
+  .home-page .creative-process .section-heading .section-copy {
+    max-width: 620px;
+    margin: 0;
+    text-align: left;
+  }
+
+  .home-page .creative-principles {
+    margin-top: 34px;
+  }
+
+  .home-page .creative-process-track {
+    gap: clamp(20px, 3vw, 56px);
+  }
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .home-page .section-shell {
+    width: calc(100% - 48px);
+  }
+}
+
+@media (max-width: 767px) {
+  .home-page .section-shell {
+    width: calc(100% - 32px);
+  }
+}
