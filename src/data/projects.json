@@ -118,5 +118,93 @@
     "category": "Digital Illustration",
     "image": "/images/projects/the-secret-library.webp",
     "featured": true
+  },
+  {
+    "title": "Golden Empress",
+    "category": "Character Design",
+    "image": "/images/projects/golden-empress.webp",
+    "description": "A fantasy character illustration combining royal elegance, ornamental details and warm atmospheric lighting.",
+    "alt": "Golden Empress fantasy character illustration with royal elegance and warm atmospheric lighting.",
+    "featured": false
+  },
+  {
+    "title": "Serenity Beneath",
+    "category": "Digital Illustration",
+    "image": "/images/projects/serenity-beneath.webp",
+    "description": "A peaceful aquatic composition featuring vibrant red fish, floating green leaves and soft reflections.",
+    "alt": "Serenity Beneath aquatic illustration with red fish, floating green leaves and soft reflections.",
+    "featured": false
+  },
+  {
+    "title": "Winter Blossom",
+    "category": "Character Design",
+    "image": "/images/projects/winter-blossom.webp",
+    "description": "A charming stylized character portrait featuring soft pastel colors, expressive eyes and cozy winter fashion.",
+    "alt": "Winter Blossom stylized character portrait with pastel colors and cozy winter fashion.",
+    "featured": false
+  },
+  {
+    "title": "Golden Hour",
+    "category": "Digital Illustration",
+    "image": "/images/projects/golden-hour.webp",
+    "description": "A softly rendered digital portrait exploring warm sunlight, delicate colors and a peaceful atmosphere.",
+    "alt": "Golden Hour digital portrait with warm sunlight, delicate colors and a peaceful atmosphere.",
+    "featured": false
+  },
+  {
+    "title": "Lost in Melody",
+    "category": "Digital Illustration",
+    "image": "/images/projects/lost-in-melody.webp",
+    "description": "A contemporary digital portrait capturing a quiet moment of musical escape through expressive lighting and realistic textures.",
+    "alt": "Lost in Melody contemporary digital portrait with expressive lighting and realistic textures.",
+    "featured": false
+  },
+  {
+    "title": "Peacock Enchantress",
+    "category": "Character Design",
+    "image": "/images/projects/peacock-enchantress.webp",
+    "description": "A fantasy character inspired by peacock motifs, luminous details, flowing hair and rich emerald tones.",
+    "alt": "Peacock Enchantress fantasy character with peacock motifs, flowing hair and emerald tones.",
+    "featured": false
+  },
+  {
+    "title": "Lavender Dreams",
+    "category": "Character Design",
+    "image": "/images/projects/lavender-dreams.webp",
+    "description": "An expressive stylized character portrait featuring lavender tones, floral elements and a dreamy atmosphere.",
+    "alt": "Lavender Dreams stylized character portrait with lavender tones and floral elements.",
+    "featured": false
+  },
+  {
+    "title": "A New Perspective",
+    "category": "Graphic Design",
+    "image": "/images/projects/a-new-perspective.webp",
+    "description": "A conceptual poster combining expressive typography, refracted glass textures and a soft contemporary color palette.",
+    "alt": "A New Perspective conceptual poster with expressive typography and refracted glass textures.",
+    "featured": false
+  },
+  {
+    "title": "Whispers of the Forest",
+    "category": "Digital Illustration",
+    "image": "/images/projects/whispers-of-the-forest.webp",
+    "description": "An atmospheric nature illustration capturing a quiet moment surrounded by lush greenery and magical sunlight.",
+    "alt": "Whispers of the Forest nature illustration surrounded by lush greenery and magical sunlight.",
+    "featured": false
+  },
+  {
+    "title": "The Blue Window",
+    "category": "Digital Illustration",
+    "image": "/images/projects/the-blue-window.webp",
+    "description": "A painterly architectural illustration exploring vibrant color contrasts, floral details and everyday beauty.",
+    "alt": "The Blue Window painterly architectural illustration with vibrant colors and floral details.",
+    "featured": false
+  },
+  {
+    "title": "Streets of Ceylon",
+    "category": "Digital Illustration",
+    "image": "/images/projects/streets-of-ceylon.webp",
+    "description": "A cinematic digital painting celebrating Sri Lankan street culture through a classic red tuk-tuk, expressive brushwork and warm evening light.",
+    "alt": "Streets of Ceylon cinematic digital painting of a red tuk-tuk in warm evening light.",
+    "featured": false
   }
 ]
