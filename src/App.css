@@ -6452,6 +6452,169 @@ h2,
   }
 }
 
+/* Minimal About page pass: keep the profile, toolkit and CTA only. */
+.about-page .about-profile-intro {
+  grid-template-columns: minmax(0, .4fr) minmax(0, .6fr);
+  gap: clamp(40px, 5vw, 80px);
+  padding-top: clamp(112px, 9vw, 144px);
+  padding-bottom: 48px;
+}
+
+.about-page .about-profile-column {
+  width: min(100%, 380px);
+}
+
+.about-page .about-intro-content {
+  max-width: 780px;
+}
+
+.about-page .about-intro-content h1 {
+  font-size: clamp(2.8rem, 5vw, 5rem);
+}
+
+.about-page .about-intro-content .about-biography {
+  max-width: 680px;
+  margin-top: 0;
+}
+
+.about-page .about-intro-content .about-biography p {
+  margin: 0 !important;
+}
+
+.about-page .about-professional-row {
+  max-width: 620px;
+  margin-top: 24px;
+}
+
+.about-page .about-toolkit-section {
+  display: grid;
+  grid-template-columns: minmax(220px, .65fr) minmax(0, 1.35fr);
+  gap: 48px;
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+.about-page .about-toolkit-heading h2 {
+  margin: 0;
+  font-size: clamp(2rem, 3.5vw, 3.4rem);
+}
+
+.about-page .about-toolkit-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.about-page .about-toolkit-grid article {
+  min-height: 88px;
+  padding: 16px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.about-page .about-toolkit-grid article:hover {
+  background: transparent;
+  transform: translateY(-2px);
+}
+
+.about-page .about-contact-cta {
+  padding-top: 48px;
+  padding-bottom: 64px;
+}
+
+.about-page .about-contact-cta > .reveal {
+  justify-content: center;
+  gap: 24px;
+}
+
+.about-page .about-contact-cta h2 {
+  font-size: clamp(1.8rem, 3vw, 3rem);
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .about-page .about-profile-intro {
+    gap: 32px;
+    padding-top: 112px;
+    padding-bottom: 32px;
+  }
+
+  .about-page .about-toolkit-section {
+    gap: 32px;
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .about-page .about-profile-intro {
+    display: block;
+    padding-top: 104px;
+    padding-bottom: 24px;
+    text-align: center;
+  }
+
+  .about-page .about-profile-column {
+    width: min(240px, 70vw);
+    margin: 0 auto 24px;
+  }
+
+  .about-page .about-intro-content h1 {
+    font-size: clamp(2.15rem, 10vw, 2.8rem);
+    text-align: center;
+  }
+
+  .about-page .about-designation {
+    margin-bottom: 16px;
+    font-size: 18px;
+    text-align: center;
+  }
+
+  .about-page .about-intro-content .about-biography {
+    text-align: left;
+  }
+
+  .about-page .about-professional-row {
+    margin-top: 20px;
+  }
+
+  .about-page .about-toolkit-section {
+    display: block;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .about-page .about-toolkit-heading h2 {
+    margin-bottom: 20px;
+  }
+
+  .about-page .about-toolkit-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .about-page .about-toolkit-grid article {
+    min-height: 72px;
+    padding: 12px 0;
+  }
+
+  .about-page .about-contact-cta {
+    padding-top: 24px;
+    padding-bottom: 40px;
+  }
+
+  .about-page .about-contact-cta > .reveal {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .about-page .about-contact-cta h2 {
+    text-align: center;
+  }
+}
+
 /* Homepage-only wide editorial composition. */
 @media (min-width: 1024px) {
   .home-page .section-shell {
