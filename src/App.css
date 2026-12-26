@@ -7478,3 +7478,47 @@ h2,
     margin-top: 28px;
   }
 }
+
+/* Final content-aware alignment pass for mobile reading flow. */
+@media (max-width: 767px) {
+  .about-page .about-intro-content .about-biography,
+  .about-page .about-intro-content .about-biography p,
+  .about-page .about-approach-minimal-copy,
+  .about-page .about-approach-minimal-copy p {
+    text-align: left;
+  }
+
+  .home-page .creative-philosophy .section-copy,
+  .home-page .creative-process .section-copy {
+    max-width: 560px;
+    margin-right: auto;
+    margin-left: auto;
+    text-align: left;
+  }
+
+  .home-page .home-service-card h3,
+  .home-page .home-service-card p {
+    text-align: left;
+  }
+
+  .services-menu-copy {
+    text-align: left;
+  }
+
+  .service-detail-intro p:last-child,
+  .services-page-description {
+    text-align: left;
+  }
+
+  .portfolio-editorial-grid .editorial-project-meta,
+  .service-detail-grid .editorial-project-meta,
+  .related-project-grid .editorial-project-meta {
+    text-align: left;
+  }
+
+  .portfolio-editorial-grid .editorial-project-meta strong,
+  .service-detail-grid .editorial-project-meta strong,
+  .related-project-grid .editorial-project-meta strong {
+    overflow-wrap: anywhere;
+  }
+}
