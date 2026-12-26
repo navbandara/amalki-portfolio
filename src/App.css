@@ -3180,6 +3180,12 @@ h1, h2 { text-wrap: balance; }
 .service-details-panel-visible .service-details-previews {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
+  max-height: 430px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  touch-action: pan-y;
 }
 
 .service-details-panel-visible .service-preview-card {
