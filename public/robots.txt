@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://amalki.pages.dev/sitemap.xml
