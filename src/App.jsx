@@ -73,8 +73,145 @@ function ProjectCard({ project, eager = false, className = '', onProjectOpen }) 
 function ProjectGrid({ items, className = '', eagerFirst = true, onProjectOpen }) { return <div className={`editorial-project-grid ${className}`}>{items.map((project, index) => <ProjectCard key={project.image} project={project} eager={eagerFirst && index < 2} onProjectOpen={onProjectOpen ? (selected) => onProjectOpen(selected, items) : undefined} />)}</div> }
 
 const projectDetailFields = (project) => [{ label: 'Designer', value: project.designer || project.artist || 'Amalki Nayanathara' }, { label: 'Design style', value: project.designStyle || project.style }, { label: 'Software used', value: project.software || project.softwareUsed }, { label: 'Project date', value: project.projectDate || project.date }, { label: 'Project type', value: portfolioCategoryFor(project) }].filter(({ value }) => value !== undefined && value !== null && String(value).trim())
-// eslint-disable-next-line react-hooks/set-state-in-effect
-function ArtworkLightbox({ project, collection = allProjects, onClose, onChange }) { const dialogRef = useRef(null); const closeRef = useRef(null); const previousFocusRef = useRef(null); const scrollPositionRef = useRef(0); const gestureRef = useRef({ pointers: new Map(), startX: 0, startY: 0, startZoom: 1, distance: 0 }); const [zoom, setZoom] = useState(1); const [pan, setPan] = useState({ x: 0, y: 0 }); const currentIndex = project ? collection.findIndex((item) => item.image === project.image) : -1; const move = useCallback((direction) => { if (!project || collection.length < 2) return; const nextIndex = (currentIndex + direction + collection.length) % collection.length; onChange(collection[nextIndex]) }, [collection, currentIndex, onChange, project]); const resetView = useCallback(() => { setZoom(1); setPan({ x: 0, y: 0 }) }, []); useEffect(() => { resetView() }, [project, resetView]); useEffect(() => { if (!project) return undefined; previousFocusRef.current = document.activeElement; scrollPositionRef.current = window.scrollY; const bodyStyle = document.body.style; const previousBodyStyle = { overflow: bodyStyle.overflow, position: bodyStyle.position, top: bodyStyle.top, width: bodyStyle.width, paddingRight: bodyStyle.paddingRight }; bodyStyle.overflow = 'hidden'; bodyStyle.position = 'fixed'; bodyStyle.top = `-${scrollPositionRef.current}px`; bodyStyle.width = '100%'; const focusClose = window.requestAnimationFrame(() => closeRef.current?.focus()); const onKeyDown = (event) => { if (event.key === 'Escape') { event.preventDefault(); onClose(); return } if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1); return } if (event.key === 'ArrowRight') { event.preventDefault(); move(1); return } if (event.key !== 'Tab' || !dialogRef.current) return; const focusable = [...dialogRef.current.querySelectorAll('button, a, [tabindex]:not([tabindex="-1"])')].filter((element) => !element.hasAttribute('disabled')); if (!focusable.length) return; const first = focusable[0]; const last = focusable[focusable.length - 1]; if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() } else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() } }; document.addEventListener('keydown', onKeyDown); return () => { window.cancelAnimationFrame(focusClose); document.removeEventListener('keydown', onKeyDown); bodyStyle.overflow = previousBodyStyle.overflow; bodyStyle.position = previousBodyStyle.position; bodyStyle.top = previousBodyStyle.top; bodyStyle.width = previousBodyStyle.width; bodyStyle.paddingRight = previousBodyStyle.paddingRight; window.scrollTo({ top: scrollPositionRef.current, behavior: 'auto' }); if (previousFocusRef.current instanceof HTMLElement) previousFocusRef.current.focus({ preventScroll: true }) } }, [move, onClose, project]); if (!project) return null; const category = portfolioCategoryFor(project); const details = projectDetailFields(project); const onPointerDown = (event) => { event.currentTarget.setPointerCapture?.(event.pointerId); const pointers = gestureRef.current.pointers; pointers.set(event.pointerId, { x: event.clientX, y: event.clientY }); if (pointers.size === 1) { gestureRef.current.startX = event.clientX; gestureRef.current.startY = event.clientY; gestureRef.current.startZoom = zoom } else if (pointers.size === 2) { const values = [...pointers.values()]; gestureRef.current.distance = Math.hypot(values[0].x - values[1].x, values[0].y - values[1].y); gestureRef.current.startZoom = zoom } }; const onPointerMove = (event) => { const pointers = gestureRef.current.pointers; if (!pointers.has(event.pointerId)) return; pointers.set(event.pointerId, { x: event.clientX, y: event.clientY }); if (pointers.size === 2) { const values = [...pointers.values()]; const distance = Math.hypot(values[0].x - values[1].x, values[0].y - values[1].y); if (gestureRef.current.distance) setZoom(Math.min(3, Math.max(1, gestureRef.current.startZoom * distance / gestureRef.current.distance))); return } if (zoom > 1) { setPan({ x: event.clientX - gestureRef.current.startX, y: event.clientY - gestureRef.current.startY }) } }; const onPointerUp = (event) => { const pointers = gestureRef.current.pointers; pointers.delete(event.pointerId); if (zoom === 1 && Math.abs(event.clientX - gestureRef.current.startX) > 60 && Math.abs(event.clientX - gestureRef.current.startX) > Math.abs(event.clientY - gestureRef.current.startY)) move(event.clientX < gestureRef.current.startX ? 1 : -1); if (!pointers.size) gestureRef.current.distance = 0 }; const onDoubleClick = () => { setZoom((value) => value > 1 ? 1 : 2); if (zoom > 1) setPan({ x: 0, y: 0 }) }; const onWheel = (event) => { if (!event.ctrlKey && event.deltaY === 0) return; event.preventDefault(); setZoom((value) => Math.min(3, Math.max(1, value - event.deltaY * .002))) }; return <div className="artwork-lightbox-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}><div className="artwork-lightbox" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="artwork-lightbox-title" aria-describedby="artwork-lightbox-description"><button className="artwork-lightbox-close" ref={closeRef} type="button" onClick={onClose} aria-label="Close artwork preview"><X size={20} /></button>{collection.length > 1 && <><button className="artwork-lightbox-nav artwork-lightbox-nav-prev" type="button" onClick={() => move(-1)} aria-label="Previous artwork"><ArrowLeft size={18} /></button><button className="artwork-lightbox-nav artwork-lightbox-nav-next" type="button" onClick={() => move(1)} aria-label="Next artwork"><ArrowRight size={18} /></button></>}<div className={`artwork-lightbox-media ${zoom > 1 ? 'is-zoomed' : ''}`} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} onDoubleClick={onDoubleClick} onWheel={onWheel}><img src={project.image} alt={project.alt || `${project.title} — ${category}`} loading="eager" fetchPriority="high" decoding="async" style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})` }} /></div><div className="artwork-lightbox-info"><p className="eyebrow">{category}</p><h2 id="artwork-lightbox-title">{project.title}</h2><p id="artwork-lightbox-description">{projectDescription(project)}</p>{details.map(({ label, value }) => <p className="artwork-lightbox-detail" key={label}><strong>{label}</strong><span>{value}</span></p>)}</div></div></div> }
+function ArtworkLightbox({ project, collection = allProjects, onClose, onChange }) {
+  const dialogRef = useRef(null)
+  const closeRef = useRef(null)
+  const previousFocusRef = useRef(null)
+  const scrollPositionRef = useRef(0)
+  const gestureRef = useRef({ pointers: new Map(), startX: 0, startY: 0, startZoom: 1, distance: 0 })
+  const [zoom, setZoom] = useState(1)
+  const [pan, setPan] = useState({ x: 0, y: 0 })
+  const currentIndex = project ? collection.findIndex((item) => item.image === project.image) : -1
+  const canGoPrevious = currentIndex > 0
+  const canGoNext = currentIndex >= 0 && currentIndex < collection.length - 1
+  const move = useCallback((direction) => {
+    if (!project) return
+    const nextIndex = currentIndex + direction
+    if (nextIndex < 0 || nextIndex >= collection.length) return
+    onChange(collection[nextIndex])
+  }, [collection, currentIndex, onChange, project])
+  useEffect(() => {
+    if (!project) return undefined
+    previousFocusRef.current = document.activeElement
+    scrollPositionRef.current = window.scrollY
+    const bodyStyle = document.body.style
+    const previousBodyStyle = { overflow: bodyStyle.overflow, position: bodyStyle.position, top: bodyStyle.top, width: bodyStyle.width, paddingRight: bodyStyle.paddingRight }
+    bodyStyle.overflow = 'hidden'
+    bodyStyle.position = 'fixed'
+    bodyStyle.top = '-' + scrollPositionRef.current + 'px'
+    bodyStyle.width = '100%'
+    const focusClose = window.requestAnimationFrame(() => closeRef.current?.focus())
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        onClose()
+        return
+      }
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault()
+        move(-1)
+        return
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault()
+        move(1)
+        return
+      }
+      if (event.key !== 'Tab' || !dialogRef.current) return
+      const focusable = [...dialogRef.current.querySelectorAll('button, a, [tabindex]:not([tabindex="-1"])')].filter((element) => !element.hasAttribute('disabled'))
+      if (!focusable.length) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      window.cancelAnimationFrame(focusClose)
+      document.removeEventListener('keydown', onKeyDown)
+      bodyStyle.overflow = previousBodyStyle.overflow
+      bodyStyle.position = previousBodyStyle.position
+      bodyStyle.top = previousBodyStyle.top
+      bodyStyle.width = previousBodyStyle.width
+      bodyStyle.paddingRight = previousBodyStyle.paddingRight
+      window.scrollTo({ top: scrollPositionRef.current, behavior: 'auto' })
+      if (previousFocusRef.current instanceof HTMLElement) previousFocusRef.current.focus({ preventScroll: true })
+    }
+  }, [move, onClose, project])
+  if (!project) return null
+  const category = portfolioCategoryFor(project)
+  const details = projectDetailFields(project)
+  const onPointerDown = (event) => {
+    event.currentTarget.setPointerCapture?.(event.pointerId)
+    const pointers = gestureRef.current.pointers
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY })
+    if (pointers.size === 1) {
+      gestureRef.current.startX = event.clientX
+      gestureRef.current.startY = event.clientY
+      gestureRef.current.startZoom = zoom
+    } else if (pointers.size === 2) {
+      const values = [...pointers.values()]
+      gestureRef.current.distance = Math.hypot(values[0].x - values[1].x, values[0].y - values[1].y)
+      gestureRef.current.startZoom = zoom
+    }
+  }
+  const onPointerMove = (event) => {
+    const pointers = gestureRef.current.pointers
+    if (!pointers.has(event.pointerId)) return
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY })
+    if (pointers.size === 2) {
+      const values = [...pointers.values()]
+      const distance = Math.hypot(values[0].x - values[1].x, values[0].y - values[1].y)
+      if (gestureRef.current.distance) setZoom(Math.min(3, Math.max(1, gestureRef.current.startZoom * distance / gestureRef.current.distance)))
+      return
+    }
+    if (zoom > 1) setPan({ x: event.clientX - gestureRef.current.startX, y: event.clientY - gestureRef.current.startY })
+  }
+  const onPointerUp = (event) => {
+    const pointers = gestureRef.current.pointers
+    pointers.delete(event.pointerId)
+    const horizontalDistance = Math.abs(event.clientX - gestureRef.current.startX)
+    const verticalDistance = Math.abs(event.clientY - gestureRef.current.startY)
+    if (zoom === 1 && horizontalDistance > 60 && horizontalDistance > verticalDistance) move(event.clientX < gestureRef.current.startX ? 1 : -1)
+    if (!pointers.size) gestureRef.current.distance = 0
+  }
+  const onDoubleClick = () => {
+    setZoom((value) => value > 1 ? 1 : 2)
+    if (zoom > 1) setPan({ x: 0, y: 0 })
+  }
+  const onWheel = (event) => {
+    if (!event.ctrlKey && event.deltaY === 0) return
+    event.preventDefault()
+    setZoom((value) => Math.min(3, Math.max(1, value - event.deltaY * .002)))
+  }
+  return <div className="artwork-lightbox-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}>
+    <div className="artwork-lightbox" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="artwork-lightbox-title" aria-describedby="artwork-lightbox-description">
+      <header className="artwork-lightbox-header">
+        <button className="artwork-lightbox-close" ref={closeRef} type="button" onClick={onClose} aria-label="Close artwork preview"><X size={20} /></button>
+      </header>
+      <div className="artwork-lightbox-content">
+        <div className="artwork-lightbox-info">
+          <p className="eyebrow">{category}</p>
+          <h2 id="artwork-lightbox-title">{project.title}</h2>
+          <p id="artwork-lightbox-description">{projectDescription(project)}</p>
+          {details.map(({ label, value }) => <p className="artwork-lightbox-detail" key={label}><strong>{label}</strong><span>{value}</span></p>)}
+        </div>
+        <div className={'artwork-lightbox-media' + (zoom > 1 ? ' is-zoomed' : '')} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} onDoubleClick={onDoubleClick} onWheel={onWheel}>
+          <img src={project.image} alt={project.alt || project.title + ' — ' + category} loading="eager" fetchPriority="high" decoding="async" style={{ transform: 'translate(' + pan.x + 'px, ' + pan.y + 'px) scale(' + zoom + ')' }} />
+        </div>
+      </div>
+      {collection.length > 1 && <nav className="artwork-lightbox-footer" aria-label="Artwork navigation">
+        <button className="artwork-lightbox-nav" type="button" onClick={() => move(-1)} disabled={!canGoPrevious} aria-label="Previous artwork"><ArrowLeft size={18} /><span>Previous</span></button>
+        <button className="artwork-lightbox-nav" type="button" onClick={() => move(1)} disabled={!canGoNext} aria-label="Next artwork"><span>Next</span><ArrowRight size={18} /></button>
+      </nav>}
+    </div>
+  </div>
+}
 
 function PortfolioCoverHero() {
   const coverRef = useRef(null); const coverProjects = ['Gara Yakinni', 'Warrior Queen', 'Mermaid Queen', 'Golden Empress'].map((title) => allProjects.find((project) => project.title === title))
