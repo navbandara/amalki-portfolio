@@ -8256,10 +8256,12 @@ body .footer-contact-links .whatsapp-mark {
 
 .artwork-lightbox-media img {
   display: block;
-  width: 100%;
+  width: auto;
+  height: auto;
   max-width: 100%;
   max-height: calc(90dvh - 170px);
   object-fit: contain;
+  object-position: center;
   will-change: transform;
   animation: artwork-lightbox-image .35s ease .04s both;
   transition: transform .2s ease;
