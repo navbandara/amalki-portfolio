@@ -8342,3 +8342,150 @@ body .footer-contact-links .whatsapp-mark {
 @media (prefers-reduced-motion: reduce) {
   .artwork-lightbox-backdrop, .artwork-lightbox, .artwork-lightbox-media img, .artwork-lightbox-close { animation: none !important; transition-duration: .01ms !important; }
 }
+
+/* Luxury motion finish: lightweight entrance and interaction polish for existing content. */
+@keyframes amalki-panel-entrance {
+  from { opacity: 0; transform: translateY(18px) scale(.985); clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; transform: none; clip-path: inset(0); }
+}
+
+@keyframes amalki-copy-entrance {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes amalki-heading-sheen {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(120%); }
+}
+
+@keyframes amalki-mobile-menu-in {
+  from { opacity: 0; transform: translateY(-8px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.portfolio-cover-panel {
+  animation: amalki-panel-entrance .8s cubic-bezier(.2, .65, .3, 1) both;
+}
+
+.portfolio-cover-panel:nth-child(2) { animation-delay: .08s; }
+.portfolio-cover-panel:nth-child(3) { animation-delay: .16s; }
+.portfolio-cover-panel:nth-child(4) { animation-delay: .24s; }
+
+.portfolio-cover-copy > * {
+  animation: amalki-copy-entrance .65s cubic-bezier(.2, .65, .3, 1) both;
+}
+
+.portfolio-cover-copy > :nth-child(1) { animation-delay: .18s; }
+.portfolio-cover-copy > :nth-child(2) { animation-delay: .28s; }
+.portfolio-cover-copy > :nth-child(3) { animation-delay: .36s; }
+.portfolio-cover-copy > :nth-child(4) { animation-delay: .44s; }
+.portfolio-cover-copy > :nth-child(5) { animation-delay: .52s; }
+.portfolio-cover-copy > :nth-child(6) { animation-delay: .6s; }
+
+.portfolio-cover-copy h1 {
+  position: relative;
+  overflow: hidden;
+}
+
+.portfolio-cover-copy h1::after {
+  position: absolute;
+  inset: 0 auto 0 -20%;
+  width: 24%;
+  content: '';
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent, rgba(245, 243, 240, .2), transparent);
+  mix-blend-mode: screen;
+  animation: amalki-heading-sheen 2.8s ease 1.1s both;
+}
+
+.desktop-nav a {
+  position: relative;
+}
+
+.desktop-nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: -8px;
+  left: 0;
+  height: 1px;
+  content: '';
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .3s ease;
+}
+
+.desktop-nav a:hover::after,
+.desktop-nav a:focus-visible::after,
+.desktop-nav a.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.button:active,
+.nav-cta:active,
+.portfolio-page-filter button:active,
+.service-detail-back:active,
+.artwork-lightbox-nav:active,
+.footer-contact-links a:active {
+  transform: translateY(1px) scale(.98);
+}
+
+.editorial-project-card:nth-child(2) { animation-delay: .06s; }
+.editorial-project-card:nth-child(3) { animation-delay: .12s; }
+.editorial-project-card:nth-child(4) { animation-delay: .18s; }
+.editorial-project-card:nth-child(5) { animation-delay: .24s; }
+.editorial-project-card:nth-child(6) { animation-delay: .3s; }
+
+.services-menu-icon svg,
+.contact-action-icon svg,
+.contact-service-card-icon {
+  transition: transform .3s ease;
+}
+
+.services-menu-row:hover .services-menu-icon svg,
+.services-menu-row:focus-visible .services-menu-icon svg,
+.contact-action-card:hover .contact-action-icon svg,
+.contact-action-card:focus-visible .contact-action-icon svg,
+.contact-service-card:hover .contact-service-card-icon,
+.contact-service-card:focus-within .contact-service-card-icon {
+  transform: translateY(-2px) scale(1.06);
+}
+
+@media (max-width: 767px) {
+  .mobile-nav {
+    transform-origin: top right;
+    animation: amalki-mobile-menu-in .22s ease both;
+  }
+
+  .mobile-nav a {
+    animation: amalki-copy-entrance .28s ease both;
+  }
+
+  .mobile-nav a:nth-child(2) { animation-delay: .03s; }
+  .mobile-nav a:nth-child(3) { animation-delay: .06s; }
+  .mobile-nav a:nth-child(4) { animation-delay: .09s; }
+  .mobile-nav a:nth-child(5) { animation-delay: .12s; }
+
+  .portfolio-cover-copy h1::after { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-cover-panel,
+  .portfolio-cover-copy > *,
+  .portfolio-cover-copy h1::after,
+  .mobile-nav,
+  .mobile-nav a {
+    animation: none !important;
+  }
+
+  .button:active,
+  .nav-cta:active,
+  .portfolio-page-filter button:active,
+  .service-detail-back:active,
+  .artwork-lightbox-nav:active,
+  .footer-contact-links a:active {
+    transform: none;
+  }
+}
