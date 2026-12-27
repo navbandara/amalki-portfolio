@@ -8148,7 +8148,8 @@ body .footer-contact-links .whatsapp-mark {
 
 .artwork-lightbox {
   position: relative;
-  display: grid;
+  display: flex;
+  flex-direction: column;
   width: min(1200px, 94vw);
   max-height: 90dvh;
   min-width: 0;
@@ -8164,6 +8165,7 @@ body .footer-contact-links .whatsapp-mark {
 
 .artwork-lightbox-header {
   display: flex;
+  flex: 0 0 auto;
   min-width: 0;
   align-items: center;
   justify-content: flex-end;
@@ -8196,6 +8198,7 @@ body .footer-contact-links .whatsapp-mark {
 }
 
 .artwork-lightbox-content {
+  flex: 1 1 auto;
   display: grid;
   min-width: 0;
   min-height: 0;
@@ -8269,6 +8272,7 @@ body .footer-contact-links .whatsapp-mark {
 
 .artwork-lightbox-footer {
   display: flex;
+  flex: 0 0 auto;
   min-width: 0;
   align-items: center;
   justify-content: space-between;
@@ -8324,8 +8328,8 @@ body .footer-contact-links .whatsapp-mark {
   .artwork-lightbox { width: min(100%, 560px); max-height: calc(100dvh - 24px); border-radius: 14px; }
   .artwork-lightbox-header { padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px 12px; }
   .artwork-lightbox-content { display: flex; flex-direction: column; overflow-y: auto; }
-  .artwork-lightbox-media { order: 1; padding: 12px; }
-  .artwork-lightbox-media img { max-height: 58dvh; }
+  .artwork-lightbox-media { order: 1; flex: 0 0 auto; height: auto; min-height: 0; padding: 12px; }
+  .artwork-lightbox-media img { width: 100%; height: auto; max-height: none; }
   .artwork-lightbox-info { order: 2; padding: 20px 16px 24px; }
   .artwork-lightbox-info h2 { margin-top: 8px; font-size: clamp(1.5rem, 7vw, 1.75rem); }
   .artwork-lightbox-info > p:not(.eyebrow):not(.artwork-lightbox-detail) { font-size: .9375rem; }

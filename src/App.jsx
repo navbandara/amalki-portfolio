@@ -75,6 +75,7 @@ function ProjectGrid({ items, className = '', eagerFirst = true, onProjectOpen }
 const projectDetailFields = (project) => [{ label: 'Designer', value: project.designer || project.artist || 'Amalki Nayanathara' }, { label: 'Design style', value: project.designStyle || project.style }, { label: 'Software used', value: project.software || project.softwareUsed }, { label: 'Project date', value: project.projectDate || project.date }, { label: 'Project type', value: portfolioCategoryFor(project) }].filter(({ value }) => value !== undefined && value !== null && String(value).trim())
 function ArtworkLightbox({ project, collection = allProjects, onClose, onChange }) {
   const dialogRef = useRef(null)
+  const contentRef = useRef(null)
   const closeRef = useRef(null)
   const previousFocusRef = useRef(null)
   const scrollPositionRef = useRef(0)
@@ -100,7 +101,10 @@ function ArtworkLightbox({ project, collection = allProjects, onClose, onChange 
     bodyStyle.position = 'fixed'
     bodyStyle.top = '-' + scrollPositionRef.current + 'px'
     bodyStyle.width = '100%'
-    const focusClose = window.requestAnimationFrame(() => closeRef.current?.focus())
+    const focusClose = window.requestAnimationFrame(() => {
+      closeRef.current?.focus()
+      contentRef.current?.scrollTo({ top: 0, behavior: 'auto' })
+    })
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
         event.preventDefault()
@@ -194,7 +198,7 @@ function ArtworkLightbox({ project, collection = allProjects, onClose, onChange 
       <header className="artwork-lightbox-header">
         <button className="artwork-lightbox-close" ref={closeRef} type="button" onClick={onClose} aria-label="Close artwork preview"><X size={20} /></button>
       </header>
-      <div className="artwork-lightbox-content">
+      <div className="artwork-lightbox-content" ref={contentRef}>
         <div className="artwork-lightbox-info">
           <p className="eyebrow">{category}</p>
           <h2 id="artwork-lightbox-title">{project.title}</h2>
