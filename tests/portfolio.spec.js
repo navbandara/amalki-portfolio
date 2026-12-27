@@ -38,6 +38,7 @@ test.describe('route and runtime smoke coverage', () => {
       page.on('pageerror', (error) => pageErrors.push(error.message))
       await page.goto(route, { waitUntil: 'domcontentloaded' })
       await expect(page.locator('main')).toBeVisible()
+      await page.waitForTimeout(250)
       await assertNoHorizontalOverflow(page)
       expect(consoleErrors, consoleErrors.join('\n')).toEqual([])
       expect(consoleWarnings, consoleWarnings.join('\n')).toEqual([])
