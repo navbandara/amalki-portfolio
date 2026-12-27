@@ -1148,7 +1148,7 @@ body .artwork-lightbox-close:active {
 .portfolio-cover-panel-info small { color: var(--accent); font-family: var(--font-body); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
 .portfolio-cover-panel-info strong { font-family: var(--font-heading); font-size: var(--font-small); font-weight: 500; }
 .portfolio-cover-panel-info > span { display: inline-flex; gap: 5px; align-items: center; margin-top: 5px; color: var(--secondary-text); font-family: var(--font-body); font-size: 11px; }
-.portfolio-cover-copy { min-width: 0; }
+.portfolio-cover-copy { min-width: 0; container-type: inline-size; }
 .portfolio-cover-kicker { margin: 0 0 16px; color: var(--accent); font-family: var(--font-body); font-size: var(--font-small); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
 .portfolio-cover-kicker span { margin-left: 8px; color: var(--secondary-text); }
 .portfolio-cover-copy h1 { max-width: none; margin: 0; color: var(--text); font-family: var(--font-heading); font-size: clamp(2.7rem, 4.4vw, 4.5rem); font-weight: 600; letter-spacing: -.08em; line-height: .9; white-space: nowrap; }
@@ -8529,4 +8529,13 @@ body .footer-contact-links .whatsapp-mark {
 
 @media (prefers-reduced-motion: reduce) {
   .editorial-project-image { transition-duration: .01ms; }
+}
+
+/* Final container-aware hero headline sizing for laptop and desktop columns. */
+@media (min-width: 768px) {
+  .portfolio-cover-copy h1 {
+    max-width: 100%;
+    font-size: clamp(2.25rem, 10cqw, 3.75rem);
+    white-space: nowrap;
+  }
 }
