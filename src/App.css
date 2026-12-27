@@ -8103,7 +8103,7 @@ body .footer-contact-links .whatsapp-mark {
   background: rgba(107, 7, 51, .72);
 }
 
-.artwork-lightbox-media { touch-action: none; cursor: zoom-in; }
+.artwork-lightbox-media { cursor: zoom-in; }
 .artwork-lightbox-media.is-zoomed { cursor: grab; }
 .artwork-lightbox-media.is-zoomed:active { cursor: grabbing; }
 .artwork-lightbox-media img { will-change: transform; transition: transform .2s ease; }
@@ -8250,11 +8250,12 @@ body .footer-contact-links .whatsapp-mark {
   padding: 28px;
   overflow: hidden;
   background: rgba(10, 8, 13, .48);
-  touch-action: none;
+  touch-action: pan-y;
   cursor: zoom-in;
 }
 
 .artwork-lightbox-media.is-zoomed { cursor: grab; }
+.artwork-lightbox-media.is-zoomed { touch-action: none; }
 .artwork-lightbox-media.is-zoomed:active { cursor: grabbing; }
 
 .artwork-lightbox-media img {

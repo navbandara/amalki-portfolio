@@ -151,9 +151,9 @@ function ArtworkLightbox({ project, collection = allProjects, onClose, onChange 
   const category = portfolioCategoryFor(project)
   const details = projectDetailFields(project)
   const onPointerDown = (event) => {
-    event.currentTarget.setPointerCapture?.(event.pointerId)
     const pointers = gestureRef.current.pointers
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY })
+    if (zoom > 1 || pointers.size > 1) event.currentTarget.setPointerCapture?.(event.pointerId)
     if (pointers.size === 1) {
       gestureRef.current.startX = event.clientX
       gestureRef.current.startY = event.clientY
@@ -178,10 +178,16 @@ function ArtworkLightbox({ project, collection = allProjects, onClose, onChange 
   }
   const onPointerUp = (event) => {
     const pointers = gestureRef.current.pointers
+    const wasMultiTouch = pointers.size > 1
     pointers.delete(event.pointerId)
     const horizontalDistance = Math.abs(event.clientX - gestureRef.current.startX)
     const verticalDistance = Math.abs(event.clientY - gestureRef.current.startY)
-    if (zoom === 1 && horizontalDistance > 60 && horizontalDistance > verticalDistance) move(event.clientX < gestureRef.current.startX ? 1 : -1)
+    if (zoom === 1 && !wasMultiTouch && horizontalDistance > 60 && horizontalDistance > verticalDistance) move(event.clientX < gestureRef.current.startX ? 1 : -1)
+    if (!pointers.size) gestureRef.current.distance = 0
+  }
+  const onPointerCancel = (event) => {
+    const pointers = gestureRef.current.pointers
+    pointers.delete(event.pointerId)
     if (!pointers.size) gestureRef.current.distance = 0
   }
   const onDoubleClick = () => {
@@ -205,7 +211,7 @@ function ArtworkLightbox({ project, collection = allProjects, onClose, onChange 
           <p id="artwork-lightbox-description">{projectDescription(project)}</p>
           {details.map(({ label, value }) => <p className="artwork-lightbox-detail" key={label}><strong>{label}</strong><span>{value}</span></p>)}
         </div>
-        <div className={'artwork-lightbox-media' + (zoom > 1 ? ' is-zoomed' : '')} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} onDoubleClick={onDoubleClick} onWheel={onWheel}>
+        <div className={'artwork-lightbox-media' + (zoom > 1 ? ' is-zoomed' : '')} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerCancel} onDoubleClick={onDoubleClick} onWheel={onWheel}>
           <img src={project.image} alt={project.alt || project.title + ' — ' + category} loading="eager" fetchPriority="high" decoding="async" style={{ transform: 'translate(' + pan.x + 'px, ' + pan.y + 'px) scale(' + zoom + ')' }} />
         </div>
       </div>
