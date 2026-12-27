@@ -1,0 +1,155 @@
+import { test, expect } from '@playwright/test'
+import projects from '../src/data/projects.json' with { type: 'json' }
+
+const categories = [
+  ['All', projects.length],
+  ['Illustrations', projects.filter((project) => project.category === 'illustrations').length],
+  ['Character Illustrations', projects.filter((project) => project.category === 'character-illustrations').length],
+  ["Children's Book Illustrations", projects.filter((project) => project.category === 'childrens-book-illustrations').length],
+  ['Poster Designs', projects.filter((project) => project.category === 'poster-designs').length],
+  ['Social Media Post Design', 0],
+]
+
+const slugify = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+
+const routes = [
+  '/',
+  '/about',
+  '/portfolio',
+  '/services',
+  '/contact',
+  ...['illustrations', 'character-illustrations', 'childrens-book-illustrations', 'poster-designs', 'social-media-post-design'].map((slug) => `/services/${slug}`),
+  ...projects.map(({ title }) => `/portfolio/${slugify(title)}`),
+]
+
+const assertNoHorizontalOverflow = async (page) => {
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1 || document.body.scrollWidth > window.innerWidth + 1)
+  expect(overflow).toBe(false)
+}
+
+test.describe('route and runtime smoke coverage', () => {
+  for (const route of routes) {
+    test(`loads ${route} without browser errors`, async ({ page }) => {
+      const consoleErrors = []
+      const consoleWarnings = []
+      const pageErrors = []
+      page.on('console', (message) => { if (message.type() === 'error') consoleErrors.push(message.text()) })
+      page.on('console', (message) => { if (message.type() === 'warning') consoleWarnings.push(message.text()) })
+      page.on('pageerror', (error) => pageErrors.push(error.message))
+      await page.goto(route, { waitUntil: 'domcontentloaded' })
+      await expect(page.locator('main')).toBeVisible()
+      await assertNoHorizontalOverflow(page)
+      expect(consoleErrors, consoleErrors.join('\n')).toEqual([])
+      expect(consoleWarnings, consoleWarnings.join('\n')).toEqual([])
+      expect(pageErrors, pageErrors.join('\n')).toEqual([])
+    })
+  }
+})
+
+test.describe('mobile navigation', () => {
+  test.use({ viewport: { width: 390, height: 844 } })
+  test('opens, closes by link and closes with Escape', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    const menu = page.getByRole('button', { name: 'Open navigation' })
+    await menu.click()
+    await expect(page.locator('#mobile-navigation')).toBeVisible()
+    const openMenu = page.locator('button[aria-controls="mobile-navigation"]')
+    await expect(openMenu).toHaveAttribute('aria-expanded', 'true')
+    await page.keyboard.press('Escape')
+    await expect(page.locator('#mobile-navigation')).toHaveCount(0)
+    await menu.click()
+    await page.getByRole('link', { name: 'About' }).last().click()
+    await expect(page).toHaveURL(/\/about$/)
+  })
+})
+
+test.describe('portfolio filters and artwork viewer', () => {
+  test('shows the expected project count for every category', async ({ page }) => {
+    await page.goto('/portfolio', { waitUntil: 'domcontentloaded' })
+    for (const [label, expectedCount] of categories) {
+      await page.getByRole('tab', { name: label, exact: true }).click()
+      await expect(page.locator('.portfolio-editorial-grid .editorial-project-card')).toHaveCount(expectedCount)
+    }
+  })
+
+  test('opens every artwork with its image and description', async ({ page }) => {
+    test.setTimeout(120_000)
+    await page.goto('/portfolio', { waitUntil: 'domcontentloaded' })
+    const cards = page.locator('.portfolio-editorial-grid .editorial-project-card')
+    for (let index = 0; index < projects.length; index += 1) {
+      const project = projects[index]
+      await cards.nth(index).click()
+      const dialog = page.getByRole('dialog')
+      await expect(dialog).toBeVisible()
+      await expect(dialog.getByRole('heading', { name: project.title })).toBeVisible()
+      await expect(dialog.locator('#artwork-lightbox-description')).toContainText(project.description)
+      const image = dialog.locator('.artwork-lightbox-media img')
+      await expect(image).toHaveJSProperty('complete', true)
+      expect(await image.evaluate((element) => element.naturalWidth)).toBeGreaterThan(0)
+      await expect(dialog.getByRole('button', { name: 'Close artwork preview' })).toBeVisible()
+      await dialog.getByRole('button', { name: 'Close artwork preview' }).click()
+      await expect(dialog).toHaveCount(0)
+    }
+  })
+
+  test('supports navigation, zoom and mobile-safe artwork scrolling', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/portfolio', { waitUntil: 'domcontentloaded' })
+    await page.locator('.portfolio-editorial-grid .editorial-project-card').first().click()
+    const dialog = page.getByRole('dialog')
+    const media = dialog.locator('.artwork-lightbox-media')
+    const image = media.locator('img')
+    await expect(dialog.getByRole('button', { name: 'Previous artwork' })).toBeDisabled()
+    await expect(dialog.getByRole('button', { name: 'Next artwork' })).toBeEnabled()
+    const firstTitle = await dialog.locator('h2').textContent()
+    await dialog.getByRole('button', { name: 'Next artwork' }).click()
+    await expect(dialog.locator('h2')).not.toHaveText(firstTitle)
+    await media.dblclick()
+    await expect(image).toHaveAttribute('style', /scale\(2\)/)
+    await media.dblclick()
+    await expect(image).toHaveAttribute('style', /scale\(1\)/)
+    expect(await media.evaluate((element) => getComputedStyle(element).touchAction)).toBe('pan-y')
+    const content = dialog.locator('.artwork-lightbox-content')
+    const scrollBefore = await content.evaluate((element) => element.scrollTop)
+    const scrollAfter = await content.evaluate((element) => { element.scrollTop = Math.min(400, element.scrollHeight); return element.scrollTop })
+    expect(scrollAfter).toBeGreaterThan(scrollBefore)
+    await page.getByRole('button', { name: 'Close artwork preview' }).click()
+  })
+})
+
+test.describe('contact enquiry', () => {
+  test('validates required fields and generates a WhatsApp enquiry with Other', async ({ page }) => {
+    await page.goto('/contact', { waitUntil: 'domcontentloaded' })
+    await page.getByRole('button', { name: 'Continue to WhatsApp' }).click()
+    await expect(page.getByRole('alert')).toContainText('complete your name')
+    await page.getByLabel('Full Name').fill('QA Visitor')
+    await page.getByLabel('Phone Number').fill('0712345678')
+    await page.getByLabel('Project Details').fill('Regression test enquiry')
+    await page.getByRole('checkbox', { name: 'Other' }).check()
+    const popupPromise = page.waitForEvent('popup')
+    await page.getByRole('button', { name: 'Continue to WhatsApp' }).click()
+    const popup = await popupPromise
+    expect(popup.url()).toMatch(/(?:wa\.me|api\.whatsapp\.com).*94781978553/)
+    expect(decodeURIComponent(popup.url())).toContain('Other')
+    await popup.close()
+  })
+})
+
+test.describe('responsive layout contracts', () => {
+  for (const [name, viewport] of [
+    ['mobile', { width: 320, height: 844 }],
+    ['tablet', { width: 768, height: 1024 }],
+    ['desktop', { width: 1280, height: 900 }],
+    ['large desktop', { width: 1440, height: 900 }],
+  ]) {
+    test(`${name} portfolio grid responds without overflow`, async ({ page }) => {
+      await page.setViewportSize(viewport)
+      await page.goto('/portfolio', { waitUntil: 'domcontentloaded' })
+      await expect(page.locator('.portfolio-editorial-grid')).toBeVisible()
+      const layout = await page.locator('.portfolio-editorial-grid').evaluate((element) => ({ columns: getComputedStyle(element).gridTemplateColumns.split(' ').length, width: document.documentElement.clientWidth }))
+      const expectedForViewport = layout.width >= 1440 ? 4 : layout.width >= 1024 ? 3 : 2
+      expect(layout.columns).toBe(expectedForViewport)
+      await assertNoHorizontalOverflow(page)
+    })
+  }
+})
