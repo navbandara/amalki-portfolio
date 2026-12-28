@@ -315,7 +315,6 @@ function ProjectCarousel({ items, onProjectOpen, isProjectOpen, ariaLabel = 'Por
   useEffect(() => {
     if (reducedMotion || userPaused || isHovering || isFocused || isDragging || interactionPaused || isProjectOpen || !isVisible || items.length <= effectiveVisible || !step) return undefined
     let frame = 0
-    let startTimer = 0
     let previous = performance.now()
     const flow = (now) => {
       if (hoverPauseRef.current || viewportRef.current?.matches(':hover') || viewportRef.current?.contains(document.activeElement)) {
@@ -328,8 +327,8 @@ function ProjectCarousel({ items, onProjectOpen, isProjectOpen, ariaLabel = 'Por
       setPosition((current) => normalizePosition(current + elapsed * .035))
       frame = window.requestAnimationFrame(flow)
     }
-    startTimer = window.setTimeout(() => { previous = performance.now(); frame = window.requestAnimationFrame(flow) }, 2500)
-    return () => { window.clearTimeout(startTimer); window.cancelAnimationFrame(frame) }
+    frame = window.requestAnimationFrame(flow)
+    return () => window.cancelAnimationFrame(frame)
   }, [effectiveVisible, isDragging, isFocused, isHovering, isProjectOpen, interactionPaused, isVisible, items.length, normalizePosition, reducedMotion, step, userPaused])
   const endDrag = useCallback((event) => {
     if (pointerRef.current.id !== event.pointerId) return

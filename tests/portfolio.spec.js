@@ -146,6 +146,36 @@ test.describe('service detail related projects', () => {
   }
 })
 
+test.describe('shared slider motion contracts', () => {
+  test('starts flowing immediately, pauses on hover and resumes after leaving', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto('/services/illustrations', { waitUntil: 'domcontentloaded' })
+    const carousel = page.locator('.service-related-projects .portfolio-carousel')
+    const viewport = carousel.locator('.portfolio-carousel-viewport')
+    const track = carousel.locator('.portfolio-carousel-track')
+    await viewport.scrollIntoViewIfNeeded()
+    const initial = await track.getAttribute('style')
+    await page.waitForTimeout(700)
+    const flowing = await track.getAttribute('style')
+    expect(flowing).not.toBe(initial)
+    const box = await viewport.boundingBox()
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+    const paused = await track.getAttribute('style')
+    await page.waitForTimeout(500)
+    await expect(track).toHaveAttribute('style', paused)
+    await page.mouse.move(4, 4)
+    await page.waitForTimeout(700)
+    expect(await track.getAttribute('style')).not.toBe(paused)
+  })
+
+  test('uses equal image display heights for every visible related card', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto('/services/poster-designs', { waitUntil: 'domcontentloaded' })
+    const heights = await page.locator('.service-related-projects .portfolio-carousel-card:not([aria-hidden="true"]) .editorial-project-image').evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect().height))
+    expect(Math.max(...heights) - Math.min(...heights)).toBeLessThan(1)
+  })
+})
+
 test.describe('contact enquiry', () => {
   test('validates required fields and generates a WhatsApp enquiry with Other', async ({ page }) => {
     await page.goto('/contact', { waitUntil: 'domcontentloaded' })
