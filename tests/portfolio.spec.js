@@ -62,6 +62,38 @@ test.describe('mobile navigation', () => {
     await expect(page).toHaveURL(/\/about$/)
   })
 })
+
+test.describe('homepage featured project layout', () => {
+  for (const [name, width] of [
+    ['small mobile', 320],
+    ['mobile', 375],
+    ['mobile wide', 390],
+    ['tablet', 768],
+    ['desktop', 1024],
+    ['large desktop', 1440],
+  ]) {
+    test(`${name} keeps four featured projects responsive`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto('/', { waitUntil: 'domcontentloaded' })
+      const section = page.locator('.home-services')
+      const cards = section.locator('.home-featured-project')
+      await expect(cards).toHaveCount(4)
+      const layout = await section.locator('.home-featured-projects').evaluate((element) => ({
+        columns: getComputedStyle(element).gridTemplateColumns.split(' ').length,
+        widths: [...element.querySelectorAll('.home-featured-project')].map((card) => card.getBoundingClientRect().width),
+        imageObjectFit: getComputedStyle(element.querySelector('.home-featured-project-image img')).objectFit,
+        imageHeights: [...element.querySelectorAll('.home-featured-project-image')].map((image) => image.getBoundingClientRect().height),
+      }))
+      expect(layout.columns).toBe(width >= 1024 ? 4 : 2)
+      expect(Math.max(...layout.widths) - Math.min(...layout.widths)).toBeLessThan(1)
+      expect(Math.max(...layout.imageHeights) - Math.min(...layout.imageHeights)).toBeLessThan(1)
+      expect(layout.imageObjectFit).toBe('contain')
+      await expect(section.getByRole('link', { name: /See more/ })).toHaveAttribute('href', '/portfolio')
+      await assertNoHorizontalOverflow(page)
+    })
+  }
+})
+
 test.describe('portfolio filters and artwork viewer', () => {
   test('shows the expected project count for every category', async ({ page }) => {
     await page.goto('/portfolio', { waitUntil: 'domcontentloaded' })
