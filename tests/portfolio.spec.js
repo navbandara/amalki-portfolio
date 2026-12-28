@@ -116,6 +116,36 @@ test.describe('portfolio filters and artwork viewer', () => {
   })
 })
 
+test.describe('service detail related projects', () => {
+  for (const [slug, category, label, serviceLabel = label] of [
+    ['illustrations', 'illustrations', 'Illustrations'],
+    ['character-illustrations', 'character-illustrations', 'Character Illustrations'],
+    ['childrens-book-illustrations', 'childrens-book-illustrations', "Children's Book Illustrations"],
+    ['poster-designs', 'poster-designs', 'Poster Designs'],
+    ['social-media-post-design', 'social-media-post-design', 'Social Media Post Designs', 'Social Media Post Design'],
+  ]) {
+    test(`${label} detail page shows only related projects`, async ({ page }) => {
+      const expectedProjects = projects.filter((project) => project.category === category)
+      await page.goto(`/services/${slug}`, { waitUntil: 'domcontentloaded' })
+      const related = page.locator('.service-related-projects')
+      await expect(related).toBeVisible()
+      await expect(related.getByRole('heading', { name: 'Related Projects.' })).toBeVisible()
+      const cards = related.locator('.portfolio-carousel-card:not([aria-hidden="true"])')
+      await expect(cards).toHaveCount(expectedProjects.length)
+      await expect(related.locator('.portfolio-carousel')).toHaveAttribute('aria-label', `Related ${serviceLabel} projects`)
+      for (let index = 0; index < expectedProjects.length; index += 1) {
+        await expect(cards.nth(index)).toHaveAttribute('href', `/portfolio/${slugify(expectedProjects[index].title)}`)
+        await expect(cards.nth(index).locator('.editorial-project-meta span')).toHaveText(label)
+      }
+      await cards.first().click({ force: true })
+      await expect(page.getByRole('dialog')).toBeVisible()
+      await expect(page.getByRole('dialog').getByRole('heading', { name: expectedProjects[0].title })).toBeVisible()
+      await page.getByRole('button', { name: 'Close artwork preview' }).click()
+      await assertNoHorizontalOverflow(page)
+    })
+  }
+})
+
 test.describe('contact enquiry', () => {
   test('validates required fields and generates a WhatsApp enquiry with Other', async ({ page }) => {
     await page.goto('/contact', { waitUntil: 'domcontentloaded' })
