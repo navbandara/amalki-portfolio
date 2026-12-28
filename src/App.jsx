@@ -448,7 +448,7 @@ function ServiceCarousel() {
     return () => observer?.disconnect()
   }, [])
   useEffect(() => {
-    if (reducedMotion || userPaused || isHovering || isFocused || isDragging || interactionPaused || !isVisible || serviceItems.length <= effectiveVisible || !step) return undefined
+    if (reducedMotion || userPaused || isHovering || isFocused || isDragging || interactionPaused || !isVisible || serviceItems.length <= 1 || !step) return undefined
     let frame = 0
     let startTimer = 0
     let previous = performance.now()
@@ -499,7 +499,7 @@ function ServiceCarousel() {
   }
   const currentIndex = step ? Math.floor(position / step) % serviceItems.length : 0
   const transform = `translate3d(${-position + dragOffset}px, 0, 0)`
-  const cards = desiredVisible < serviceItems.length ? [...serviceItems, ...serviceItems] : serviceItems
+  const cards = serviceItems.length > 1 ? [...serviceItems, ...serviceItems] : serviceItems
   return <div className="services-carousel" role="region" aria-roledescription="carousel" aria-label="Creative services">
     <div className="services-carousel-toolbar"><p className="services-carousel-status" aria-live="polite">{currentIndex + 1} of {serviceItems.length}</p><div className="services-carousel-controls"><button className="services-carousel-control" type="button" onClick={() => move(-1)} aria-label="Previous services"><ArrowLeft size={17} /></button><button className="services-carousel-control" type="button" onClick={() => move(1)} aria-label="Next services"><ArrowRight size={17} /></button><button className="services-carousel-control services-carousel-play" type="button" onClick={() => setUserPaused((current) => !current)} aria-label={userPaused ? 'Play automatic services slider' : 'Pause automatic services slider'} aria-pressed={userPaused}>{userPaused ? <Play size={16} /> : <Pause size={16} />}</button></div></div>
     <div ref={viewportRef} className={`services-carousel-viewport${isDragging ? ' is-dragging' : ''}`} style={{ '--services-visible': effectiveVisible }} onMouseEnter={() => { hoverPauseRef.current = true; setIsHovering(true) }} onMouseLeave={() => { hoverPauseRef.current = false; setIsHovering(false) }} onFocus={() => setIsFocused(true)} onBlur={() => setIsFocused(false)} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onClickCapture={handleClickCapture} onKeyDown={(event) => { if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1) } if (event.key === 'ArrowRight') { event.preventDefault(); move(1) } }} tabIndex="0" aria-label="Use arrow keys to browse services"><div ref={trackRef} className="services-carousel-track" style={{ transform }}>{cards.map((service, index) => { const Icon = service.icon; const clone = index >= serviceItems.length; return <Link className="services-carousel-card" key={`${service.slug}-${index}`} to={`/services/${service.slug}`} aria-hidden={clone || undefined} tabIndex={clone ? -1 : undefined}><span className="services-carousel-icon"><Icon size={23} strokeWidth={1.5} /></span><h2>{service.label}</h2><p>{service.description}</p><ArrowUpRight className="services-carousel-arrow" size={18} /></Link>})}</div></div>
