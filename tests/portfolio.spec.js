@@ -212,6 +212,20 @@ test.describe('service detail related projects', () => {
 })
 
 test.describe('shared slider motion contracts', () => {
+  for (const [name, width] of [['mobile', 375], ['mobile wide', 390], ['tablet', 768], ['desktop', 1024]]) {
+    test(`${name} track visibly moves over five seconds`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto('/portfolio', { waitUntil: 'domcontentloaded' })
+      const viewport = page.locator('.portfolio-carousel-viewport')
+      await viewport.scrollIntoViewIfNeeded()
+      const track = page.locator('.portfolio-carousel-track')
+      const start = await track.evaluate((element) => element.getBoundingClientRect().left)
+      await page.waitForTimeout(5000)
+      const end = await track.evaluate((element) => element.getBoundingClientRect().left)
+      expect(end - start).toBeLessThan(-240)
+    })
+  }
+
   for (const [name, width] of [['mobile', 375], ['tablet', 768], ['desktop', 1024], ['large desktop', 1440]]) {
     test(`${name} autoplay works with two-project categories`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 })

@@ -329,7 +329,7 @@ function ProjectCarousel({ items, onProjectOpen, isProjectOpen, ariaLabel = 'Por
       }
       const elapsed = Math.min(48, now - previous)
       previous = now
-      setPosition((current) => normalizePosition(current + elapsed * .035))
+      setPosition((current) => normalizePosition(current + elapsed * .06))
       frame = window.requestAnimationFrame(flow)
     }
     frame = window.requestAnimationFrame(flow)
