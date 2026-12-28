@@ -106,6 +106,7 @@ test.describe('portfolio filters and artwork viewer', () => {
   test('opens every artwork with its image and description', async ({ page }) => {
     test.setTimeout(120_000)
     await page.goto('/portfolio', { waitUntil: 'domcontentloaded' })
+    await page.getByRole('button', { name: 'Pause automatic project slider' }).click()
     const cards = page.locator('.portfolio-carousel-card:not([aria-hidden="true"])')
     for (let index = 0; index < projects.length; index += 1) {
       const project = projects[index]
@@ -224,6 +225,18 @@ test.describe('shared slider motion contracts', () => {
       await assertNoHorizontalOverflow(page)
     })
   }
+
+  test('touch pointer entry does not create a sticky hover pause', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/services/childrens-book-illustrations', { waitUntil: 'domcontentloaded' })
+    const carousel = page.locator('.service-related-projects .portfolio-carousel')
+    const viewport = carousel.locator('.portfolio-carousel-viewport')
+    const track = carousel.locator('.portfolio-carousel-track')
+    await viewport.dispatchEvent('pointerenter', { pointerType: 'touch', pointerId: 1 })
+    const initial = await track.getAttribute('style')
+    await page.waitForTimeout(700)
+    expect(await track.getAttribute('style')).not.toBe(initial)
+  })
 
   test('starts flowing immediately, pauses on hover and resumes after leaving', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 })

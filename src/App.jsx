@@ -322,7 +322,7 @@ function ProjectCarousel({ items, onProjectOpen, isProjectOpen, ariaLabel = 'Por
     let frame = 0
     let previous = performance.now()
     const flow = (now) => {
-      if (hoverPauseRef.current || viewportRef.current?.matches(':hover') || viewportRef.current?.contains(document.activeElement)) {
+      if (hoverPauseRef.current || viewportRef.current?.contains(document.activeElement)) {
         previous = now
         frame = window.requestAnimationFrame(flow)
         return
@@ -369,6 +369,16 @@ function ProjectCarousel({ items, onProjectOpen, isProjectOpen, ariaLabel = 'Por
     event.stopPropagation()
     suppressClickRef.current = false
   }
+  const handlePointerEnter = (event) => {
+    if (event.pointerType !== 'mouse') return
+    hoverPauseRef.current = true
+    setIsHovering(true)
+  }
+  const handlePointerLeave = (event) => {
+    if (event.pointerType !== 'mouse') return
+    hoverPauseRef.current = false
+    setIsHovering(false)
+  }
   const currentIndex = step && items.length ? Math.floor(position / step) % items.length : 0
   const transform = `translate3d(${-position + dragOffset}px, 0, 0)`
   return <div className={`portfolio-carousel ${className}`.trim()} role="region" aria-roledescription="carousel" aria-label={ariaLabel}>
@@ -380,7 +390,7 @@ function ProjectCarousel({ items, onProjectOpen, isProjectOpen, ariaLabel = 'Por
         <button className="portfolio-carousel-control portfolio-carousel-play" type="button" onClick={() => setUserPaused((current) => !current)} aria-label={userPaused ? 'Play automatic project slider' : 'Pause automatic project slider'} aria-pressed={userPaused}>{userPaused ? <Play size={16} /> : <Pause size={16} />}</button>
       </div>
     </div>
-    <div ref={viewportRef} className={`portfolio-carousel-viewport${isDragging ? ' is-dragging' : ''}`} style={{ '--carousel-visible': effectiveVisible }} onMouseEnter={() => { hoverPauseRef.current = true; setIsHovering(true) }} onMouseLeave={() => { hoverPauseRef.current = false; setIsHovering(false) }} onFocus={() => setIsFocused(true)} onBlur={() => setIsFocused(false)} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onClickCapture={handleClickCapture} onKeyDown={(event) => { if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1) } if (event.key === 'ArrowRight') { event.preventDefault(); move(1) } if (event.key === 'Home') { event.preventDefault(); setPosition(0) } if (event.key === 'End') { event.preventDefault(); setPosition(normalizePosition(Math.max(0, cycleLength - step))) } }} tabIndex="0" aria-label="Use arrow keys to browse projects">
+    <div ref={viewportRef} className={`portfolio-carousel-viewport${isDragging ? ' is-dragging' : ''}`} style={{ '--carousel-visible': effectiveVisible }} onPointerEnter={handlePointerEnter} onPointerLeave={handlePointerLeave} onFocus={() => setIsFocused(true)} onBlur={() => setIsFocused(false)} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onClickCapture={handleClickCapture} onKeyDown={(event) => { if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1) } if (event.key === 'ArrowRight') { event.preventDefault(); move(1) } if (event.key === 'Home') { event.preventDefault(); setPosition(0) } if (event.key === 'End') { event.preventDefault(); setPosition(normalizePosition(Math.max(0, cycleLength - step))) } }} tabIndex="0" aria-label="Use arrow keys to browse projects">
       <div ref={trackRef} className="portfolio-carousel-track" style={{ transform }}>
         {visualItems.map((project, projectIndex) => <ProjectCard key={`${project.image}-${projectIndex}`} project={project} eager={projectIndex < effectiveVisible} className="portfolio-carousel-card" ariaHidden={projectIndex >= items.length} onProjectOpen={handleCardOpen} />)}
       </div>
