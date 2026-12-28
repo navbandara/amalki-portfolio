@@ -8540,99 +8540,63 @@ body .footer-contact-links .whatsapp-mark {
   }
 }
 
-/* Homepage featured category artwork. */
-.home-featured-projects {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(12px, 1.6vw, 22px);
-  margin: 0 0 34px;
+/* Homepage service-row project previews. */
+.home-page .home-service-card.has-preview {
+  grid-template-columns: 72px 28px minmax(0, 1fr) 20px;
 }
 
-.home-featured-project {
+.home-service-preview {
   display: block;
-  min-width: 0;
-  color: var(--text);
-}
-
-.home-featured-project-image {
-  display: block;
+  width: 72px;
+  height: 56px;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: rgba(33, 16, 37, .52);
-  box-shadow: inset 0 1px 0 rgba(245, 243, 240, .05);
+  border: 1px solid rgba(245, 243, 240, .14);
+  border-radius: 8px;
+  background: rgba(33, 16, 37, .7);
+  grid-column: 1;
+  grid-row: 1 / span 2;
 }
 
-.home-featured-project-image img {
+.home-service-preview img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  transition: transform .45s cubic-bezier(.2, .65, .3, 1), border-color .35s ease;
+  transition: transform .45s cubic-bezier(.2, .65, .3, 1);
 }
 
-.home-featured-project:hover .home-featured-project-image,
-.home-featured-project:focus-visible .home-featured-project-image {
-  border-color: rgba(217, 118, 82, .68);
+.home-page .home-service-card.has-preview > svg:first-of-type {
+  grid-column: 2;
 }
 
-.home-featured-project:hover .home-featured-project-image img,
-.home-featured-project:focus-visible .home-featured-project-image img {
+.home-page .home-service-card.has-preview h3,
+.home-page .home-service-card.has-preview p {
+  grid-column: 3;
+}
+
+.home-page .home-service-card.has-preview > svg:last-child {
+  grid-column: 4;
+}
+
+.home-page .home-service-card:hover .home-service-preview img,
+.home-page .home-service-card:focus-visible .home-service-preview img {
   transform: scale(1.025);
 }
 
-.home-featured-project-meta {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 3px;
-  padding: 11px 2px 0;
-}
-
-.home-featured-project-meta small {
-  color: var(--accent);
-  font-size: .68rem;
-  letter-spacing: .12em;
-  line-height: 1.3;
-  text-transform: uppercase;
-}
-
-.home-featured-project-meta strong {
-  overflow-wrap: anywhere;
-  font-family: var(--font-heading);
-  font-size: clamp(.95rem, 1.15vw, 1.08rem);
-  font-weight: 500;
-  line-height: 1.3;
-}
-
 @media (max-width: 767px) {
-  .home-featured-projects {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px 12px;
-    margin-bottom: 26px;
+  .home-page .home-service-card.has-preview {
+    grid-template-columns: 54px 24px minmax(0, 1fr) 18px;
+    column-gap: 11px;
   }
 
-  .home-featured-project-image {
-    border-radius: 11px;
-  }
-
-  .home-featured-project-meta {
-    padding-top: 8px;
-  }
-
-  .home-featured-project-meta small {
-    font-size: .6rem;
-    letter-spacing: .08em;
-  }
-
-  .home-featured-project-meta strong {
-    font-size: .9rem;
+  .home-service-preview {
+    width: 54px;
+    height: 44px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-featured-project-image img {
+  .home-service-preview img {
     transition-duration: .01ms;
   }
 }
