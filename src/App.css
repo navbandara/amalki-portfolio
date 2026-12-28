@@ -8669,7 +8669,8 @@ body .footer-contact-links .whatsapp-mark {
 }
 
 .portfolio-carousel-card {
-  flex: 0 0 calc((100% - (var(--carousel-visible) - 1) * var(--carousel-gap)) / var(--carousel-visible));
+  flex: 0 0 min(260px, calc((100% - (var(--carousel-visible) - 1) * var(--carousel-gap)) / var(--carousel-visible)));
+  max-width: 260px;
 }
 
 .portfolio-carousel-card .editorial-project-image {
@@ -8692,6 +8693,11 @@ body .footer-contact-links .whatsapp-mark {
   .portfolio-carousel {
     --carousel-gap: 14px;
   }
+
+  .portfolio-carousel-card {
+    flex-basis: min(200px, calc((100% - (var(--carousel-visible) - 1) * var(--carousel-gap)) / var(--carousel-visible)));
+    max-width: 200px;
+  }
 }
 
 @media (max-width: 767px) {
@@ -8707,6 +8713,11 @@ body .footer-contact-links .whatsapp-mark {
   .portfolio-carousel-control {
     width: 36px;
     height: 36px;
+  }
+
+  .portfolio-carousel-card {
+    flex-basis: min(140px, calc((100% - (var(--carousel-visible) - 1) * var(--carousel-gap)) / var(--carousel-visible)));
+    max-width: 140px;
   }
 
   .portfolio-carousel-hint {

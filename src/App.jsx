@@ -269,7 +269,7 @@ function ProjectCarousel({ items, onProjectOpen, isProjectOpen, ariaLabel = 'Por
   const [userPaused, setUserPaused] = useState(false)
   const [interactionPaused, setInteractionPaused] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const effectiveVisible = Math.min(desiredVisible, Math.max(items.length, 1))
+  const effectiveVisible = desiredVisible
   const cycleLength = items.length * step
   const normalizePosition = useCallback((value) => cycleLength ? ((value % cycleLength) + cycleLength) % cycleLength : 0, [cycleLength])
   const pauseAfterInteraction = useCallback(() => {

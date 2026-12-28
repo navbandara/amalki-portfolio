@@ -148,6 +148,38 @@ test.describe('portfolio filters and artwork viewer', () => {
   })
 })
 
+test.describe('small category card sizing', () => {
+  for (const [name, width] of [
+    ['small mobile', 320],
+    ['mobile', 375],
+    ['mobile wide', 390],
+    ['tablet', 768],
+    ['desktop', 1024],
+    ['large desktop', 1440],
+    ['ultra-wide desktop', 1920],
+  ]) {
+    test(`${name} keeps two-project cards at standard size`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 })
+      for (const [route, filter] of [['/portfolio', "Children's Book Illustrations"], ['/services/childrens-book-illustrations', null], ['/services/social-media-post-design', null]]) {
+        await page.goto(route, { waitUntil: 'domcontentloaded' })
+        if (filter) await page.getByRole('tab', { name: filter, exact: true }).click()
+        const carousel = page.locator(route === '/portfolio' ? '.portfolio-carousel' : '.service-related-projects .portfolio-carousel')
+        const cards = carousel.locator('.portfolio-carousel-card:not([aria-hidden="true"])')
+        await expect(cards).toHaveCount(route === '/services/social-media-post-design' ? 2 : 2)
+        const sizing = await carousel.locator('.portfolio-carousel-viewport').evaluate((viewport) => {
+          const card = viewport.querySelector('.portfolio-carousel-card')
+          const gap = Number.parseFloat(getComputedStyle(viewport.querySelector('.portfolio-carousel-track')).gap) || 0
+          return { cardWidth: card.getBoundingClientRect().width, viewportWidth: viewport.getBoundingClientRect().width, gap }
+        })
+        const maxWidth = width >= 1024 ? 260 : width >= 768 ? 200 : 140
+        expect(sizing.cardWidth).toBeLessThanOrEqual(maxWidth + 1)
+        expect(sizing.cardWidth).toBeLessThan(sizing.viewportWidth / 2 - sizing.gap / 2 + 1)
+        await assertNoHorizontalOverflow(page)
+      }
+    })
+  }
+})
+
 test.describe('service detail related projects', () => {
   for (const [slug, category, label, serviceLabel = label] of [
     ['illustrations', 'illustrations', 'Illustrations'],
