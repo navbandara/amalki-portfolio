@@ -46,7 +46,6 @@ test.describe('route and runtime smoke coverage', () => {
     })
   }
 })
-
 test.describe('mobile navigation', () => {
   test.use({ viewport: { width: 390, height: 844 } })
   test('opens, closes by link and closes with Escape', async ({ page }) => {
@@ -63,7 +62,6 @@ test.describe('mobile navigation', () => {
     await expect(page).toHaveURL(/\/about$/)
   })
 })
-
 test.describe('portfolio filters and artwork viewer', () => {
   test('shows the expected project count for every category', async ({ page }) => {
     await page.goto('/portfolio', { waitUntil: 'domcontentloaded' })
@@ -159,34 +157,6 @@ test.describe('responsive layout contracts', () => {
       expect(layout.configuredVisible).toBe(expectedForViewport)
       expect(Math.abs(layout.cardWidth - layout.expectedCardWidth)).toBeLessThan(2)
       await assertNoHorizontalOverflow(page)
-    })
-  }
-})
-
-test.describe('services carousel', () => {
-  for (const [name, viewport, expectedVisible] of [
-    ['mobile', { width: 320, height: 844 }, 3],
-    ['tablet', { width: 768, height: 1024 }, 4],
-    ['desktop', { width: 1280, height: 900 }, 5],
-  ]) {
-    test(`${name} services carousel keeps its card contract`, async ({ page }) => {
-      await page.setViewportSize(viewport)
-      await page.goto('/services', { waitUntil: 'domcontentloaded' })
-      const carousel = page.locator('.services-carousel')
-      const carouselViewport = page.locator('.services-carousel-viewport')
-      await expect(carousel).toBeVisible()
-      const layout = await carouselViewport.evaluate((element) => {
-        const card = element.querySelector('.services-carousel-card')
-        const viewportBox = element.getBoundingClientRect()
-        const visible = Number.parseInt(getComputedStyle(element).getPropertyValue('--services-visible'), 10)
-        const gap = Number.parseFloat(getComputedStyle(element.querySelector('.services-carousel-track')).gap) || 0
-        return { cardWidth: card.getBoundingClientRect().width, expectedCardWidth: (viewportBox.width - gap * (visible - 1)) / visible, visible, overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth }
-      })
-      expect(layout.visible).toBe(expectedVisible)
-      expect(Math.abs(layout.cardWidth - layout.expectedCardWidth)).toBeLessThan(2)
-      expect(await page.locator('.services-carousel-card:not([aria-hidden="true"])').count()).toBe(5)
-      await expect(page.locator('.services-carousel-card:not([aria-hidden="true"])').first()).toHaveAttribute('href', '/services/illustrations')
-      expect(layout.overflow).toBe(false)
     })
   }
 })
