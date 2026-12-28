@@ -35,13 +35,6 @@
     "featured": true
   },
   {
-    "title": "Scary",
-    "category": "poster-designs",
-    "image": "/images/projects/scary.webp",
-    "description": "A dark conceptual poster that uses unsettling imagery, dramatic contrast and concentrated composition to create tension. The visual treatment keeps the subject immediate while giving the piece a distinctive atmospheric and cinematic quality.",
-    "featured": true
-  },
-  {
     "title": "Blueberry",
     "category": "poster-designs",
     "image": "/images/projects/blueberry.webp",
@@ -155,14 +148,6 @@
     "image": "/images/projects/lost-in-melody.webp",
     "description": "A contemporary digital portrait capturing a quiet moment of musical escape through expressive lighting and realistic textures.",
     "alt": "Lost in Melody contemporary digital portrait with expressive lighting and realistic textures.",
-    "featured": false
-  },
-  {
-    "title": "Peacock Enchantress",
-    "category": "character-illustrations",
-    "image": "/images/projects/peacock-enchantress.webp",
-    "description": "A fantasy character inspired by peacock motifs, luminous details, flowing hair and rich emerald tones.",
-    "alt": "Peacock Enchantress fantasy character with peacock motifs, flowing hair and emerald tones.",
     "featured": false
   },
   {
