@@ -79,7 +79,33 @@ function Footer() { return <footer className="footer"><div className="footer-bra
 function usePageMeta(route) { useEffect(() => { const project = route.name === 'project' ? projectBySlug(route.slug) : null; const service = route.name === 'service' ? serviceBySlug(route.slug) : null; const titles = { home: 'Amalki Nayanathara | Graphic Designer & Digital Illustrator', about: 'About | Amalki Nayanathara', portfolio: 'Portfolio | Amalki Nayanathara', services: 'Services | Amalki Nayanathara', service: `${service?.label || 'Service'} | Amalki Nayanathara`, contact: 'Contact | Amalki Nayanathara', 'not-found': 'Page Not Found | Amalki Nayanathara' }; const title = project ? `${project.title} | Amalki Nayanathara` : (titles[route.name] || titles['not-found']); const description = project ? projectDescription(project) : service?.description || 'Explore the creative portfolio of Amalki Nayanathara, a Sri Lankan graphic designer and digital illustrator.'; document.title = title; const setMeta = (selector, attribute, content) => { const element = document.head.querySelector(selector); if (element) element.setAttribute(attribute, content) }; setMeta('meta[name="description"]', 'content', description); setMeta('meta[property="og:title"]', 'content', title); setMeta('meta[property="og:description"]', 'content', description); setMeta('meta[name="twitter:title"]', 'content', title); setMeta('meta[name="twitter:description"]', 'content', description); setMeta('link[rel="canonical"]', 'href', `https://amalki-portfolio.pages.dev${window.location.pathname}`) }, [route]) }
 function Reveal({ children, className = '' }) { return <div className={`reveal ${className}`}>{children}</div> }
 function SectionHeading({ title, copy }) { return <div className="section-heading reveal"><h2>{title}</h2>{copy && <p className="section-copy">{copy}</p>}</div> }
-function usePageAnimations(route) { useEffect(() => { const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; const context = gsap.context(() => { const elements = gsap.utils.toArray('.reveal'); if (!elements.length) return; gsap.set(elements, { opacity: 1, y: 0 }); if (!reduced) elements.forEach((element) => gsap.fromTo(element, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .65, ease: 'power2.out', scrollTrigger: { trigger: element, start: 'top 90%', once: true } })); requestAnimationFrame(() => ScrollTrigger.refresh()) }); return () => context.revert() }, [route]) }
+function usePageAnimations(route) {
+  useEffect(() => {
+    const elements = [...document.querySelectorAll('.reveal')]
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!elements.length || reducedMotion || !('IntersectionObserver' in window)) return undefined
+    const root = document.documentElement
+    let fallbackTimer
+    elements.forEach((element, index) => element.style.setProperty('--reveal-delay', `${Math.min(index * 35, 210)}ms`))
+    root.classList.add('reveal-ready')
+    const reveal = (element) => {
+      element.classList.add('is-visible')
+      observer.unobserve(element)
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) reveal(entry.target) })
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 })
+    elements.forEach((element) => observer.observe(element))
+    fallbackTimer = window.setTimeout(() => elements.forEach((element) => element.classList.add('is-visible')), 1400)
+    requestAnimationFrame(() => ScrollTrigger.refresh())
+    return () => {
+      observer.disconnect()
+      window.clearTimeout(fallbackTimer)
+      elements.forEach((element) => { element.classList.remove('is-visible'); element.style.removeProperty('--reveal-delay') })
+      root.classList.remove('reveal-ready')
+    }
+  }, [route])
+}
 
 const ProjectCard = memo(function ProjectCard({ project, eager = false, className = '', onProjectOpen, ariaHidden = false }) { const handleClick = (event) => { if (!onProjectOpen) return; event.preventDefault(); onProjectOpen(project) }; return <Link className={`editorial-project-card ${className}`} to={projectPath(project)} onClick={handleClick} aria-hidden={ariaHidden || undefined} tabIndex={ariaHidden ? -1 : undefined}><div className="editorial-project-image"><img src={project.image} alt={ariaHidden ? '' : project.alt || `${project.title} — ${portfolioCategoryFor(project)}`} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" /></div><div className="editorial-project-meta"><span>{portfolioCategoryFor(project)}</span><strong>{project.title}</strong><ArrowUpRight size={16} /></div></Link> })
 function ProjectGrid({ items, className = '', eagerFirst = true, onProjectOpen }) { return <div className={`editorial-project-grid ${className}`}>{items.map((project, index) => <ProjectCard key={project.image} project={project} eager={eagerFirst && index < 2} onProjectOpen={onProjectOpen ? (selected) => onProjectOpen(selected, items) : undefined} />)}</div> }
