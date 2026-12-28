@@ -111,7 +111,54 @@ function Header({ routeName }) {
 }
 function Footer() { return <footer className="footer"><div className="footer-brand"><Link to="/"><img src="/images/logo.png" alt="AMALKI" decoding="async" /></Link><span>Design Beyond the Ordinary<br /><small>Graphic Designer & Digital Illustrator</small></span></div><nav className="footer-nav" aria-label="Footer navigation">{navItems.map(([label, path]) => <Link key={path} to={path}>{label}</Link>)}</nav><div className="footer-contact-links"><a href="mailto:nayanatharaamalki99@gmail.com" aria-label="Email Amalki"><Mail size={16} /></a><a href="https://wa.me/94781978553" target="_blank" rel="noreferrer" aria-label="WhatsApp Amalki"><WhatsAppMark size={16} /></a><a href="tel:+94781978553" aria-label="Call Amalki"><Phone size={16} /></a></div><p>© {new Date().getFullYear()} AMALKI. All rights reserved.</p></footer> }
 
-function usePageMeta(route) { useEffect(() => { const project = route.name === 'project' ? projectBySlug(route.slug) : null; const service = route.name === 'service' ? serviceBySlug(route.slug) : null; const titles = { home: 'Amalki Nayanathara | Graphic Designer & Digital Illustrator', about: 'About | Amalki Nayanathara', portfolio: 'Portfolio | Amalki Nayanathara', services: 'Services | Amalki Nayanathara', service: `${service?.label || 'Service'} | Amalki Nayanathara`, contact: 'Contact | Amalki Nayanathara', 'not-found': 'Page Not Found | Amalki Nayanathara' }; const title = project ? `${project.title} | Amalki Nayanathara` : (titles[route.name] || titles['not-found']); const description = project ? projectDescription(project) : service?.description || 'Explore the creative portfolio of Amalki Nayanathara, a Sri Lankan graphic designer and digital illustrator.'; document.title = title; const setMeta = (selector, attribute, content) => { const element = document.head.querySelector(selector); if (element) element.setAttribute(attribute, content) }; setMeta('meta[name="description"]', 'content', description); setMeta('meta[property="og:title"]', 'content', title); setMeta('meta[property="og:description"]', 'content', description); setMeta('meta[name="twitter:title"]', 'content', title); setMeta('meta[name="twitter:description"]', 'content', description); setMeta('link[rel="canonical"]', 'href', `https://amalki-portfolio.pages.dev${window.location.pathname}`) }, [route]) }
+function usePageMeta(route) {
+  useEffect(() => {
+    const SITE_URL = 'https://amalki.live'
+    const project = route.name === 'project' ? projectBySlug(route.slug) : null
+    const service = route.name === 'service' ? serviceBySlug(route.slug) : null
+    const titles = { home: 'Amalki Nayanathara | Graphic Designer & Digital Illustrator', about: 'About | Amalki Nayanathara', portfolio: 'Portfolio | Amalki Nayanathara', services: 'Services | Amalki Nayanathara', service: `${service?.label || 'Service'} | Amalki Nayanathara`, contact: 'Contact | Amalki Nayanathara', 'not-found': 'Page Not Found | Amalki Nayanathara' }
+    const descriptions = {
+      home: 'Explore the creative portfolio of Amalki Nayanathara, a Sri Lankan graphic designer and digital illustrator creating expressive visuals through thoughtful design and meaningful storytelling.',
+      about: 'Meet Amalki Nayanathara, a Sri Lankan graphic designer and digital illustrator with a thoughtful, expressive approach to visual storytelling.',
+      portfolio: 'Explore illustrations, character art, children’s book illustrations, poster designs and social media post designs by Amalki Nayanathara.',
+      services: 'Explore illustration, character illustration, children’s book illustration, poster design and social media design services by Amalki Nayanathara.',
+      contact: 'Get in touch with Amalki Nayanathara to discuss an illustration or graphic design project.',
+    }
+    const title = project ? `${project.title} | Amalki Nayanathara` : (titles[route.name] || titles['not-found'])
+    const description = project ? projectDescription(project) : service?.description || descriptions[route.name] || 'Explore the creative portfolio of Amalki Nayanathara.'
+    const canonicalPath = project ? `/portfolio/${route.slug}` : service ? `/services/${route.slug}` : route.name === 'home' ? '/' : route.name === 'not-found' ? '/404' : `/${route.name}`
+    const canonicalUrl = `${SITE_URL}${canonicalPath}`
+    const imageUrl = project ? `${SITE_URL}${project.image}` : `${SITE_URL}/images/profile.jpg`
+    const setMeta = (selector, attribute, content) => {
+      let element = document.head.querySelector(selector)
+      if (!element) { element = document.createElement('meta'); document.head.appendChild(element) }
+      element.setAttribute(attribute, content)
+    }
+    document.title = title
+    setMeta('meta[name="description"]', 'content', description)
+    setMeta('meta[name="robots"]', 'content', route.name === 'not-found' ? 'noindex, nofollow' : 'index, follow')
+    setMeta('meta[property="og:title"]', 'content', title)
+    setMeta('meta[property="og:description"]', 'content', description)
+    setMeta('meta[property="og:type"]', 'content', project ? 'article' : 'website')
+    setMeta('meta[property="og:url"]', 'content', canonicalUrl)
+    setMeta('meta[property="og:image"]', 'content', imageUrl)
+    setMeta('meta[property="og:image:alt"]', 'content', project?.alt || title)
+    setMeta('meta[name="twitter:title"]', 'content', title)
+    setMeta('meta[name="twitter:description"]', 'content', description)
+    setMeta('meta[name="twitter:image"]', 'content', imageUrl)
+    setMeta('meta[name="twitter:image:alt"]', 'content', project?.alt || title)
+    const canonical = document.head.querySelector('link[rel="canonical"]') || document.head.appendChild(document.createElement('link'))
+    canonical.setAttribute('rel', 'canonical')
+    canonical.setAttribute('href', canonicalUrl)
+    const graph = [{ '@type': 'Person', '@id': `${SITE_URL}/#person`, name: 'Amalki Nayanathara', jobTitle: 'Graphic Designer & Digital Illustrator', address: { '@type': 'PostalAddress', addressCountry: 'LK' }, email: 'mailto:nayanatharaamalki99@gmail.com', telephone: '+94781978553' }, { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: 'AMALKI Portfolio', publisher: { '@id': `${SITE_URL}/#person` } }]
+    if (project) graph.push({ '@type': 'CreativeWork', '@id': `${canonicalUrl}#creativework`, name: project.title, description, image: imageUrl, url: canonicalUrl, genre: portfolioCategoryFor(project), creator: { '@id': `${SITE_URL}/#person` } })
+    if (project || service) graph.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` }, { '@type': 'ListItem', position: 2, name: project ? 'Portfolio' : 'Services', item: `${SITE_URL}/${project ? 'portfolio' : 'services'}` }, { '@type': 'ListItem', position: 3, name: project?.title || service.label, item: canonicalUrl }] })
+    const structuredData = document.getElementById('structured-data') || document.head.appendChild(document.createElement('script'))
+    structuredData.id = 'structured-data'
+    structuredData.type = 'application/ld+json'
+    structuredData.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
+  }, [route])
+}
 function Reveal({ children, className = '' }) { return <div className={`reveal ${className}`}>{children}</div> }
 function SectionHeading({ title, copy }) { return <div className="section-heading reveal"><h2>{title}</h2>{copy && <p className="section-copy">{copy}</p>}</div> }
 function usePageAnimations(route) {

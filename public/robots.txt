@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://amalki-portfolio.pages.dev/sitemap.xml
+
+Sitemap: https://amalki.live/sitemap.xml
