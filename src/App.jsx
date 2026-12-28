@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, Check, Ellipsis, Fingerprint, GraduationCap, LayoutTemplate, Lightbulb, LockKeyhole, Mail, MapPin, Menu, MessageCircle, Palette, Pause, PenLine, PenTool, Phone, Play, Search, Share2, UserRound, X } from 'lucide-react'
@@ -81,7 +81,7 @@ function Reveal({ children, className = '' }) { return <div className={`reveal $
 function SectionHeading({ title, copy }) { return <div className="section-heading reveal"><h2>{title}</h2>{copy && <p className="section-copy">{copy}</p>}</div> }
 function usePageAnimations(route) { useEffect(() => { const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; const context = gsap.context(() => { const elements = gsap.utils.toArray('.reveal'); if (!elements.length) return; gsap.set(elements, { opacity: 1, y: 0 }); if (!reduced) elements.forEach((element) => gsap.fromTo(element, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .65, ease: 'power2.out', scrollTrigger: { trigger: element, start: 'top 90%', once: true } })); requestAnimationFrame(() => ScrollTrigger.refresh()) }); return () => context.revert() }, [route]) }
 
-function ProjectCard({ project, eager = false, className = '', onProjectOpen, ariaHidden = false }) { const handleClick = (event) => { if (!onProjectOpen) return; event.preventDefault(); onProjectOpen(project) }; return <Link className={`editorial-project-card ${className}`} to={projectPath(project)} onClick={handleClick} aria-hidden={ariaHidden || undefined} tabIndex={ariaHidden ? -1 : undefined}><div className="editorial-project-image"><img src={project.image} alt={ariaHidden ? '' : project.alt || `${project.title} — ${portfolioCategoryFor(project)}`} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" /></div><div className="editorial-project-meta"><span>{portfolioCategoryFor(project)}</span><strong>{project.title}</strong><ArrowUpRight size={16} /></div></Link> }
+const ProjectCard = memo(function ProjectCard({ project, eager = false, className = '', onProjectOpen, ariaHidden = false }) { const handleClick = (event) => { if (!onProjectOpen) return; event.preventDefault(); onProjectOpen(project) }; return <Link className={`editorial-project-card ${className}`} to={projectPath(project)} onClick={handleClick} aria-hidden={ariaHidden || undefined} tabIndex={ariaHidden ? -1 : undefined}><div className="editorial-project-image"><img src={project.image} alt={ariaHidden ? '' : project.alt || `${project.title} — ${portfolioCategoryFor(project)}`} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" /></div><div className="editorial-project-meta"><span>{portfolioCategoryFor(project)}</span><strong>{project.title}</strong><ArrowUpRight size={16} /></div></Link> })
 function ProjectGrid({ items, className = '', eagerFirst = true, onProjectOpen }) { return <div className={`editorial-project-grid ${className}`}>{items.map((project, index) => <ProjectCard key={project.image} project={project} eager={eagerFirst && index < 2} onProjectOpen={onProjectOpen ? (selected) => onProjectOpen(selected, items) : undefined} />)}</div> }
 
 const projectDetailFields = (project) => [{ label: 'Designer', value: project.designer || project.artist || 'Amalki Nayanathara' }, { label: 'Design style', value: project.designStyle || project.style }, { label: 'Software used', value: project.software || project.softwareUsed }, { label: 'Project date', value: project.projectDate || project.date }, { label: 'Project type', value: portfolioCategoryFor(project) }].filter(({ value }) => value !== undefined && value !== null && String(value).trim())
@@ -270,6 +270,11 @@ function ProjectCarousel({ items, onProjectOpen, isProjectOpen, ariaLabel = 'Por
   const [interactionPaused, setInteractionPaused] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const effectiveVisible = desiredVisible
+  const visualItems = useMemo(() => {
+    const visualCopies = items.length > 1 ? Math.max(2, Math.ceil((effectiveVisible + items.length) / items.length)) : 1
+    return Array.from({ length: visualCopies }, () => items).flat()
+  }, [effectiveVisible, items])
+  const handleCardOpen = useCallback((selected) => onProjectOpen(selected, items), [items, onProjectOpen])
   const cycleLength = items.length * step
   const normalizePosition = useCallback((value) => cycleLength ? ((value % cycleLength) + cycleLength) % cycleLength : 0, [cycleLength])
   const pauseAfterInteraction = useCallback(() => {
@@ -313,7 +318,7 @@ function ProjectCarousel({ items, onProjectOpen, isProjectOpen, ariaLabel = 'Por
     return () => { observer?.disconnect(); window.removeEventListener('resize', measure) }
   }, [effectiveVisible, items.length])
   useEffect(() => {
-    if (reducedMotion || userPaused || isHovering || isFocused || isDragging || interactionPaused || isProjectOpen || !isVisible || items.length <= effectiveVisible || !step) return undefined
+    if (reducedMotion || userPaused || isHovering || isFocused || isDragging || interactionPaused || isProjectOpen || !isVisible || items.length <= 1 || !step) return undefined
     let frame = 0
     let previous = performance.now()
     const flow = (now) => {
@@ -370,14 +375,14 @@ function ProjectCarousel({ items, onProjectOpen, isProjectOpen, ariaLabel = 'Por
     <div className="portfolio-carousel-toolbar">
       <p className="portfolio-carousel-status" aria-live="polite">{items.length ? `${currentIndex + 1} of ${items.length}` : 'No projects in this category'}</p>
       <div className="portfolio-carousel-controls">
-        <button className="portfolio-carousel-control" type="button" onClick={() => move(-1)} disabled={items.length <= effectiveVisible} aria-label="Previous projects"><ArrowLeft size={17} /></button>
-        <button className="portfolio-carousel-control" type="button" onClick={() => move(1)} disabled={items.length <= effectiveVisible} aria-label="Next projects"><ArrowRight size={17} /></button>
+        <button className="portfolio-carousel-control" type="button" onClick={() => move(-1)} disabled={items.length <= 1} aria-label="Previous projects"><ArrowLeft size={17} /></button>
+        <button className="portfolio-carousel-control" type="button" onClick={() => move(1)} disabled={items.length <= 1} aria-label="Next projects"><ArrowRight size={17} /></button>
         <button className="portfolio-carousel-control portfolio-carousel-play" type="button" onClick={() => setUserPaused((current) => !current)} aria-label={userPaused ? 'Play automatic project slider' : 'Pause automatic project slider'} aria-pressed={userPaused}>{userPaused ? <Play size={16} /> : <Pause size={16} />}</button>
       </div>
     </div>
     <div ref={viewportRef} className={`portfolio-carousel-viewport${isDragging ? ' is-dragging' : ''}`} style={{ '--carousel-visible': effectiveVisible }} onMouseEnter={() => { hoverPauseRef.current = true; setIsHovering(true) }} onMouseLeave={() => { hoverPauseRef.current = false; setIsHovering(false) }} onFocus={() => setIsFocused(true)} onBlur={() => setIsFocused(false)} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onClickCapture={handleClickCapture} onKeyDown={(event) => { if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1) } if (event.key === 'ArrowRight') { event.preventDefault(); move(1) } if (event.key === 'Home') { event.preventDefault(); setPosition(0) } if (event.key === 'End') { event.preventDefault(); setPosition(normalizePosition(Math.max(0, cycleLength - step))) } }} tabIndex="0" aria-label="Use arrow keys to browse projects">
       <div ref={trackRef} className="portfolio-carousel-track" style={{ transform }}>
-        {[...items, ...(items.length > effectiveVisible ? items : [])].map((project, projectIndex) => <ProjectCard key={`${project.image}-${projectIndex}`} project={project} eager={projectIndex < effectiveVisible} className="portfolio-carousel-card" ariaHidden={projectIndex >= items.length} onProjectOpen={(selected) => onProjectOpen(selected, items)} />)}
+        {visualItems.map((project, projectIndex) => <ProjectCard key={`${project.image}-${projectIndex}`} project={project} eager={projectIndex < effectiveVisible} className="portfolio-carousel-card" ariaHidden={projectIndex >= items.length} onProjectOpen={handleCardOpen} />)}
       </div>
     </div>
     <p className="portfolio-carousel-hint">Drag or swipe to explore projects</p>

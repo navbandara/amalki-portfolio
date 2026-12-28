@@ -211,6 +211,20 @@ test.describe('service detail related projects', () => {
 })
 
 test.describe('shared slider motion contracts', () => {
+  for (const [name, width] of [['mobile', 375], ['tablet', 768], ['desktop', 1024], ['large desktop', 1440]]) {
+    test(`${name} autoplay works with two-project categories`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto('/services/childrens-book-illustrations', { waitUntil: 'domcontentloaded' })
+      const carousel = page.locator('.service-related-projects .portfolio-carousel')
+      const track = carousel.locator('.portfolio-carousel-track')
+      const initial = await track.getAttribute('style')
+      await page.waitForTimeout(700)
+      expect(await track.getAttribute('style')).not.toBe(initial)
+      expect(await carousel.locator('.portfolio-carousel-card[aria-hidden="true"]').count()).toBeGreaterThan(0)
+      await assertNoHorizontalOverflow(page)
+    })
+  }
+
   test('starts flowing immediately, pauses on hover and resumes after leaving', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 })
     await page.goto('/services/illustrations', { waitUntil: 'domcontentloaded' })
