@@ -1138,12 +1138,14 @@ body .artwork-lightbox-close:active {
 .portfolio-cover-panels { display: flex; min-width: 0; height: clamp(430px, 56vw, 650px); gap: 8px; overflow: hidden; }
 .portfolio-cover-panel { position: relative; min-width: 0; flex: 1 1 0; overflow: hidden; padding: 0; border: 0; border-radius: 5px; color: var(--text); background: var(--card); text-align: left; opacity: 1; transition: flex .6s cubic-bezier(.22, .61, .36, 1), transform .6s ease, filter .6s ease; }
 .portfolio-cover-panel::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 42%, rgba(33, 16, 37, .9)); opacity: .3; transition: opacity .6s ease; }
-.portfolio-cover-panel-image { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; }
-.portfolio-cover-panel-image::after { position: absolute; inset: -15% 0; z-index: 1; background: linear-gradient(115deg, transparent 38%, rgba(245, 243, 240, .12) 50%, transparent 62%); content: ''; pointer-events: none; transform: translateX(-125%); animation: portfolio-cover-sheen 8s ease-in-out infinite; }
+.portfolio-cover-panel-image { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; isolation: isolate; }
+.portfolio-cover-panel-image::before { position: absolute; inset: -24%; z-index: 1; background: radial-gradient(circle at 30% 22%, rgba(217, 118, 82, .22), transparent 34%), radial-gradient(circle at 78% 78%, rgba(187, 147, 245, .18), transparent 38%); content: ''; pointer-events: none; mix-blend-mode: screen; opacity: .42; transform: scale(.92) rotate(-4deg); animation: portfolio-cover-ambient 9s ease-in-out infinite; }
+.portfolio-cover-panel-image::after { position: absolute; inset: -15% 0; z-index: 2; background: linear-gradient(115deg, transparent 38%, rgba(245, 243, 240, .12) 50%, transparent 62%); content: ''; pointer-events: none; transform: translateX(-125%); animation: portfolio-cover-sheen 8s ease-in-out infinite; }
 .portfolio-cover-panel img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22, .61, .36, 1), filter .45s ease; animation: portfolio-cover-breathe 7s ease-in-out infinite; }
-.portfolio-cover-panel:nth-child(2) img, .portfolio-cover-panel:nth-child(2) .portfolio-cover-panel-image::after { animation-delay: 1.2s; }
-.portfolio-cover-panel:nth-child(3) img, .portfolio-cover-panel:nth-child(3) .portfolio-cover-panel-image::after { animation-delay: 2.4s; }
-.portfolio-cover-panel:nth-child(4) img, .portfolio-cover-panel:nth-child(4) .portfolio-cover-panel-image::after { animation-delay: 3.6s; }
+.portfolio-cover-panel:nth-child(2) img, .portfolio-cover-panel:nth-child(2) .portfolio-cover-panel-image::before, .portfolio-cover-panel:nth-child(2) .portfolio-cover-panel-image::after { animation-delay: 1.2s; }
+.portfolio-cover-panel:nth-child(3) img, .portfolio-cover-panel:nth-child(3) .portfolio-cover-panel-image::before, .portfolio-cover-panel:nth-child(3) .portfolio-cover-panel-image::after { animation-delay: 2.4s; }
+.portfolio-cover-panel:nth-child(4) img, .portfolio-cover-panel:nth-child(4) .portfolio-cover-panel-image::before, .portfolio-cover-panel:nth-child(4) .portfolio-cover-panel-image::after { animation-delay: 3.6s; }
+@keyframes portfolio-cover-ambient { 0%, 100% { opacity: .34; transform: scale(.92) rotate(-4deg); } 50% { opacity: .64; transform: scale(1.08) rotate(4deg); } }
 @keyframes portfolio-cover-sheen { 0%, 42% { transform: translateX(-125%); } 68%, 100% { transform: translateX(125%); } }
 @keyframes portfolio-cover-breathe { 0%, 100% { filter: saturate(1) brightness(1); } 50% { filter: saturate(1.06) brightness(1.04); } }
 .portfolio-cover-panel:nth-child(1) img { object-position: 46% 26%; }
@@ -2495,7 +2497,7 @@ main { min-height: 70vh; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .editorial-project-image img, .portfolio-cover-panel-image::after, .portfolio-cover-panel img, .home-service-card, .editorial-project-view, .text-link, .services-page-nav button, .footer-contact-links a, .services-page-detail { transition-duration: .01ms !important; animation: none !important; }
+  .editorial-project-image img, .portfolio-cover-panel-image::before, .portfolio-cover-panel-image::after, .portfolio-cover-panel img, .home-service-card, .editorial-project-view, .text-link, .services-page-nav button, .footer-contact-links a, .services-page-detail { transition-duration: .01ms !important; animation: none !important; }
 }
 
 /* Final compact editorial audit pass. */
