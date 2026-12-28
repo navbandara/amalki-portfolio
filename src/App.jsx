@@ -450,7 +450,7 @@ function ProjectCarousel({ items, onProjectOpen, isProjectOpen, ariaLabel = 'Por
     </div>
     <div ref={viewportRef} className={`portfolio-carousel-viewport${isDragging ? ' is-dragging' : ''}`} style={{ '--carousel-visible': effectiveVisible }} onPointerEnter={handlePointerEnter} onPointerLeave={handlePointerLeave} onFocus={() => setIsFocused(true)} onBlur={() => setIsFocused(false)} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onClickCapture={handleClickCapture} onKeyDown={(event) => { if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1) } if (event.key === 'ArrowRight') { event.preventDefault(); move(1) } if (event.key === 'Home') { event.preventDefault(); setPosition(0) } if (event.key === 'End') { event.preventDefault(); setPosition(normalizePosition(Math.max(0, cycleLength - step))) } }} tabIndex="0" aria-label="Use arrow keys to browse projects">
       <div ref={trackRef} className="portfolio-carousel-track" style={{ transform }}>
-        {visualItems.map((project, projectIndex) => <ProjectCard key={`${project.image}-${projectIndex}`} project={project} eager={projectIndex < effectiveVisible} className="portfolio-carousel-card" ariaHidden={projectIndex >= items.length} onProjectOpen={handleCardOpen} />)}
+        {visualItems.map((project, projectIndex) => <ProjectCard key={`${project.image}-${projectIndex}`} project={project} eager={projectIndex < effectiveVisible} className="portfolio-carousel-card" ariaHidden={projectIndex >= items.length} onProjectOpen={onProjectOpen ? handleCardOpen : undefined} />)}
       </div>
     </div>
     <p className="portfolio-carousel-hint">Drag or swipe to explore projects</p>
