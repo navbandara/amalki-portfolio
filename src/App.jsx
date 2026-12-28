@@ -258,7 +258,7 @@ function ProjectCarousel({ items, onProjectOpen, isProjectOpen, ariaLabel = 'Por
   const suppressClickRef = useRef(false)
   const hoverPauseRef = useRef(false)
   const interactionTimerRef = useRef(null)
-  const [desiredVisible, setDesiredVisible] = useState(() => window.innerWidth >= 1024 ? 5 : window.innerWidth >= 768 ? 4 : 3)
+  const [desiredVisible, setDesiredVisible] = useState(() => window.innerWidth >= 1024 ? 5 : window.innerWidth >= 768 ? 3 : 2)
   const [position, setPosition] = useState(0)
   const [step, setStep] = useState(0)
   const [dragOffset, setDragOffset] = useState(0)
@@ -288,7 +288,7 @@ function ProjectCarousel({ items, onProjectOpen, isProjectOpen, ariaLabel = 'Por
     setPosition((current) => normalizePosition(current + direction * step))
   }, [items.length, normalizePosition, pauseAfterInteraction, step])
   useEffect(() => {
-    const updateVisible = () => setDesiredVisible(window.innerWidth >= 1024 ? 5 : window.innerWidth >= 768 ? 4 : 3)
+    const updateVisible = () => setDesiredVisible(window.innerWidth >= 1024 ? 5 : window.innerWidth >= 768 ? 3 : 2)
     window.addEventListener('resize', updateVisible, { passive: true })
     return () => window.removeEventListener('resize', updateVisible)
   }, [])
@@ -379,9 +379,10 @@ function ProjectCarousel({ items, onProjectOpen, isProjectOpen, ariaLabel = 'Por
     hoverPauseRef.current = false
     setIsHovering(false)
   }
+  const isAutoFlowing = !reducedMotion && !userPaused && !isHovering && !isFocused && !isDragging && !interactionPaused && !isProjectOpen && isVisible && items.length > 1 && Boolean(step)
   const currentIndex = step && items.length ? Math.floor(position / step) % items.length : 0
   const transform = `translate3d(${-position + dragOffset}px, 0, 0)`
-  return <div className={`portfolio-carousel ${className}`.trim()} role="region" aria-roledescription="carousel" aria-label={ariaLabel}>
+  return <div className={`portfolio-carousel ${isAutoFlowing ? 'is-auto-flowing' : ''} ${className}`.trim()} role="region" aria-roledescription="carousel" aria-label={ariaLabel}>
     <div className="portfolio-carousel-toolbar">
       <p className="portfolio-carousel-status" aria-live="polite">{items.length ? `${currentIndex + 1} of ${items.length}` : 'No projects in this category'}</p>
       <div className="portfolio-carousel-controls">

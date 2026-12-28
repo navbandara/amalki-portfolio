@@ -8668,6 +8668,8 @@ body .footer-contact-links .whatsapp-mark {
   transition: transform .65s cubic-bezier(.2, .65, .3, 1);
 }
 
+.portfolio-carousel.is-auto-flowing .portfolio-carousel-track { transition: none; }
+
 .portfolio-carousel-card {
   flex: 0 0 min(260px, calc((100% - (var(--carousel-visible) - 1) * var(--carousel-gap)) / var(--carousel-visible)));
   max-width: 260px;

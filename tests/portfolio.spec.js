@@ -316,9 +316,12 @@ test.describe('responsive layout contracts', () => {
         const card = element.querySelector('.portfolio-carousel-card')
         const viewportBox = element.getBoundingClientRect()
         const gap = Number.parseFloat(getComputedStyle(element.querySelector('.portfolio-carousel-track')).gap) || 0
-        return { cardWidth: card.getBoundingClientRect().width, configuredVisible: Number.parseInt(getComputedStyle(element).getPropertyValue('--carousel-visible'), 10), expectedCardWidth: (viewportBox.width - gap * (Number.parseInt(getComputedStyle(element).getPropertyValue('--carousel-visible'), 10) - 1)) / Number.parseInt(getComputedStyle(element).getPropertyValue('--carousel-visible'), 10), width: document.documentElement.clientWidth }
+        const width = document.documentElement.clientWidth
+        const maxWidth = width >= 1024 ? 260 : width >= 768 ? 200 : 140
+        const visible = Number.parseInt(getComputedStyle(element).getPropertyValue('--carousel-visible'), 10)
+        return { cardWidth: card.getBoundingClientRect().width, configuredVisible: visible, expectedCardWidth: Math.min(maxWidth, (viewportBox.width - gap * (visible - 1)) / visible), width }
       })
-      const expectedForViewport = layout.width >= 1024 ? 5 : layout.width >= 768 ? 4 : 3
+      const expectedForViewport = layout.width >= 1024 ? 5 : layout.width >= 768 ? 3 : 2
       expect(layout.configuredVisible).toBe(expectedForViewport)
       expect(Math.abs(layout.cardWidth - layout.expectedCardWidth)).toBeLessThan(2)
       await assertNoHorizontalOverflow(page)
