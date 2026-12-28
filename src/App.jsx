@@ -26,7 +26,7 @@ const allProjects = uniqueProjects(projects)
 const projectDescription = (project) => project.description || `Original ${portfolioCategoryFor(project).toLowerCase()} artwork from AMALKI's portfolio collection.`
 const slugify = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
 const projectPath = (project) => `/portfolio/${slugify(project.title)}`
-const projectBySlug = (slug) => allProjects.find((project) => slugify(project.title) === slug)
+const projectBySlug = (slug) => allProjects.find((project) => slugify(project.title) === slug) || (slug === 'silver-haired-elf' ? allProjects.find((project) => project.title === 'Frieren Fan Art') : undefined)
 const serviceBySlug = (slug) => serviceItems.find((service) => service.slug === slug)
 
 function parseRoute(pathname) { const path = pathname.replace(/\/+$/, '') || '/'; if (path.startsWith('/portfolio/')) return { name: 'project', slug: path.slice('/portfolio/'.length) }; if (path.startsWith('/services/')) return { name: 'service', slug: path.slice('/services/'.length) }; if (path === '/') return { name: 'home' }; if (path === '/about') return { name: 'about' }; if (path === '/portfolio') return { name: 'portfolio' }; if (path === '/services') return { name: 'services' }; if (path === '/contact') return { name: 'contact' }; return { name: 'not-found' } }
