@@ -261,5 +261,13 @@
     "description": "A vibrant food promotion design featuring bold typography, a detailed burger illustration, playful graphics and a striking yellow colour palette. The layout highlights the limited-time Buy One Get One Free offer.",
     "alt": "Burger Blast food promotion with a detailed burger illustration, playful graphics and a bold Buy One Get One Free offer.",
     "featured": false
+  },
+  {
+    "title": "Cherry Blossom Reverie",
+    "category": "illustrations",
+    "image": "/images/projects/cherry-blossom-reverie.webp",
+    "description": "A delicate digital portrait inspired by cherry blossoms, featuring soft pink tones, expressive facial details and a gentle floral atmosphere. The illustration explores beauty, serenity and emotional expression through a dreamy colour palette.",
+    "alt": "Cherry Blossom Reverie digital portrait with soft pink tones, expressive details and a dreamy floral atmosphere.",
+    "featured": false
   }
 ]
