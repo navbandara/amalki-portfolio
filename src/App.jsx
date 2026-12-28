@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, Check, Ellipsis, Fingerprint, GraduationCap, LayoutTemplate, Lightbulb, LockKeyhole, Mail, MapPin, Menu, MessageCircle, Palette, PenLine, PenTool, Phone, Search, Share2, UserRound, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, Check, Ellipsis, Fingerprint, GraduationCap, LayoutTemplate, Lightbulb, LockKeyhole, Mail, MapPin, Menu, MessageCircle, Palette, Pause, PenLine, PenTool, Phone, Play, Search, Share2, UserRound, X } from 'lucide-react'
 import projects from './data/projects.json'
 import './App.css'
 
@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger)
 const Layers = LayoutTemplate
 
 const navItems = [['Home', '/'], ['About', '/about'], ['Portfolio', '/portfolio'], ['Services', '/services'], ['Contact', '/contact']]
-const CATEGORY_LABELS = { all: 'All', illustrations: 'Illustrations', 'character-illustrations': 'Character Illustrations', 'childrens-book-illustrations': "Children's Book Illustrations", 'poster-designs': 'Poster Designs', 'social-media-post-design': 'Social Media Post Design' }
+const CATEGORY_LABELS = { all: 'All', illustrations: 'Illustrations', 'character-illustrations': 'Character Illustrations', 'childrens-book-illustrations': "Children's Book Illustrations", 'poster-designs': 'Poster Designs', 'social-media-post-design': 'Social Media Post Designs' }
 const PORTFOLIO_FILTERS = Object.entries(CATEGORY_LABELS).map(([key, label]) => ({ key, label }))
 const serviceItems = [
   { title: 'Digital Illustrations', label: 'Illustrations', slug: 'illustrations', category: 'illustrations', description: 'Transforming imagination into expressive and captivating visual experiences through artistic detail, colour and creative composition.', icon: Palette },
@@ -251,7 +251,123 @@ function ToolLogo({ kind, label }) { const sources = { photoshop: '/images/photo
 function ToolkitSection() { return <section className="about-toolkit-section section-shell"><div className="about-toolkit-heading"><h2>Creative <em>Toolkit.</em></h2></div><div className="about-toolkit-grid"><article className="reveal"><ToolLogo kind="photoshop" label="Adobe Photoshop" /><h3>Adobe Photoshop</h3></article><article className="reveal"><ToolLogo kind="canva" label="Canva" /><h3>Canva</h3></article><article className="reveal"><ToolLogo kind="csp" label="Clip Studio Paint" /><h3>Clip Studio Paint <span>(CSP)</span></h3></article></div></section> }
 function PageIntro({ title, copy, className = '' }) { return <section className={`page-intro section-shell ${className}`}><Reveal><h1>{title}</h1>{copy && <p>{copy}</p>}</Reveal></section> }
 
-function PortfolioPage({ onProjectOpen }) { const [filter, setFilter] = useState('all'); const filtered = useMemo(() => filter === 'all' ? allProjects : allProjects.filter((project) => categoryFor(project) === filter), [filter]); return <><PageIntro className="portfolio-page-intro" title={<>A Collection of <em>Creative Expressions.</em></>} copy="A curated collection of illustrations, characters and visual designs, exploring imagination, artistic expression and meaningful storytelling." /><section className="portfolio-page-section section-shell"><div className="portfolio-page-filter" role="tablist" aria-label="Portfolio categories">{PORTFOLIO_FILTERS.map(({ key, label }) => <button key={key} type="button" role="tab" aria-selected={filter === key} className={filter === key ? 'active' : ''} onClick={() => setFilter(key)}>{label}</button>)}</div><ProjectGrid items={filtered} className="portfolio-editorial-grid" onProjectOpen={(project, collection) => onProjectOpen(project, collection)} /></section></> }
+function ProjectCarousel({ items, onProjectOpen, isProjectOpen }) {
+  const viewportRef = useRef(null)
+  const trackRef = useRef(null)
+  const pointerRef = useRef({ id: null, startX: 0, startY: 0, axis: null })
+  const suppressClickRef = useRef(false)
+  const interactionTimerRef = useRef(null)
+  const [desiredVisible, setDesiredVisible] = useState(() => window.innerWidth >= 1024 ? 5 : window.innerWidth >= 768 ? 4 : 3)
+  const [index, setIndex] = useState(0)
+  const [step, setStep] = useState(0)
+  const [dragOffset, setDragOffset] = useState(0)
+  const [isDragging, setIsDragging] = useState(false)
+  const [isHovering, setIsHovering] = useState(false)
+  const [userPaused, setUserPaused] = useState(false)
+  const [interactionPaused, setInteractionPaused] = useState(false)
+  const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const effectiveVisible = Math.min(desiredVisible, Math.max(items.length, 1))
+  const maxIndex = Math.max(0, items.length - effectiveVisible)
+  const pauseAfterInteraction = useCallback(() => {
+    setInteractionPaused(true)
+    window.clearTimeout(interactionTimerRef.current)
+    interactionTimerRef.current = window.setTimeout(() => setInteractionPaused(false), 1800)
+  }, [])
+  const move = useCallback((direction, userInitiated = true) => {
+    if (!items.length) return
+    if (userInitiated) pauseAfterInteraction()
+    setIndex((current) => {
+      const next = current + direction
+      if (next > maxIndex) return 0
+      if (next < 0) return maxIndex
+      return next
+    })
+  }, [items.length, maxIndex, pauseAfterInteraction])
+  useEffect(() => {
+    const updateVisible = () => setDesiredVisible(window.innerWidth >= 1024 ? 5 : window.innerWidth >= 768 ? 4 : 3)
+    window.addEventListener('resize', updateVisible, { passive: true })
+    return () => window.removeEventListener('resize', updateVisible)
+  }, [])
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const updateMotion = () => setReducedMotion(mediaQuery.matches)
+    mediaQuery.addEventListener('change', updateMotion)
+    return () => mediaQuery.removeEventListener('change', updateMotion)
+  }, [])
+  useEffect(() => () => window.clearTimeout(interactionTimerRef.current), [])
+  useEffect(() => {
+    const measure = () => {
+      const card = trackRef.current?.firstElementChild
+      if (!card) return
+      const gap = Number.parseFloat(window.getComputedStyle(trackRef.current).gap) || 0
+      setStep(card.getBoundingClientRect().width + gap)
+    }
+    measure()
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null
+    if (observer && viewportRef.current) observer.observe(viewportRef.current)
+    window.addEventListener('resize', measure, { passive: true })
+    return () => { observer?.disconnect(); window.removeEventListener('resize', measure) }
+  }, [effectiveVisible, items.length])
+  useEffect(() => {
+    if (reducedMotion || userPaused || isHovering || isDragging || interactionPaused || isProjectOpen || items.length <= effectiveVisible) return undefined
+    const interval = window.setInterval(() => move(1, false), 4300)
+    return () => window.clearInterval(interval)
+  }, [effectiveVisible, isDragging, isHovering, isProjectOpen, interactionPaused, items.length, move, reducedMotion, userPaused])
+  const endDrag = useCallback((event) => {
+    if (pointerRef.current.id !== event.pointerId) return
+    const { startX, axis } = pointerRef.current
+    const distance = event.clientX - startX
+    if (event.currentTarget.hasPointerCapture?.(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId)
+    pointerRef.current = { id: null, startX: 0, startY: 0, axis: null }
+    setIsDragging(false)
+    setDragOffset(0)
+    const wasSwipe = axis === 'x' && Math.abs(distance) > 40
+    suppressClickRef.current = wasSwipe
+    if (wasSwipe) move(distance < 0 ? 1 : -1)
+    else pauseAfterInteraction()
+  }, [move, pauseAfterInteraction])
+  const handlePointerDown = (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return
+    pointerRef.current = { id: event.pointerId, startX: event.clientX, startY: event.clientY, axis: null }
+    suppressClickRef.current = false
+    setIsDragging(true)
+    pauseAfterInteraction()
+  }
+  const handlePointerMove = (event) => {
+    if (pointerRef.current.id !== event.pointerId) return
+    const deltaX = event.clientX - pointerRef.current.startX
+    const deltaY = event.clientY - pointerRef.current.startY
+    if (!pointerRef.current.axis && Math.max(Math.abs(deltaX), Math.abs(deltaY)) > 12) pointerRef.current.axis = Math.abs(deltaX) >= Math.abs(deltaY) ? 'x' : 'y'
+    if (pointerRef.current.axis !== 'x') return
+    setDragOffset(deltaX)
+  }
+  const handleClickCapture = (event) => {
+    if (!suppressClickRef.current) return
+    event.preventDefault()
+    event.stopPropagation()
+    suppressClickRef.current = false
+  }
+  const currentIndex = Math.min(index, maxIndex)
+  const transform = `translate3d(${-(currentIndex * step) + dragOffset}px, 0, 0)`
+  return <div className="portfolio-carousel" role="region" aria-roledescription="carousel" aria-label="Portfolio projects">
+    <div className="portfolio-carousel-toolbar">
+      <p className="portfolio-carousel-status" aria-live="polite">{items.length ? `${currentIndex + 1} of ${maxIndex + 1}` : 'No projects in this category'}</p>
+      <div className="portfolio-carousel-controls">
+        <button className="portfolio-carousel-control" type="button" onClick={() => move(-1)} disabled={items.length <= effectiveVisible} aria-label="Previous projects"><ArrowLeft size={17} /></button>
+        <button className="portfolio-carousel-control" type="button" onClick={() => move(1)} disabled={items.length <= effectiveVisible} aria-label="Next projects"><ArrowRight size={17} /></button>
+        <button className="portfolio-carousel-control portfolio-carousel-play" type="button" onClick={() => setUserPaused((current) => !current)} aria-label={userPaused ? 'Play automatic project slider' : 'Pause automatic project slider'} aria-pressed={userPaused}>{userPaused ? <Play size={16} /> : <Pause size={16} />}</button>
+      </div>
+    </div>
+    <div ref={viewportRef} className={`portfolio-carousel-viewport${isDragging ? ' is-dragging' : ''}`} style={{ '--carousel-visible': effectiveVisible }} onMouseEnter={() => setIsHovering(true)} onMouseLeave={() => setIsHovering(false)} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onClickCapture={handleClickCapture} onKeyDown={(event) => { if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1) } if (event.key === 'ArrowRight') { event.preventDefault(); move(1) } if (event.key === 'Home') { event.preventDefault(); setIndex(0) } if (event.key === 'End') { event.preventDefault(); setIndex(maxIndex) } }} tabIndex="0" aria-label="Use arrow keys to browse projects">
+      <div ref={trackRef} className="portfolio-carousel-track" style={{ transform }}>
+        {items.map((project, projectIndex) => <ProjectCard key={project.image} project={project} eager={projectIndex < effectiveVisible} className="portfolio-carousel-card" onProjectOpen={(selected) => onProjectOpen(selected, items)} />)}
+      </div>
+    </div>
+    <p className="portfolio-carousel-hint">Drag or swipe to explore projects</p>
+  </div>
+}
+
+function PortfolioPage({ onProjectOpen, isProjectOpen }) { const [filter, setFilter] = useState('all'); const filtered = useMemo(() => filter === 'all' ? allProjects : allProjects.filter((project) => categoryFor(project) === filter), [filter]); return <><PageIntro className="portfolio-page-intro" title={<>A Collection of <em>Creative Expressions.</em></>} copy="A curated collection of illustrations, characters and visual designs, exploring imagination, artistic expression and meaningful storytelling." /><section className="portfolio-page-section section-shell"><div className="portfolio-page-filter" role="tablist" aria-label="Portfolio categories">{PORTFOLIO_FILTERS.map(({ key, label }) => <button key={key} type="button" role="tab" aria-selected={filter === key} className={filter === key ? 'active' : ''} onClick={() => setFilter(key)}>{label}</button>)}</div><ProjectCarousel key={filter} items={filtered} onProjectOpen={onProjectOpen} isProjectOpen={isProjectOpen} /></section></> }
 
 function ServicesPage() { return <><PageIntro className="services-page-intro" title={<>Art with <em>Intention.</em></>} copy="Imagination, expression and thoughtful visual design." /><section className="services-page-section section-shell"><div className="services-menu" aria-label="Creative services">{serviceItems.map((service) => { const Icon = service.icon; return <Link className="services-menu-row" key={service.slug} to={`/services/${service.slug}`} aria-label={`Explore ${service.label}`}><span className="services-menu-icon"><Icon size={20} strokeWidth={1.5} /></span><span className="services-menu-copy"><strong>{service.label}</strong><small>{service.slug === 'illustrations' ? 'Artistic visual storytelling.' : service.slug === 'character-illustrations' ? 'Distinctive personalities brought to life.' : service.slug === 'childrens-book-illustrations' ? 'Imaginative visuals for young minds.' : service.slug === 'poster-designs' ? 'Bold concepts and visual communication.' : 'Purposeful visuals for digital platforms.'}</small></span><ArrowUpRight className="services-menu-arrow" size={20} strokeWidth={1.5} /></Link>})}</div></section></> }
 
@@ -263,6 +379,6 @@ function ContactPage() { const [form, setForm] = useState({ name: '', email: '',
 function ProjectPage({ slug }) { const project = projectBySlug(slug); if (!project) return <NotFound />; const index = allProjects.findIndex((item) => item.image === project.image); const related = allProjects.filter((item) => item.image !== project.image && categoryFor(item) === categoryFor(project)).slice(0, 4); const previous = allProjects[(index - 1 + allProjects.length) % allProjects.length]; const next = allProjects[(index + 1) % allProjects.length]; return <section className="project-page section-shell"><div className="project-page-back"><Link to="/portfolio"><ArrowLeft size={16} /> Back to Portfolio</Link></div><div className="project-page-layout"><div className="project-page-art"><img src={project.image} alt={project.alt || `${project.title} — ${portfolioCategoryFor(project)}`} decoding="async" /></div><div className="project-page-info"><p className="eyebrow">{portfolioCategoryFor(project)}</p><h1>{project.title}</h1><p className="project-page-description">{projectDescription(project)}</p><p className="project-detail-line"><strong>Artist</strong> Amalki Nayanathara</p><p className="project-detail-line"><strong>Project type</strong> {portfolioCategoryFor(project)}</p><div className="project-page-navigation"><Link to={projectPath(previous)}><ArrowLeft /> Previous</Link><Link to={projectPath(next)}>Next <ArrowRight /></Link></div></div></div>{related.length > 0 && <section className="related-projects"><SectionHeading eyebrow="KEEP EXPLORING" title={<>More from <em>{portfolioCategoryFor(project).toLowerCase()}.</em></>} /><ProjectGrid items={related} className="related-project-grid" /></section>}</section> }
 function NotFound() { return <section className="not-found-page section-shell"><h1>This page took a <em>different route.</em></h1><p>Let's get you back to the work.</p><Link className="button button-primary" to="/"><ArrowLeft size={16} /> Back home</Link></section> }
 
-function App() { const { route, navigate } = useRouter(); const [lightboxState, setLightboxState] = useState(null); const openProject = useCallback((project, collection = allProjects) => setLightboxState({ project, collection }), []); const closeProject = useCallback(() => setLightboxState(null), []); const changeProject = useCallback((project) => setLightboxState((current) => current ? { ...current, project } : current), []); usePageMeta(route); usePageAnimations(route); const page = route.name === 'project' ? <ProjectPage slug={route.slug} /> : route.name === 'service' ? <ServiceDetailPage slug={route.slug} onProjectOpen={openProject} /> : route.name === 'home' ? <HomePage /> : route.name === 'about' ? <AboutPage /> : route.name === 'portfolio' ? <PortfolioPage onProjectOpen={openProject} /> : route.name === 'services' ? <ServicesPage /> : route.name === 'contact' ? <ContactPage /> : <NotFound />; return <div className="app-shell"><RouterBridge navigate={navigate} /><Background /><Header routeName={route.name} /><main className="page-transition" key={`${route.name}-${route.slug || ''}`}>{page}</main><Footer /><ArtworkLightbox key={lightboxState?.project?.image || 'closed-lightbox'} project={lightboxState?.project} collection={lightboxState?.collection} onClose={closeProject} onChange={changeProject} /></div> }
+function App() { const { route, navigate } = useRouter(); const [lightboxState, setLightboxState] = useState(null); const openProject = useCallback((project, collection = allProjects) => setLightboxState({ project, collection }), []); const closeProject = useCallback(() => setLightboxState(null), []); const changeProject = useCallback((project) => setLightboxState((current) => current ? { ...current, project } : current), []); usePageMeta(route); usePageAnimations(route); const page = route.name === 'project' ? <ProjectPage slug={route.slug} /> : route.name === 'service' ? <ServiceDetailPage slug={route.slug} onProjectOpen={openProject} /> : route.name === 'home' ? <HomePage /> : route.name === 'about' ? <AboutPage /> : route.name === 'portfolio' ? <PortfolioPage onProjectOpen={openProject} isProjectOpen={Boolean(lightboxState)} /> : route.name === 'services' ? <ServicesPage /> : route.name === 'contact' ? <ContactPage /> : <NotFound />; return <div className="app-shell"><RouterBridge navigate={navigate} /><Background /><Header routeName={route.name} /><main className="page-transition" key={`${route.name}-${route.slug || ''}`}>{page}</main><Footer /><ArtworkLightbox key={lightboxState?.project?.image || 'closed-lightbox'} project={lightboxState?.project} collection={lightboxState?.collection} onClose={closeProject} onChange={changeProject} /></div> }
 
 export default App

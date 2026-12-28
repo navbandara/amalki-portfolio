@@ -7,7 +7,7 @@ const categories = [
   ['Character Illustrations', projects.filter((project) => project.category === 'character-illustrations').length],
   ["Children's Book Illustrations", projects.filter((project) => project.category === 'childrens-book-illustrations').length],
   ['Poster Designs', projects.filter((project) => project.category === 'poster-designs').length],
-  ['Social Media Post Design', projects.filter((project) => project.category === 'social-media-post-design').length],
+  ['Social Media Post Designs', projects.filter((project) => project.category === 'social-media-post-design').length],
 ]
 
 const slugify = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
@@ -69,14 +69,14 @@ test.describe('portfolio filters and artwork viewer', () => {
     await page.goto('/portfolio', { waitUntil: 'domcontentloaded' })
     for (const [label, expectedCount] of categories) {
       await page.getByRole('tab', { name: label, exact: true }).click()
-      await expect(page.locator('.portfolio-editorial-grid .editorial-project-card')).toHaveCount(expectedCount)
+      await expect(page.locator('.portfolio-carousel-card')).toHaveCount(expectedCount)
     }
   })
 
   test('opens every artwork with its image and description', async ({ page }) => {
     test.setTimeout(120_000)
     await page.goto('/portfolio', { waitUntil: 'domcontentloaded' })
-    const cards = page.locator('.portfolio-editorial-grid .editorial-project-card')
+    const cards = page.locator('.portfolio-carousel-card')
     for (let index = 0; index < projects.length; index += 1) {
       const project = projects[index]
       await cards.nth(index).click()
@@ -96,7 +96,7 @@ test.describe('portfolio filters and artwork viewer', () => {
   test('supports navigation, zoom and mobile-safe artwork scrolling', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/portfolio', { waitUntil: 'domcontentloaded' })
-    await page.locator('.portfolio-editorial-grid .editorial-project-card').first().click()
+    await page.locator('.portfolio-carousel-card').first().click()
     const dialog = page.getByRole('dialog')
     const media = dialog.locator('.artwork-lightbox-media')
     const image = media.locator('img')
@@ -146,10 +146,20 @@ test.describe('responsive layout contracts', () => {
     test(`${name} portfolio grid responds without overflow`, async ({ page }) => {
       await page.setViewportSize(viewport)
       await page.goto('/portfolio', { waitUntil: 'domcontentloaded' })
-      await expect(page.locator('.portfolio-editorial-grid')).toBeVisible()
-      const layout = await page.locator('.portfolio-editorial-grid').evaluate((element) => ({ columns: getComputedStyle(element).gridTemplateColumns.split(' ').length, width: document.documentElement.clientWidth }))
-      const expectedForViewport = layout.width >= 1440 ? 4 : layout.width >= 1024 ? 3 : 2
-      expect(layout.columns).toBe(expectedForViewport)
+      const carousel = page.locator('.portfolio-carousel')
+      const carouselViewport = page.locator('.portfolio-carousel-viewport')
+      await expect(carousel).toBeVisible()
+      const layout = await carouselViewport.evaluate((element) => {
+        const viewportBox = element.getBoundingClientRect()
+        const visibleCards = [...element.querySelectorAll('.portfolio-carousel-card')].filter((card) => {
+          const cardBox = card.getBoundingClientRect()
+          return cardBox.left >= viewportBox.left - 1 && cardBox.right <= viewportBox.right + 1
+        }).length
+        return { visibleCards, configuredVisible: Number.parseInt(getComputedStyle(element).getPropertyValue('--carousel-visible'), 10), width: document.documentElement.clientWidth }
+      })
+      const expectedForViewport = layout.width >= 1024 ? 5 : layout.width >= 768 ? 4 : 3
+      expect(layout.configuredVisible).toBe(expectedForViewport)
+      expect(layout.visibleCards).toBe(expectedForViewport)
       await assertNoHorizontalOverflow(page)
     })
   }
