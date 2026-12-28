@@ -7,7 +7,7 @@ const categories = [
   ['Character Illustrations', projects.filter((project) => project.category === 'character-illustrations').length],
   ["Children's Book Illustrations", projects.filter((project) => project.category === 'childrens-book-illustrations').length],
   ['Poster Designs', projects.filter((project) => project.category === 'poster-designs').length],
-  ['Social Media Post Design', 0],
+  ['Social Media Post Design', projects.filter((project) => project.category === 'social-media-post-design').length],
 ]
 
 const slugify = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')

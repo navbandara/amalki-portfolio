@@ -212,5 +212,69 @@
     "description": "A conceptual poster exploring the relationship between the human eye and the camera lens. Bold typography, monochromatic imagery, distressed textures and striking yellow accents create a powerful visual narrative about perception, reflection and visual storytelling.",
     "alt": "REFLECT conceptual typography and photo manipulation poster exploring the human eye and camera lens with yellow accents.",
     "featured": false
+  },
+  {
+    "title": "Form in Motion",
+    "category": "poster-designs",
+    "image": "/images/projects/form-in-motion.webp",
+    "description": "An experimental poster exploring liquid chrome forms, metallic textures, and warm gradients through a futuristic visual composition.",
+    "alt": "Form in Motion experimental poster with liquid chrome forms, metallic textures and warm gradients.",
+    "featured": false
+  },
+  {
+    "title": "Creative Youth Festival 2026",
+    "category": "social-media-post-design",
+    "image": "/images/projects/creative-youth-festival-2026.webp",
+    "description": "A vibrant event promotion designed to celebrate youth creativity through bold typography, playful shapes, and energetic colours.",
+    "alt": "Creative Youth Festival 2026 social media post with bold typography, playful shapes and energetic colours.",
+    "featured": false
+  },
+  {
+    "title": "ELLE Fashion Editorial",
+    "category": "poster-designs",
+    "image": "/images/projects/elle-fashion-editorial.webp",
+    "description": "A luxury fashion editorial poster featuring elegant typography, dramatic styling, and a refined magazine cover aesthetic.",
+    "alt": "ELLE Fashion Editorial luxury fashion poster with elegant typography and refined magazine cover styling.",
+    "featured": false
+  },
+  {
+    "title": "The Daily Brew",
+    "category": "social-media-post-design",
+    "image": "/images/projects/the-daily-brew-promotion.webp",
+    "description": "A promotional coffee campaign design featuring rich brown tones, dynamic coffee imagery, and bold offer typography.",
+    "alt": "The Daily Brew promotional coffee campaign design with rich brown tones and bold offer typography.",
+    "featured": false
+  },
+  {
+    "title": "Flower Season",
+    "category": "poster-designs",
+    "image": "/images/projects/flower-season-campaign.webp",
+    "description": "A floral poster featuring vibrant blooms, soft motion effects, and elegant typography inspired by the beauty of flower season.",
+    "alt": "Flower Season floral poster with vibrant blooms, soft motion effects and elegant typography.",
+    "featured": false
+  },
+  {
+    "title": "Bloom Quietly",
+    "category": "poster-designs",
+    "image": "/images/projects/bloom-quietly-editorial.webp",
+    "description": "A soft editorial poster combining floral imagery, muted colours, and delicate typography to create a calm, expressive visual experience.",
+    "alt": "Bloom Quietly soft editorial poster with floral imagery, muted colours and delicate typography.",
+    "featured": false
+  },
+  {
+    "title": "Look Closer",
+    "category": "poster-designs",
+    "image": "/images/projects/look-closer-visual-campaign.webp",
+    "description": "An experimental visual poster using iridescent textures, geometric reflections, and bold typography to explore light and perception.",
+    "alt": "Look Closer experimental poster with iridescent textures, geometric reflections and bold typography.",
+    "featured": false
+  },
+  {
+    "title": "Kandy Heritage",
+    "category": "poster-designs",
+    "image": "/images/projects/kandy-heritage-poster.webp",
+    "description": "A cultural travel poster celebrating Kandy's heritage through architectural imagery, elephant motifs, and bold contemporary typography.",
+    "alt": "Kandy Heritage cultural travel poster with architectural imagery, elephant motifs and contemporary typography.",
+    "featured": false
   }
 ]
