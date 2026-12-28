@@ -269,5 +269,13 @@
     "description": "A delicate digital portrait inspired by cherry blossoms, featuring soft pink tones, expressive facial details and a gentle floral atmosphere. The illustration explores beauty, serenity and emotional expression through a dreamy colour palette.",
     "alt": "Cherry Blossom Reverie digital portrait with soft pink tones, expressive details and a dreamy floral atmosphere.",
     "featured": false
+  },
+  {
+    "title": "Rosie in Bloom",
+    "category": "childrens-book-illustrations",
+    "image": "/images/projects/rosie-in-bloom.webp",
+    "description": "A charming character illustration featuring a girl in a pink floral hat and scarf. Soft pastel colours, expressive eyes and playful details create a warm, whimsical character suitable for children's storytelling.",
+    "alt": "Rosie in Bloom character illustration of a girl in a pink floral hat and scarf with soft pastel details.",
+    "featured": false
   }
 ]
