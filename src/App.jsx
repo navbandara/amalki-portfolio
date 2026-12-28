@@ -23,7 +23,7 @@ const portfolioCategoryFor = (project) => CATEGORY_LABELS[categoryFor(project)] 
 const serviceCategoryMatches = (project, serviceCategory) => categoryFor(project) === serviceCategory
 const uniqueProjects = (items) => [...new Map(items.map((project) => [project.image, project])).values()]
 const allProjects = uniqueProjects(projects)
-const homepageFeaturedProjectTitles = ['Whispers of the Forest', 'Peacock Enchantress', 'The Secret Library', 'Beauty Lives in the Details']
+const homepageFeaturedProjectTitles = ['Whispers of the Forest', 'Peacock Enchantress', 'Kandy Heritage', 'Beauty Lives in the Details']
 const homepageFeaturedProjects = homepageFeaturedProjectTitles.map((title) => allProjects.find((project) => project.title === title)).filter(Boolean)
 const projectDescription = (project) => project.description || `Original ${portfolioCategoryFor(project).toLowerCase()} artwork from AMALKI's portfolio collection.`
 const slugify = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
