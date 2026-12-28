@@ -268,5 +268,13 @@
     "description": "A cultural travel poster celebrating Kandy's heritage through architectural imagery, elephant motifs, and bold contemporary typography.",
     "alt": "Kandy Heritage cultural travel poster with architectural imagery, elephant motifs and contemporary typography.",
     "featured": false
+  },
+  {
+    "title": "Burger Blast",
+    "category": "social-media-post-design",
+    "image": "/images/projects/burger-blast-promotion.webp",
+    "description": "A vibrant food promotion design featuring bold typography, a detailed burger illustration, playful graphics and a striking yellow colour palette. The layout highlights the limited-time Buy One Get One Free offer.",
+    "alt": "Burger Blast food promotion with a detailed burger illustration, playful graphics and a bold Buy One Get One Free offer.",
+    "featured": false
   }
 ]
