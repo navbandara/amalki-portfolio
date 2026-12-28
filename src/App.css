@@ -8714,6 +8714,67 @@ html.reveal-ready .reveal.is-visible {
   text-align: right;
 }
 
+.splash-screen {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #211025 0%, #17152e 52%, #0f172e 100%);
+  animation: splash-background-in .45s ease both;
+}
+
+.splash-screen-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(58vw, 520px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217, 118, 82, .24), rgba(217, 118, 82, 0) 68%);
+  filter: blur(12px);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: splash-glow-breathe 1.35s ease-in-out both;
+}
+
+.splash-screen img {
+  position: relative;
+  z-index: 1;
+  width: min(190px, 42vw);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 28px rgba(10, 7, 13, .28));
+  animation: splash-logo-reveal .9s cubic-bezier(.22, .61, .36, 1) both;
+}
+
+.splash-screen.is-exiting {
+  animation: splash-screen-exit .45s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes splash-background-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes splash-logo-reveal {
+  from { opacity: 0; transform: scale(.88); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes splash-glow-breathe {
+  0% { opacity: .35; transform: translate(-50%, -50%) scale(.82); }
+  55% { opacity: .72; transform: translate(-50%, -50%) scale(1.05); }
+  100% { opacity: .5; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes splash-screen-exit {
+  from { opacity: 1; }
+  to { opacity: 0; visibility: hidden; }
+}
+
 @media (max-width: 1023px) {
   .portfolio-carousel {
     --carousel-gap: 14px;
@@ -8751,6 +8812,12 @@ html.reveal-ready .reveal.is-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .splash-screen,
+  .splash-screen-glow,
+  .splash-screen img {
+    animation: none !important;
+  }
+
   .portfolio-carousel-track,
   .portfolio-carousel-control {
     transition-duration: .01ms !important;
