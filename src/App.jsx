@@ -50,6 +50,7 @@ function useRouter() {
       })
     }
     const handlePopState = (event) => {
+      window.dispatchEvent(new CustomEvent('amalki:route-transition', { detail: { to: `${window.location.pathname}${window.location.search}${window.location.hash}`, navigation: 'history' } }))
       setRoute(parseRoute(window.location.pathname))
       const scrollY = Number.isFinite(event.state?.scrollY) ? event.state.scrollY : 0
       window.requestAnimationFrame(() => window.requestAnimationFrame(() => window.scrollTo({ top: scrollY, behavior: 'auto' })))
@@ -61,6 +62,7 @@ function useRouter() {
   const navigate = useCallback((to) => {
     const current = `${window.location.pathname}${window.location.search}${window.location.hash}`
     if (to === current) return
+    window.dispatchEvent(new CustomEvent('amalki:route-transition', { detail: { to, navigation: 'internal' } }))
     window.history.replaceState({ ...window.history.state, route: current, scrollY: window.scrollY }, '', current)
     window.history.pushState({ from: current, route: to, scrollY: 0 }, '', to)
     setRoute(parseRoute(new URL(to, window.location.origin).pathname))
@@ -475,13 +477,13 @@ function SplashScreen({ onComplete }) {
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reducedMotion) { onComplete(); return undefined }
-    const exitTimer = window.setTimeout(() => setIsExiting(true), 900)
-    const completeTimer = window.setTimeout(onComplete, 1350)
+    const exitTimer = window.setTimeout(() => setIsExiting(true), 1450)
+    const completeTimer = window.setTimeout(onComplete, 2000)
     return () => { window.clearTimeout(exitTimer); window.clearTimeout(completeTimer) }
   }, [onComplete])
   return <div className={`splash-screen${isExiting ? ' is-exiting' : ''}`} role="status" aria-label="AMALKI loading"><div className="splash-screen-glow" /><img src="/images/logo.png" alt="AMALKI" decoding="async" /></div>
 }
 
-function App() { const { route, navigate } = useRouter(); const [lightboxState, setLightboxState] = useState(null); const [splashVisible, setSplashVisible] = useState(true); const openProject = useCallback((project, collection = allProjects) => setLightboxState({ project, collection }), []); const closeProject = useCallback(() => setLightboxState(null), []); const changeProject = useCallback((project) => setLightboxState((current) => current ? { ...current, project } : current), []); const dismissSplash = useCallback(() => setSplashVisible(false), []); usePageMeta(route); usePageAnimations(route); const page = route.name === 'project' ? <ProjectPage slug={route.slug} /> : route.name === 'service' ? <ServiceDetailPage slug={route.slug} onProjectOpen={openProject} isProjectOpen={Boolean(lightboxState)} /> : route.name === 'home' ? <HomePage /> : route.name === 'about' ? <AboutPage /> : route.name === 'portfolio' ? <PortfolioPage onProjectOpen={openProject} isProjectOpen={Boolean(lightboxState)} /> : route.name === 'services' ? <ServicesPage /> : route.name === 'contact' ? <ContactPage /> : <NotFound />; return <div className="app-shell"><RouterBridge navigate={navigate} /><Background /><Header routeName={route.name} /><main className="page-transition" key={`${route.name}-${route.slug || ''}`}>{page}</main><Footer /><ArtworkLightbox key={lightboxState?.project?.image || 'closed-lightbox'} project={lightboxState?.project} collection={lightboxState?.collection} onClose={closeProject} onChange={changeProject} />{splashVisible && <SplashScreen onComplete={dismissSplash} />}</div> }
+function App() { const { route, navigate } = useRouter(); const [lightboxState, setLightboxState] = useState(null); const [splashState, setSplashState] = useState({ visible: true, key: 0 }); const openProject = useCallback((project, collection = allProjects) => { window.dispatchEvent(new CustomEvent('amalki:route-transition', { detail: { to: projectPath(project), navigation: 'project-detail' } })); setLightboxState({ project, collection }) }, []); const closeProject = useCallback(() => setLightboxState(null), []); const changeProject = useCallback((project) => setLightboxState((current) => current ? { ...current, project } : current), []); const dismissSplash = useCallback(() => setSplashState((current) => ({ ...current, visible: false })), []); useEffect(() => { const showSplash = () => setSplashState((current) => ({ visible: true, key: current.key + 1 })); window.addEventListener('amalki:route-transition', showSplash); return () => window.removeEventListener('amalki:route-transition', showSplash) }, []); usePageMeta(route); usePageAnimations(route); const page = route.name === 'project' ? <ProjectPage slug={route.slug} /> : route.name === 'service' ? <ServiceDetailPage slug={route.slug} onProjectOpen={openProject} isProjectOpen={Boolean(lightboxState)} /> : route.name === 'home' ? <HomePage /> : route.name === 'about' ? <AboutPage /> : route.name === 'portfolio' ? <PortfolioPage onProjectOpen={openProject} isProjectOpen={Boolean(lightboxState)} /> : route.name === 'services' ? <ServicesPage /> : route.name === 'contact' ? <ContactPage /> : <NotFound />; return <div className="app-shell"><RouterBridge navigate={navigate} /><Background /><Header routeName={route.name} /><main className="page-transition" key={`${route.name}-${route.slug || ''}`}>{page}</main><Footer /><ArtworkLightbox key={lightboxState?.project?.image || 'closed-lightbox'} project={lightboxState?.project} collection={lightboxState?.collection} onClose={closeProject} onChange={changeProject} />{splashState.visible && <SplashScreen key={splashState.key} onComplete={dismissSplash} />}</div> }
 
 export default App
