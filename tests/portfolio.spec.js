@@ -69,17 +69,17 @@ test.describe('portfolio filters and artwork viewer', () => {
     await page.goto('/portfolio', { waitUntil: 'domcontentloaded' })
     for (const [label, expectedCount] of categories) {
       await page.getByRole('tab', { name: label, exact: true }).click()
-      await expect(page.locator('.portfolio-carousel-card')).toHaveCount(expectedCount)
+      await expect(page.locator('.portfolio-carousel-card:not([aria-hidden="true"])')).toHaveCount(expectedCount)
     }
   })
 
   test('opens every artwork with its image and description', async ({ page }) => {
     test.setTimeout(120_000)
     await page.goto('/portfolio', { waitUntil: 'domcontentloaded' })
-    const cards = page.locator('.portfolio-carousel-card')
+    const cards = page.locator('.portfolio-carousel-card:not([aria-hidden="true"])')
     for (let index = 0; index < projects.length; index += 1) {
       const project = projects[index]
-      await cards.nth(index).click()
+      await cards.nth(index).click({ force: true })
       const dialog = page.getByRole('dialog')
       await expect(dialog).toBeVisible()
       await expect(dialog.getByRole('heading', { name: project.title })).toBeVisible()
@@ -96,7 +96,7 @@ test.describe('portfolio filters and artwork viewer', () => {
   test('supports navigation, zoom and mobile-safe artwork scrolling', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/portfolio', { waitUntil: 'domcontentloaded' })
-    await page.locator('.portfolio-carousel-card').first().click()
+    await page.locator('.portfolio-carousel-card:not([aria-hidden="true"])').first().click({ force: true })
     const dialog = page.getByRole('dialog')
     const media = dialog.locator('.artwork-lightbox-media')
     const image = media.locator('img')
@@ -150,17 +150,43 @@ test.describe('responsive layout contracts', () => {
       const carouselViewport = page.locator('.portfolio-carousel-viewport')
       await expect(carousel).toBeVisible()
       const layout = await carouselViewport.evaluate((element) => {
+        const card = element.querySelector('.portfolio-carousel-card')
         const viewportBox = element.getBoundingClientRect()
-        const visibleCards = [...element.querySelectorAll('.portfolio-carousel-card')].filter((card) => {
-          const cardBox = card.getBoundingClientRect()
-          return cardBox.left >= viewportBox.left - 1 && cardBox.right <= viewportBox.right + 1
-        }).length
-        return { visibleCards, configuredVisible: Number.parseInt(getComputedStyle(element).getPropertyValue('--carousel-visible'), 10), width: document.documentElement.clientWidth }
+        const gap = Number.parseFloat(getComputedStyle(element.querySelector('.portfolio-carousel-track')).gap) || 0
+        return { cardWidth: card.getBoundingClientRect().width, configuredVisible: Number.parseInt(getComputedStyle(element).getPropertyValue('--carousel-visible'), 10), expectedCardWidth: (viewportBox.width - gap * (Number.parseInt(getComputedStyle(element).getPropertyValue('--carousel-visible'), 10) - 1)) / Number.parseInt(getComputedStyle(element).getPropertyValue('--carousel-visible'), 10), width: document.documentElement.clientWidth }
       })
       const expectedForViewport = layout.width >= 1024 ? 5 : layout.width >= 768 ? 4 : 3
       expect(layout.configuredVisible).toBe(expectedForViewport)
-      expect(layout.visibleCards).toBe(expectedForViewport)
+      expect(Math.abs(layout.cardWidth - layout.expectedCardWidth)).toBeLessThan(2)
       await assertNoHorizontalOverflow(page)
+    })
+  }
+})
+
+test.describe('services carousel', () => {
+  for (const [name, viewport, expectedVisible] of [
+    ['mobile', { width: 320, height: 844 }, 3],
+    ['tablet', { width: 768, height: 1024 }, 4],
+    ['desktop', { width: 1280, height: 900 }, 5],
+  ]) {
+    test(`${name} services carousel keeps its card contract`, async ({ page }) => {
+      await page.setViewportSize(viewport)
+      await page.goto('/services', { waitUntil: 'domcontentloaded' })
+      const carousel = page.locator('.services-carousel')
+      const carouselViewport = page.locator('.services-carousel-viewport')
+      await expect(carousel).toBeVisible()
+      const layout = await carouselViewport.evaluate((element) => {
+        const card = element.querySelector('.services-carousel-card')
+        const viewportBox = element.getBoundingClientRect()
+        const visible = Number.parseInt(getComputedStyle(element).getPropertyValue('--services-visible'), 10)
+        const gap = Number.parseFloat(getComputedStyle(element.querySelector('.services-carousel-track')).gap) || 0
+        return { cardWidth: card.getBoundingClientRect().width, expectedCardWidth: (viewportBox.width - gap * (visible - 1)) / visible, visible, overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth }
+      })
+      expect(layout.visible).toBe(expectedVisible)
+      expect(Math.abs(layout.cardWidth - layout.expectedCardWidth)).toBeLessThan(2)
+      expect(await page.locator('.services-carousel-card:not([aria-hidden="true"])').count()).toBe(5)
+      await expect(page.locator('.services-carousel-card:not([aria-hidden="true"])').first()).toHaveAttribute('href', '/services/illustrations')
+      expect(layout.overflow).toBe(false)
     })
   }
 })

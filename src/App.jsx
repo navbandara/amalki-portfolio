@@ -81,7 +81,7 @@ function Reveal({ children, className = '' }) { return <div className={`reveal $
 function SectionHeading({ title, copy }) { return <div className="section-heading reveal"><h2>{title}</h2>{copy && <p className="section-copy">{copy}</p>}</div> }
 function usePageAnimations(route) { useEffect(() => { const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; const context = gsap.context(() => { const elements = gsap.utils.toArray('.reveal'); if (!elements.length) return; gsap.set(elements, { opacity: 1, y: 0 }); if (!reduced) elements.forEach((element) => gsap.fromTo(element, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .65, ease: 'power2.out', scrollTrigger: { trigger: element, start: 'top 90%', once: true } })); requestAnimationFrame(() => ScrollTrigger.refresh()) }); return () => context.revert() }, [route]) }
 
-function ProjectCard({ project, eager = false, className = '', onProjectOpen }) { const handleClick = (event) => { if (!onProjectOpen) return; event.preventDefault(); onProjectOpen(project) }; return <Link className={`editorial-project-card ${className}`} to={projectPath(project)} onClick={handleClick}><div className="editorial-project-image"><img src={project.image} alt={project.alt || `${project.title} — ${portfolioCategoryFor(project)}`} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" /></div><div className="editorial-project-meta"><span>{portfolioCategoryFor(project)}</span><strong>{project.title}</strong><ArrowUpRight size={16} /></div></Link> }
+function ProjectCard({ project, eager = false, className = '', onProjectOpen, ariaHidden = false }) { const handleClick = (event) => { if (!onProjectOpen) return; event.preventDefault(); onProjectOpen(project) }; return <Link className={`editorial-project-card ${className}`} to={projectPath(project)} onClick={handleClick} aria-hidden={ariaHidden || undefined} tabIndex={ariaHidden ? -1 : undefined}><div className="editorial-project-image"><img src={project.image} alt={ariaHidden ? '' : project.alt || `${project.title} — ${portfolioCategoryFor(project)}`} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" /></div><div className="editorial-project-meta"><span>{portfolioCategoryFor(project)}</span><strong>{project.title}</strong><ArrowUpRight size={16} /></div></Link> }
 function ProjectGrid({ items, className = '', eagerFirst = true, onProjectOpen }) { return <div className={`editorial-project-grid ${className}`}>{items.map((project, index) => <ProjectCard key={project.image} project={project} eager={eagerFirst && index < 2} onProjectOpen={onProjectOpen ? (selected) => onProjectOpen(selected, items) : undefined} />)}</div> }
 
 const projectDetailFields = (project) => [{ label: 'Designer', value: project.designer || project.artist || 'Amalki Nayanathara' }, { label: 'Design style', value: project.designStyle || project.style }, { label: 'Software used', value: project.software || project.softwareUsed }, { label: 'Project date', value: project.projectDate || project.date }, { label: 'Project type', value: portfolioCategoryFor(project) }].filter(({ value }) => value !== undefined && value !== null && String(value).trim())
@@ -254,20 +254,24 @@ function PageIntro({ title, copy, className = '' }) { return <section className=
 function ProjectCarousel({ items, onProjectOpen, isProjectOpen }) {
   const viewportRef = useRef(null)
   const trackRef = useRef(null)
-  const pointerRef = useRef({ id: null, startX: 0, startY: 0, axis: null })
+  const pointerRef = useRef({ id: null, startX: 0, startY: 0, axis: null, startPosition: 0 })
   const suppressClickRef = useRef(false)
+  const hoverPauseRef = useRef(false)
   const interactionTimerRef = useRef(null)
   const [desiredVisible, setDesiredVisible] = useState(() => window.innerWidth >= 1024 ? 5 : window.innerWidth >= 768 ? 4 : 3)
-  const [index, setIndex] = useState(0)
+  const [position, setPosition] = useState(0)
   const [step, setStep] = useState(0)
   const [dragOffset, setDragOffset] = useState(0)
   const [isDragging, setIsDragging] = useState(false)
   const [isHovering, setIsHovering] = useState(false)
+  const [isFocused, setIsFocused] = useState(false)
+  const [isVisible, setIsVisible] = useState(true)
   const [userPaused, setUserPaused] = useState(false)
   const [interactionPaused, setInteractionPaused] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const effectiveVisible = Math.min(desiredVisible, Math.max(items.length, 1))
-  const maxIndex = Math.max(0, items.length - effectiveVisible)
+  const cycleLength = items.length * step
+  const normalizePosition = useCallback((value) => cycleLength ? ((value % cycleLength) + cycleLength) % cycleLength : 0, [cycleLength])
   const pauseAfterInteraction = useCallback(() => {
     setInteractionPaused(true)
     window.clearTimeout(interactionTimerRef.current)
@@ -276,13 +280,143 @@ function ProjectCarousel({ items, onProjectOpen, isProjectOpen }) {
   const move = useCallback((direction, userInitiated = true) => {
     if (!items.length) return
     if (userInitiated) pauseAfterInteraction()
-    setIndex((current) => {
-      const next = current + direction
-      if (next > maxIndex) return 0
-      if (next < 0) return maxIndex
-      return next
-    })
-  }, [items.length, maxIndex, pauseAfterInteraction])
+    setPosition((current) => normalizePosition(current + direction * step))
+  }, [items.length, normalizePosition, pauseAfterInteraction, step])
+  useEffect(() => {
+    const updateVisible = () => setDesiredVisible(window.innerWidth >= 1024 ? 5 : window.innerWidth >= 768 ? 4 : 3)
+    window.addEventListener('resize', updateVisible, { passive: true })
+    return () => window.removeEventListener('resize', updateVisible)
+  }, [])
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const updateMotion = () => setReducedMotion(mediaQuery.matches)
+    mediaQuery.addEventListener('change', updateMotion)
+    return () => mediaQuery.removeEventListener('change', updateMotion)
+  }, [])
+  useEffect(() => () => window.clearTimeout(interactionTimerRef.current), [])
+  useEffect(() => {
+    const observer = typeof IntersectionObserver !== 'undefined' && viewportRef.current ? new IntersectionObserver(([entry]) => setIsVisible(entry.isIntersecting), { threshold: .1 }) : null
+    observer?.observe(viewportRef.current)
+    return () => observer?.disconnect()
+  }, [])
+  useEffect(() => {
+    const measure = () => {
+      const card = trackRef.current?.firstElementChild
+      if (!card) return
+      const gap = Number.parseFloat(window.getComputedStyle(trackRef.current).gap) || 0
+      setStep(card.getBoundingClientRect().width + gap)
+    }
+    measure()
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null
+    if (observer && viewportRef.current) observer.observe(viewportRef.current)
+    window.addEventListener('resize', measure, { passive: true })
+    return () => { observer?.disconnect(); window.removeEventListener('resize', measure) }
+  }, [effectiveVisible, items.length])
+  useEffect(() => {
+    if (reducedMotion || userPaused || isHovering || isFocused || isDragging || interactionPaused || isProjectOpen || !isVisible || items.length <= effectiveVisible || !step) return undefined
+    let frame = 0
+    let startTimer = 0
+    let previous = performance.now()
+    const flow = (now) => {
+      if (hoverPauseRef.current || viewportRef.current?.matches(':hover') || viewportRef.current?.contains(document.activeElement)) {
+        previous = now
+        frame = window.requestAnimationFrame(flow)
+        return
+      }
+      const elapsed = Math.min(48, now - previous)
+      previous = now
+      setPosition((current) => normalizePosition(current + elapsed * .035))
+      frame = window.requestAnimationFrame(flow)
+    }
+    startTimer = window.setTimeout(() => { previous = performance.now(); frame = window.requestAnimationFrame(flow) }, 2500)
+    return () => { window.clearTimeout(startTimer); window.cancelAnimationFrame(frame) }
+  }, [effectiveVisible, isDragging, isFocused, isHovering, isProjectOpen, interactionPaused, isVisible, items.length, normalizePosition, reducedMotion, step, userPaused])
+  const endDrag = useCallback((event) => {
+    if (pointerRef.current.id !== event.pointerId) return
+    const { startX, axis, startPosition } = pointerRef.current
+    const distance = event.clientX - startX
+    if (event.currentTarget.hasPointerCapture?.(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId)
+    pointerRef.current = { id: null, startX: 0, startY: 0, axis: null, startPosition: 0 }
+    setIsDragging(false)
+    setDragOffset(0)
+    const wasSwipe = axis === 'x' && Math.abs(distance) > 40
+    suppressClickRef.current = wasSwipe
+    setPosition(normalizePosition(startPosition - distance))
+    pauseAfterInteraction()
+  }, [normalizePosition, pauseAfterInteraction])
+  const handlePointerDown = (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return
+    pointerRef.current = { id: event.pointerId, startX: event.clientX, startY: event.clientY, axis: null, startPosition: position }
+    suppressClickRef.current = false
+    setIsDragging(true)
+    pauseAfterInteraction()
+  }
+  const handlePointerMove = (event) => {
+    if (pointerRef.current.id !== event.pointerId) return
+    const deltaX = event.clientX - pointerRef.current.startX
+    const deltaY = event.clientY - pointerRef.current.startY
+    if (!pointerRef.current.axis && Math.max(Math.abs(deltaX), Math.abs(deltaY)) > 12) pointerRef.current.axis = Math.abs(deltaX) >= Math.abs(deltaY) ? 'x' : 'y'
+    if (pointerRef.current.axis !== 'x') return
+    setDragOffset(deltaX)
+  }
+  const handleClickCapture = (event) => {
+    if (!suppressClickRef.current) return
+    event.preventDefault()
+    event.stopPropagation()
+    suppressClickRef.current = false
+  }
+  const currentIndex = step && items.length ? Math.floor(position / step) % items.length : 0
+  const transform = `translate3d(${-position + dragOffset}px, 0, 0)`
+  return <div className="portfolio-carousel" role="region" aria-roledescription="carousel" aria-label="Portfolio projects">
+    <div className="portfolio-carousel-toolbar">
+      <p className="portfolio-carousel-status" aria-live="polite">{items.length ? `${currentIndex + 1} of ${items.length}` : 'No projects in this category'}</p>
+      <div className="portfolio-carousel-controls">
+        <button className="portfolio-carousel-control" type="button" onClick={() => move(-1)} disabled={items.length <= effectiveVisible} aria-label="Previous projects"><ArrowLeft size={17} /></button>
+        <button className="portfolio-carousel-control" type="button" onClick={() => move(1)} disabled={items.length <= effectiveVisible} aria-label="Next projects"><ArrowRight size={17} /></button>
+        <button className="portfolio-carousel-control portfolio-carousel-play" type="button" onClick={() => setUserPaused((current) => !current)} aria-label={userPaused ? 'Play automatic project slider' : 'Pause automatic project slider'} aria-pressed={userPaused}>{userPaused ? <Play size={16} /> : <Pause size={16} />}</button>
+      </div>
+    </div>
+    <div ref={viewportRef} className={`portfolio-carousel-viewport${isDragging ? ' is-dragging' : ''}`} style={{ '--carousel-visible': effectiveVisible }} onMouseEnter={() => { hoverPauseRef.current = true; setIsHovering(true) }} onMouseLeave={() => { hoverPauseRef.current = false; setIsHovering(false) }} onFocus={() => setIsFocused(true)} onBlur={() => setIsFocused(false)} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onClickCapture={handleClickCapture} onKeyDown={(event) => { if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1) } if (event.key === 'ArrowRight') { event.preventDefault(); move(1) } if (event.key === 'Home') { event.preventDefault(); setPosition(0) } if (event.key === 'End') { event.preventDefault(); setPosition(normalizePosition(Math.max(0, cycleLength - step))) } }} tabIndex="0" aria-label="Use arrow keys to browse projects">
+      <div ref={trackRef} className="portfolio-carousel-track" style={{ transform }}>
+        {[...items, ...(items.length > effectiveVisible ? items : [])].map((project, projectIndex) => <ProjectCard key={`${project.image}-${projectIndex}`} project={project} eager={projectIndex < effectiveVisible} className="portfolio-carousel-card" ariaHidden={projectIndex >= items.length} onProjectOpen={(selected) => onProjectOpen(selected, items)} />)}
+      </div>
+    </div>
+    <p className="portfolio-carousel-hint">Drag or swipe to explore projects</p>
+  </div>
+}
+
+function PortfolioPage({ onProjectOpen, isProjectOpen }) { const [filter, setFilter] = useState('all'); const filtered = useMemo(() => filter === 'all' ? allProjects : allProjects.filter((project) => categoryFor(project) === filter), [filter]); return <><PageIntro className="portfolio-page-intro" title={<>A Collection of <em>Creative Expressions.</em></>} copy="A curated collection of illustrations, characters and visual designs, exploring imagination, artistic expression and meaningful storytelling." /><section className="portfolio-page-section section-shell"><div className="portfolio-page-filter" role="tablist" aria-label="Portfolio categories">{PORTFOLIO_FILTERS.map(({ key, label }) => <button key={key} type="button" role="tab" aria-selected={filter === key} className={filter === key ? 'active' : ''} onClick={() => setFilter(key)}>{label}</button>)}</div><ProjectCarousel key={filter} items={filtered} onProjectOpen={onProjectOpen} isProjectOpen={isProjectOpen} /></section></> }
+
+function ServiceCarousel() {
+  const viewportRef = useRef(null)
+  const trackRef = useRef(null)
+  const pointerRef = useRef({ id: null, startX: 0, startY: 0, axis: null, startPosition: 0 })
+  const suppressClickRef = useRef(false)
+  const hoverPauseRef = useRef(false)
+  const interactionTimerRef = useRef(null)
+  const [desiredVisible, setDesiredVisible] = useState(() => window.innerWidth >= 1024 ? 5 : window.innerWidth >= 768 ? 4 : 3)
+  const [position, setPosition] = useState(0)
+  const [step, setStep] = useState(0)
+  const [dragOffset, setDragOffset] = useState(0)
+  const [isDragging, setIsDragging] = useState(false)
+  const [isHovering, setIsHovering] = useState(false)
+  const [isFocused, setIsFocused] = useState(false)
+  const [isVisible, setIsVisible] = useState(true)
+  const [userPaused, setUserPaused] = useState(false)
+  const [interactionPaused, setInteractionPaused] = useState(false)
+  const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const effectiveVisible = Math.min(desiredVisible, serviceItems.length)
+  const cycleLength = serviceItems.length * step
+  const normalizePosition = useCallback((value) => cycleLength ? ((value % cycleLength) + cycleLength) % cycleLength : 0, [cycleLength])
+  const pauseAfterInteraction = useCallback(() => {
+    setInteractionPaused(true)
+    window.clearTimeout(interactionTimerRef.current)
+    interactionTimerRef.current = window.setTimeout(() => setInteractionPaused(false), 1800)
+  }, [])
+  const move = useCallback((direction) => {
+    pauseAfterInteraction()
+    setPosition((current) => normalizePosition(current + direction * step))
+  }, [normalizePosition, pauseAfterInteraction, step])
   useEffect(() => {
     const updateVisible = () => setDesiredVisible(window.innerWidth >= 1024 ? 5 : window.innerWidth >= 768 ? 4 : 3)
     window.addEventListener('resize', updateVisible, { passive: true })
@@ -307,28 +441,45 @@ function ProjectCarousel({ items, onProjectOpen, isProjectOpen }) {
     if (observer && viewportRef.current) observer.observe(viewportRef.current)
     window.addEventListener('resize', measure, { passive: true })
     return () => { observer?.disconnect(); window.removeEventListener('resize', measure) }
-  }, [effectiveVisible, items.length])
+  }, [effectiveVisible])
   useEffect(() => {
-    if (reducedMotion || userPaused || isHovering || isDragging || interactionPaused || isProjectOpen || items.length <= effectiveVisible) return undefined
-    const interval = window.setInterval(() => move(1, false), 4300)
-    return () => window.clearInterval(interval)
-  }, [effectiveVisible, isDragging, isHovering, isProjectOpen, interactionPaused, items.length, move, reducedMotion, userPaused])
+    const observer = typeof IntersectionObserver !== 'undefined' && viewportRef.current ? new IntersectionObserver(([entry]) => setIsVisible(entry.isIntersecting), { threshold: .1 }) : null
+    observer?.observe(viewportRef.current)
+    return () => observer?.disconnect()
+  }, [])
+  useEffect(() => {
+    if (reducedMotion || userPaused || isHovering || isFocused || isDragging || interactionPaused || !isVisible || serviceItems.length <= effectiveVisible || !step) return undefined
+    let frame = 0
+    let startTimer = 0
+    let previous = performance.now()
+    const flow = (now) => {
+      if (hoverPauseRef.current || viewportRef.current?.matches(':hover') || viewportRef.current?.contains(document.activeElement)) {
+        previous = now
+        frame = window.requestAnimationFrame(flow)
+        return
+      }
+      const elapsed = Math.min(48, now - previous)
+      previous = now
+      setPosition((current) => normalizePosition(current + elapsed * .035))
+      frame = window.requestAnimationFrame(flow)
+    }
+    startTimer = window.setTimeout(() => { previous = performance.now(); frame = window.requestAnimationFrame(flow) }, 2500)
+    return () => { window.clearTimeout(startTimer); window.cancelAnimationFrame(frame) }
+  }, [effectiveVisible, interactionPaused, isDragging, isFocused, isHovering, isVisible, normalizePosition, reducedMotion, step, userPaused])
   const endDrag = useCallback((event) => {
     if (pointerRef.current.id !== event.pointerId) return
-    const { startX, axis } = pointerRef.current
+    const { startX, axis, startPosition } = pointerRef.current
     const distance = event.clientX - startX
-    if (event.currentTarget.hasPointerCapture?.(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId)
-    pointerRef.current = { id: null, startX: 0, startY: 0, axis: null }
+    pointerRef.current = { id: null, startX: 0, startY: 0, axis: null, startPosition: 0 }
     setIsDragging(false)
     setDragOffset(0)
-    const wasSwipe = axis === 'x' && Math.abs(distance) > 40
-    suppressClickRef.current = wasSwipe
-    if (wasSwipe) move(distance < 0 ? 1 : -1)
-    else pauseAfterInteraction()
-  }, [move, pauseAfterInteraction])
+    suppressClickRef.current = axis === 'x' && Math.abs(distance) > 40
+    setPosition(normalizePosition(startPosition - distance))
+    pauseAfterInteraction()
+  }, [normalizePosition, pauseAfterInteraction])
   const handlePointerDown = (event) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return
-    pointerRef.current = { id: event.pointerId, startX: event.clientX, startY: event.clientY, axis: null }
+    pointerRef.current = { id: event.pointerId, startX: event.clientX, startY: event.clientY, axis: null, startPosition: position }
     suppressClickRef.current = false
     setIsDragging(true)
     pauseAfterInteraction()
@@ -338,8 +489,7 @@ function ProjectCarousel({ items, onProjectOpen, isProjectOpen }) {
     const deltaX = event.clientX - pointerRef.current.startX
     const deltaY = event.clientY - pointerRef.current.startY
     if (!pointerRef.current.axis && Math.max(Math.abs(deltaX), Math.abs(deltaY)) > 12) pointerRef.current.axis = Math.abs(deltaX) >= Math.abs(deltaY) ? 'x' : 'y'
-    if (pointerRef.current.axis !== 'x') return
-    setDragOffset(deltaX)
+    if (pointerRef.current.axis === 'x') setDragOffset(deltaX)
   }
   const handleClickCapture = (event) => {
     if (!suppressClickRef.current) return
@@ -347,29 +497,17 @@ function ProjectCarousel({ items, onProjectOpen, isProjectOpen }) {
     event.stopPropagation()
     suppressClickRef.current = false
   }
-  const currentIndex = Math.min(index, maxIndex)
-  const transform = `translate3d(${-(currentIndex * step) + dragOffset}px, 0, 0)`
-  return <div className="portfolio-carousel" role="region" aria-roledescription="carousel" aria-label="Portfolio projects">
-    <div className="portfolio-carousel-toolbar">
-      <p className="portfolio-carousel-status" aria-live="polite">{items.length ? `${currentIndex + 1} of ${maxIndex + 1}` : 'No projects in this category'}</p>
-      <div className="portfolio-carousel-controls">
-        <button className="portfolio-carousel-control" type="button" onClick={() => move(-1)} disabled={items.length <= effectiveVisible} aria-label="Previous projects"><ArrowLeft size={17} /></button>
-        <button className="portfolio-carousel-control" type="button" onClick={() => move(1)} disabled={items.length <= effectiveVisible} aria-label="Next projects"><ArrowRight size={17} /></button>
-        <button className="portfolio-carousel-control portfolio-carousel-play" type="button" onClick={() => setUserPaused((current) => !current)} aria-label={userPaused ? 'Play automatic project slider' : 'Pause automatic project slider'} aria-pressed={userPaused}>{userPaused ? <Play size={16} /> : <Pause size={16} />}</button>
-      </div>
-    </div>
-    <div ref={viewportRef} className={`portfolio-carousel-viewport${isDragging ? ' is-dragging' : ''}`} style={{ '--carousel-visible': effectiveVisible }} onMouseEnter={() => setIsHovering(true)} onMouseLeave={() => setIsHovering(false)} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onClickCapture={handleClickCapture} onKeyDown={(event) => { if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1) } if (event.key === 'ArrowRight') { event.preventDefault(); move(1) } if (event.key === 'Home') { event.preventDefault(); setIndex(0) } if (event.key === 'End') { event.preventDefault(); setIndex(maxIndex) } }} tabIndex="0" aria-label="Use arrow keys to browse projects">
-      <div ref={trackRef} className="portfolio-carousel-track" style={{ transform }}>
-        {items.map((project, projectIndex) => <ProjectCard key={project.image} project={project} eager={projectIndex < effectiveVisible} className="portfolio-carousel-card" onProjectOpen={(selected) => onProjectOpen(selected, items)} />)}
-      </div>
-    </div>
-    <p className="portfolio-carousel-hint">Drag or swipe to explore projects</p>
+  const currentIndex = step ? Math.floor(position / step) % serviceItems.length : 0
+  const transform = `translate3d(${-position + dragOffset}px, 0, 0)`
+  const cards = desiredVisible < serviceItems.length ? [...serviceItems, ...serviceItems] : serviceItems
+  return <div className="services-carousel" role="region" aria-roledescription="carousel" aria-label="Creative services">
+    <div className="services-carousel-toolbar"><p className="services-carousel-status" aria-live="polite">{currentIndex + 1} of {serviceItems.length}</p><div className="services-carousel-controls"><button className="services-carousel-control" type="button" onClick={() => move(-1)} aria-label="Previous services"><ArrowLeft size={17} /></button><button className="services-carousel-control" type="button" onClick={() => move(1)} aria-label="Next services"><ArrowRight size={17} /></button><button className="services-carousel-control services-carousel-play" type="button" onClick={() => setUserPaused((current) => !current)} aria-label={userPaused ? 'Play automatic services slider' : 'Pause automatic services slider'} aria-pressed={userPaused}>{userPaused ? <Play size={16} /> : <Pause size={16} />}</button></div></div>
+    <div ref={viewportRef} className={`services-carousel-viewport${isDragging ? ' is-dragging' : ''}`} style={{ '--services-visible': effectiveVisible }} onMouseEnter={() => { hoverPauseRef.current = true; setIsHovering(true) }} onMouseLeave={() => { hoverPauseRef.current = false; setIsHovering(false) }} onFocus={() => setIsFocused(true)} onBlur={() => setIsFocused(false)} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onClickCapture={handleClickCapture} onKeyDown={(event) => { if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1) } if (event.key === 'ArrowRight') { event.preventDefault(); move(1) } }} tabIndex="0" aria-label="Use arrow keys to browse services"><div ref={trackRef} className="services-carousel-track" style={{ transform }}>{cards.map((service, index) => { const Icon = service.icon; const clone = index >= serviceItems.length; return <Link className="services-carousel-card" key={`${service.slug}-${index}`} to={`/services/${service.slug}`} aria-hidden={clone || undefined} tabIndex={clone ? -1 : undefined}><span className="services-carousel-icon"><Icon size={23} strokeWidth={1.5} /></span><h2>{service.label}</h2><p>{service.description}</p><ArrowUpRight className="services-carousel-arrow" size={18} /></Link>})}</div></div>
+    <p className="services-carousel-hint">Drag or swipe to explore services</p>
   </div>
 }
 
-function PortfolioPage({ onProjectOpen, isProjectOpen }) { const [filter, setFilter] = useState('all'); const filtered = useMemo(() => filter === 'all' ? allProjects : allProjects.filter((project) => categoryFor(project) === filter), [filter]); return <><PageIntro className="portfolio-page-intro" title={<>A Collection of <em>Creative Expressions.</em></>} copy="A curated collection of illustrations, characters and visual designs, exploring imagination, artistic expression and meaningful storytelling." /><section className="portfolio-page-section section-shell"><div className="portfolio-page-filter" role="tablist" aria-label="Portfolio categories">{PORTFOLIO_FILTERS.map(({ key, label }) => <button key={key} type="button" role="tab" aria-selected={filter === key} className={filter === key ? 'active' : ''} onClick={() => setFilter(key)}>{label}</button>)}</div><ProjectCarousel key={filter} items={filtered} onProjectOpen={onProjectOpen} isProjectOpen={isProjectOpen} /></section></> }
-
-function ServicesPage() { return <><PageIntro className="services-page-intro" title={<>Art with <em>Intention.</em></>} copy="Imagination, expression and thoughtful visual design." /><section className="services-page-section section-shell"><div className="services-menu" aria-label="Creative services">{serviceItems.map((service) => { const Icon = service.icon; return <Link className="services-menu-row" key={service.slug} to={`/services/${service.slug}`} aria-label={`Explore ${service.label}`}><span className="services-menu-icon"><Icon size={20} strokeWidth={1.5} /></span><span className="services-menu-copy"><strong>{service.label}</strong><small>{service.slug === 'illustrations' ? 'Artistic visual storytelling.' : service.slug === 'character-illustrations' ? 'Distinctive personalities brought to life.' : service.slug === 'childrens-book-illustrations' ? 'Imaginative visuals for young minds.' : service.slug === 'poster-designs' ? 'Bold concepts and visual communication.' : 'Purposeful visuals for digital platforms.'}</small></span><ArrowUpRight className="services-menu-arrow" size={20} strokeWidth={1.5} /></Link>})}</div></section></> }
+function ServicesPage() { return <><PageIntro className="services-page-intro" title={<>Art with <em>Intention.</em></>} copy="Imagination, expression and thoughtful visual design." /><section className="services-page-section section-shell"><ServiceCarousel /></section></> }
 
 function ServiceDetailPage({ slug, onProjectOpen }) { const service = serviceBySlug(slug); if (!service) return <NotFound />; const Icon = service.icon; const selectedProjects = allProjects.filter((project) => serviceCategoryMatches(project, service.category)); return <section className="service-detail-page section-shell"><Link className="service-detail-back" to="/services"><ArrowLeft size={16} /> Back to Services</Link><div className="service-detail-intro"><span className="services-menu-icon"><Icon size={21} strokeWidth={1.5} /></span><div><p className="eyebrow">Creative service</p><h1>{service.label}</h1><p>{service.description}</p></div></div>{selectedProjects.length > 0 ? <ProjectGrid items={selectedProjects} className="service-detail-grid" eagerFirst={false} onProjectOpen={(project, collection) => onProjectOpen(project, collection)} /> : <div className="service-detail-empty"><Share2 size={22} /><p>{service.description}</p></div>}<Link className="button button-primary service-detail-contact" to="/contact">Discuss this service <ArrowUpRight size={16} /></Link></section> }
 

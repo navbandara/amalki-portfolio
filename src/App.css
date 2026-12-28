@@ -8666,6 +8666,208 @@ body .footer-contact-links .whatsapp-mark {
   }
 }
 
+/* Services horizontal carousel. */
+.services-carousel {
+  --services-gap: 18px;
+  min-width: 0;
+}
+
+.services-carousel-toolbar {
+  display: flex;
+  min-height: 40px;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.services-carousel-status,
+.services-carousel-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--type-caption);
+}
+
+.services-carousel-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.services-carousel-control {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(217, 118, 82, .45);
+  border-radius: 50%;
+  color: var(--accent);
+  background: rgba(33, 16, 37, .62);
+  cursor: pointer;
+  transition: color .25s ease, background .25s ease, border-color .25s ease, transform .25s ease;
+}
+
+.services-carousel-control:hover,
+.services-carousel-control:focus-visible {
+  border-color: var(--accent);
+  color: var(--text);
+  background: rgba(217, 118, 82, .18);
+  transform: translateY(-2px);
+}
+
+.services-carousel-play {
+  margin-left: 4px;
+  border-color: rgba(245, 243, 240, .22);
+  color: var(--muted);
+}
+
+.services-carousel-viewport {
+  min-width: 0;
+  overflow: hidden;
+  padding: 3px 1px 8px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.services-carousel-viewport:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+.services-carousel-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.services-carousel-track {
+  display: flex;
+  width: 100%;
+  gap: var(--services-gap);
+  align-items: stretch;
+  will-change: transform;
+}
+
+.services-carousel-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 280px;
+  flex: 0 0 calc((100% - (var(--services-visible) - 1) * var(--services-gap)) / var(--services-visible));
+  flex-direction: column;
+  padding: 24px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--text);
+  background: rgba(53, 32, 63, .7);
+  transition: border-color .35s ease, background .35s ease, transform .35s ease;
+}
+
+.services-carousel-card:hover,
+.services-carousel-card:focus-visible {
+  border-color: rgba(217, 118, 82, .65);
+  background: rgba(104, 80, 173, .16);
+  transform: translateY(-4px);
+}
+
+.services-carousel-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  margin-bottom: auto;
+  place-items: center;
+  border: 1px solid rgba(217, 118, 82, .4);
+  border-radius: 50%;
+  color: var(--accent);
+  background: rgba(217, 118, 82, .08);
+}
+
+.services-carousel-card h2 {
+  max-width: 13ch;
+  margin: 24px 0 10px;
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: clamp(1.08rem, 1.8vw, 1.45rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.services-carousel-card p {
+  margin: 0;
+  color: var(--secondary-text);
+  font-size: var(--type-caption);
+  line-height: 1.55;
+}
+
+.services-carousel-arrow {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  color: var(--muted);
+  transition: color .25s ease, transform .25s ease;
+}
+
+.services-carousel-card:hover .services-carousel-arrow,
+.services-carousel-card:focus-visible .services-carousel-arrow {
+  color: var(--accent);
+  transform: translate(3px, -3px);
+}
+
+.services-carousel-hint {
+  margin-top: 8px;
+  text-align: right;
+}
+
+@media (max-width: 1023px) {
+  .services-carousel {
+    --services-gap: 14px;
+  }
+
+  .services-carousel-card {
+    min-height: 250px;
+    padding: 20px 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .services-carousel {
+    --services-gap: 10px;
+  }
+
+  .services-carousel-toolbar {
+    margin-bottom: 10px;
+  }
+
+  .services-carousel-control {
+    width: 36px;
+    height: 36px;
+  }
+
+  .services-carousel-card {
+    min-height: 240px;
+    padding: 17px 13px;
+  }
+
+  .services-carousel-card h2 {
+    margin-top: 18px;
+    font-size: 1rem;
+  }
+
+  .services-carousel-card p {
+    font-size: 13px;
+  }
+
+  .services-carousel-hint {
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-carousel-control,
+  .services-carousel-card {
+    transition-duration: .01ms !important;
+  }
+}
+
 /* Final container-aware hero headline sizing for laptop and desktop columns. */
 @media (min-width: 768px) {
   .portfolio-cover-copy h1 {
