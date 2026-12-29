@@ -8318,6 +8318,65 @@ html.reveal-ready .reveal.is-visible {
   margin-top: 24px;
 }
 
+.artwork-lightbox-related {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: 24px clamp(24px, 4vw, 46px) 30px;
+  border-top: 1px solid var(--glass-border);
+}
+
+.artwork-lightbox-related-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.artwork-lightbox-related-heading .eyebrow { margin: 0; }
+.artwork-lightbox-related-heading h3 { margin: 0; font-size: clamp(1.2rem, 2vw, 1.55rem); }
+
+.artwork-lightbox-related-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.artwork-lightbox-related-card {
+  min-width: 0;
+  color: var(--text);
+}
+
+.artwork-lightbox-related-image {
+  display: grid;
+  aspect-ratio: 4 / 5;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  background: rgba(10, 8, 13, .48);
+}
+
+.artwork-lightbox-related-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform .25s ease;
+}
+
+.artwork-lightbox-related-card:hover .artwork-lightbox-related-image img,
+.artwork-lightbox-related-card:focus-visible .artwork-lightbox-related-image img { transform: scale(1.035); }
+
+.artwork-lightbox-related-title {
+  display: block;
+  padding-top: 8px;
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: .875rem;
+  line-height: 1.3;
+}
+
 .artwork-lightbox-media {
   display: grid;
   min-width: 0;
@@ -8398,6 +8457,15 @@ html.reveal-ready .reveal.is-visible {
   .artwork-lightbox-info > p:not(.eyebrow):not(.artwork-lightbox-detail) { font-size: .9375rem; }
   .artwork-lightbox-media { padding: 20px; }
   .artwork-lightbox-media img { max-height: calc(90dvh - 160px); }
+  .artwork-lightbox-related-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 599px) {
+  .artwork-lightbox-related { padding: 20px 16px 24px; }
+  .artwork-lightbox-related-heading { display: block; }
+  .artwork-lightbox-related-heading h3 { margin-top: 6px; }
+  .artwork-lightbox-related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .artwork-lightbox-related-title { font-size: .8rem; }
 }
 
 @media (max-width: 599px) {
