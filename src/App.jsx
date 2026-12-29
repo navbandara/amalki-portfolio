@@ -269,12 +269,17 @@ function ArtworkLightbox({ project, collection = allProjects, onClose, onChange 
       if (previousFocusRef.current instanceof HTMLElement) previousFocusRef.current.focus({ preventScroll: true })
       const restoreScroll = () => {
         rootStyle.scrollBehavior = 'auto'
+        document.documentElement.scrollTop = scrollPositionRef.current
+        document.body.scrollTop = scrollPositionRef.current
         window.scrollTo({ top: scrollPositionRef.current, behavior: 'auto' })
       }
       restoreScroll()
       window.requestAnimationFrame(() => {
         restoreScroll()
-        rootStyle.scrollBehavior = previousRootScrollBehavior
+        window.setTimeout(() => {
+          restoreScroll()
+          rootStyle.scrollBehavior = previousRootScrollBehavior
+        }, 120)
       })
     }
   }, [move, onClose, project])
