@@ -33,6 +33,7 @@ const projectBySlug = (slug) => allProjects.find((project) => slugify(project.ti
 const serviceBySlug = (slug) => serviceItems.find((service) => service.slug === slug)
 
 function parseRoute(pathname) { const path = pathname.replace(/\/+$/, '') || '/'; if (path.startsWith('/portfolio/')) return { name: 'project', slug: path.slice('/portfolio/'.length) }; if (path.startsWith('/services/')) return { name: 'service', slug: path.slice('/services/'.length) }; if (path === '/') return { name: 'home' }; if (path === '/about') return { name: 'about' }; if (path === '/portfolio') return { name: 'portfolio' }; if (path === '/services') return { name: 'services' }; if (path === '/contact') return { name: 'contact' }; return { name: 'not-found' } }
+function scrollWindowTo(top) { const rootStyle = document.documentElement.style; const previousBehavior = rootStyle.scrollBehavior; rootStyle.scrollBehavior = 'auto'; window.scrollTo({ top, behavior: 'auto' }); window.requestAnimationFrame(() => { window.scrollTo({ top, behavior: 'auto' }); rootStyle.scrollBehavior = previousBehavior }) }
 
 function useRouter() {
   const [route, setRoute] = useState(() => parseRoute(window.location.pathname))
@@ -52,10 +53,11 @@ function useRouter() {
     }
     const handlePopState = (event) => {
       const to = `${window.location.pathname}${window.location.search}${window.location.hash}`
+      window.dispatchEvent(new CustomEvent('amalki:history-navigation'))
       window.dispatchEvent(new CustomEvent('amalki:route-transition', { detail: { to, navigation: to.startsWith('/portfolio/') ? 'project-detail' : 'history' } }))
       setRoute(parseRoute(window.location.pathname))
       const scrollY = Number.isFinite(event.state?.scrollY) ? event.state.scrollY : 0
-      window.requestAnimationFrame(() => window.requestAnimationFrame(() => window.scrollTo({ top: scrollY, behavior: 'auto' })))
+      window.requestAnimationFrame(() => window.requestAnimationFrame(() => scrollWindowTo(scrollY)))
     }
     window.addEventListener('scroll', saveScroll, { passive: true })
     window.addEventListener('popstate', handlePopState)
@@ -68,16 +70,17 @@ function useRouter() {
     window.history.replaceState({ ...window.history.state, route: current, scrollY: window.scrollY }, '', current)
     window.history.pushState({ from: current, route: to, scrollY: 0 }, '', to)
     setRoute(parseRoute(new URL(to, window.location.origin).pathname))
-    window.scrollTo({ top: 0, behavior: 'auto' })
+    scrollWindowTo(0)
   }, [])
   return { route, navigate }
 }
 
 function Link({ to, children, className = '', onClick, ...props }) { const handleClick = (event) => { onClick?.(event); if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); window.dispatchEvent(new CustomEvent('amalki:navigate', { detail: to })) }; return <a href={to} className={className} onClick={handleClick} {...props}>{children}</a> }
 function RouterBridge({ navigate }) { useEffect(() => { const handleNavigate = (event) => navigate(event.detail); window.addEventListener('amalki:navigate', handleNavigate); return () => window.removeEventListener('amalki:navigate', handleNavigate) }, [navigate]); return null }
-function getInternalBackTarget(fallback) { const from = window.history.state?.from; return typeof from === 'string' && from.startsWith('/') && !from.startsWith('//') ? from : fallback }
+function isInternalPath(path) { return typeof path === 'string' && path.startsWith('/') && !path.startsWith('//') }
+function getInternalBackTarget(fallback) { const from = window.history.state?.from; return isInternalPath(from) ? from : fallback }
 function backLabel(target) { if (target === '/') return 'Back to Home'; if (target.startsWith('/services/')) return 'Back to Service'; if (target.startsWith('/services')) return 'Back to Services'; if (target.startsWith('/portfolio')) return 'Back to Portfolio'; return 'Back' }
-function BackLink({ fallback, className = '' }) { const target = getInternalBackTarget(fallback); const handleClick = (event) => { event.preventDefault(); if (window.history.state?.from) window.history.back(); else window.dispatchEvent(new CustomEvent('amalki:navigate', { detail: fallback })) }; return <a className={className} href={target} onClick={handleClick}><ArrowLeft size={16} /> {backLabel(target)}</a> }
+function BackLink({ fallback, className = '' }) { const target = getInternalBackTarget(fallback); const hasInternalHistory = isInternalPath(window.history.state?.from); const handleClick = (event) => { event.preventDefault(); if (hasInternalHistory) window.history.back(); else window.dispatchEvent(new CustomEvent('amalki:navigate', { detail: fallback })) }; return <a className={className} href={target} onClick={handleClick}><ArrowLeft size={16} /> {backLabel(target)}</a> }
 
 function Background() {
   const videoRef = useRef(null)
@@ -258,9 +261,11 @@ function ArtworkLightbox({ project, collection = allProjects, onClose, onChange 
       }
     }
     document.addEventListener('keydown', onKeyDown)
+    window.addEventListener('amalki:history-navigation', onClose)
     return () => {
       window.cancelAnimationFrame(focusClose)
       document.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('amalki:history-navigation', onClose)
       bodyStyle.overflow = previousBodyStyle.overflow
       bodyStyle.position = previousBodyStyle.position
       bodyStyle.top = previousBodyStyle.top
