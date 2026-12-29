@@ -8434,6 +8434,14 @@ html.reveal-ready .reveal.is-visible {
   transition: border-color .24s ease, color .24s ease, background .24s ease, opacity .24s ease;
 }
 
+.artwork-lightbox-counter {
+  min-width: 64px;
+  color: var(--secondary-text);
+  font-size: .875rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
 .artwork-lightbox-nav:hover:not(:disabled),
 .artwork-lightbox-nav:focus-visible:not(:disabled) {
   border-color: var(--accent);
