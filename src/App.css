@@ -8313,6 +8313,11 @@ html.reveal-ready .reveal.is-visible {
   font-weight: 500;
 }
 
+.artwork-lightbox-view-project {
+  width: fit-content;
+  margin-top: 24px;
+}
+
 .artwork-lightbox-media {
   display: grid;
   min-width: 0;
