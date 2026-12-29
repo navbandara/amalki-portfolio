@@ -8484,6 +8484,7 @@ html.reveal-ready .reveal.is-visible {
   .artwork-lightbox-media { order: 1; flex: 0 0 auto; height: auto; min-height: 0; padding: 12px; }
   .artwork-lightbox-media img { width: 100%; height: auto; max-height: none; }
   .artwork-lightbox-info { order: 2; padding: 20px 16px 24px; }
+  .artwork-lightbox-related { order: 3; }
   .artwork-lightbox-info h2 { margin-top: 8px; font-size: clamp(1.5rem, 7vw, 1.75rem); }
   .artwork-lightbox-info > p:not(.eyebrow):not(.artwork-lightbox-detail) { font-size: .9375rem; }
   .artwork-lightbox-detail { flex-wrap: wrap; font-size: .875rem; }

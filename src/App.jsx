@@ -208,6 +208,7 @@ function ArtworkLightbox({ project, collection = allProjects, onClose, onChange 
   const [pan, setPan] = useState({ x: 0, y: 0 })
   const currentIndex = project ? collection.findIndex((item) => item.image === project.image) : -1
   const categoryProjects = project ? projectsForCategory(project) : []
+  const relatedProjects = project ? categoryProjects.filter((item) => item.image !== project.image) : []
   const canNavigate = collection.length > 1 && currentIndex >= 0
   const move = useCallback((direction) => {
     if (!project) return
@@ -356,15 +357,15 @@ function ArtworkLightbox({ project, collection = allProjects, onClose, onChange 
         <div className={'artwork-lightbox-media' + (zoom > 1 ? ' is-zoomed' : '')} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerCancel} onDoubleClick={onDoubleClick} onWheel={onWheel}>
           <img src={project.image} alt={project.alt || project.title + ' — ' + category} loading="eager" fetchPriority="high" decoding="async" style={{ transform: 'translate(' + pan.x + 'px, ' + pan.y + 'px) scale(' + zoom + ')' }} />
         </div>
-        <section className="artwork-lightbox-related" aria-labelledby="artwork-lightbox-related-title">
+        {relatedProjects.length > 0 && <section className="artwork-lightbox-related" aria-labelledby="artwork-lightbox-related-title">
           <div className="artwork-lightbox-related-heading">
             <p className="eyebrow">Category collection</p>
-            <h3 id="artwork-lightbox-related-title">More in {category}</h3>
+            <h3 id="artwork-lightbox-related-title">Related Projects</h3>
           </div>
           <div className="artwork-lightbox-related-grid">
-            {categoryProjects.map((item) => <Link className="editorial-project-card artwork-lightbox-related-card" key={item.image} to={projectPath(item)} onClick={onClose} aria-label={`View ${item.title}`}><span className="artwork-lightbox-related-image"><img src={item.image} alt={item.alt || `${item.title} — ${portfolioCategoryFor(item)}`} loading="lazy" decoding="async" /></span><span className="artwork-lightbox-related-title">{item.title}</span></Link>)}
+            {relatedProjects.map((item) => <Link className="editorial-project-card artwork-lightbox-related-card" key={item.image} to={projectPath(item)} onClick={(event) => { event.preventDefault(); onChange(item) }} aria-label={`View ${item.title}`}><span className="artwork-lightbox-related-image"><img src={item.image} alt={item.alt || `${item.title} — ${portfolioCategoryFor(item)}`} loading="lazy" decoding="async" /></span><span className="artwork-lightbox-related-title">{item.title}</span></Link>)}
           </div>
-        </section>
+        </section>}
       </div>
       {collection.length > 1 && <nav className="artwork-lightbox-footer" aria-label="Artwork navigation">
         <button className="artwork-lightbox-nav" type="button" onClick={() => move(-1)} disabled={!canNavigate} aria-label="Previous artwork"><ArrowLeft size={18} /><span>Previous</span></button>
