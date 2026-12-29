@@ -285,5 +285,21 @@
     "description": "A vibrant music event promotional design featuring neon gradients, flowing geometric lines, futuristic DJ imagery and bold typography. The composition captures the energetic atmosphere of a contemporary music experience.",
     "alt": "VIBE 2026 music event promotion with neon gradients, flowing geometric lines, futuristic DJ imagery and bold typography.",
     "featured": false
+  },
+  {
+    "title": "GLOWE – Botanical Skincare",
+    "category": "social-media-post-design",
+    "image": "/images/projects/glowe-botanical-skincare.webp",
+    "description": "A refined botanical skincare post pairing natural textures, fresh greenery and elegant product styling to communicate GLOWE's gentle, nature-led approach to daily skincare.",
+    "alt": "GLOWE Botanical Skincare social media design with botanical textures, greenery and refined product styling.",
+    "featured": false
+  },
+  {
+    "title": "GLOWE – Skincare Trio",
+    "category": "social-media-post-design",
+    "image": "/images/projects/glowe-skincare-trio.webp",
+    "description": "A clean skincare campaign composition presenting the GLOWE trio with balanced spacing, soft botanical accents and a polished visual hierarchy designed for an inviting social media presentation.",
+    "alt": "GLOWE Skincare Trio social media design presenting three skincare products with botanical accents and balanced composition.",
+    "featured": false
   }
 ]
