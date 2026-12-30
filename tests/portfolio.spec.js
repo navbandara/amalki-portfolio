@@ -293,7 +293,7 @@ test.describe('contact enquiry', () => {
     const popupPromise = page.waitForEvent('popup')
     await page.getByRole('button', { name: 'Continue to WhatsApp' }).click()
     const popup = await popupPromise
-    expect(popup.url()).toMatch(/(?:wa\.me|api\.whatsapp\.com).*94781978553/)
+    expect(popup.url()).toMatch(/(?:wa\.me|api\.whatsapp\.com).*94761195709/)
     expect(decodeURIComponent(popup.url())).toContain('Other')
     await popup.close()
   })
