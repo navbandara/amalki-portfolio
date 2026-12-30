@@ -3,6 +3,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, Check, Ellipsis, Fingerprint, GraduationCap, LayoutTemplate, Lightbulb, LockKeyhole, Mail, MapPin, Menu, MessageCircle, Palette, Pause, PenLine, PenTool, Phone, Play, Search, Share2, UserRound, X } from 'lucide-react'
 import projects from './data/projects.json'
+import seo from './data/seo.json'
 import './App.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -120,19 +121,12 @@ function usePageMeta(route) {
     const SITE_URL = 'https://amalki.live'
     const project = route.name === 'project' ? projectBySlug(route.slug) : null
     const service = route.name === 'service' ? serviceBySlug(route.slug) : null
-    const titles = { home: 'Amalki Nayanathara | Graphic Designer & Digital Illustrator', about: 'About | Amalki Nayanathara', portfolio: 'Portfolio | Amalki Nayanathara', services: 'Services | Amalki Nayanathara', service: `${service?.label || 'Service'} | Amalki Nayanathara`, contact: 'Contact | Amalki Nayanathara', 'not-found': 'Page Not Found | Amalki Nayanathara' }
-    const descriptions = {
-      home: 'Explore the creative portfolio of Amalki Nayanathara, a Sri Lankan graphic designer and digital illustrator creating expressive visuals through thoughtful design and meaningful storytelling.',
-      about: 'Meet Amalki Nayanathara, a Sri Lankan graphic designer and digital illustrator with a thoughtful, expressive approach to visual storytelling.',
-      portfolio: 'Explore illustrations, character art, children’s book illustrations, poster designs and social media post designs by Amalki Nayanathara.',
-      services: 'Explore illustration, character illustration, children’s book illustration, poster design and social media design services by Amalki Nayanathara.',
-      contact: 'Get in touch with Amalki Nayanathara to discuss an illustration or graphic design project.',
-    }
-    const title = project ? `${project.title} | Amalki Nayanathara` : (titles[route.name] || titles['not-found'])
-    const description = project ? projectDescription(project) : service?.description || descriptions[route.name] || 'Explore the creative portfolio of Amalki Nayanathara.'
+    const pageSeo = route.name === 'service' ? seo.service[route.slug] : seo[route.name]
+    const title = project ? `${project.title} | ${portfolioCategoryFor(project)} | Amalki Nayanathara` : pageSeo?.title || 'Page Not Found | Amalki Nayanathara'
+    const description = project ? projectDescription(project) : pageSeo?.description || 'Explore the creative portfolio of Amalki Nayanathara.'
     const canonicalPath = project ? `/portfolio/${route.slug}` : service ? `/services/${route.slug}` : route.name === 'home' ? '/' : route.name === 'not-found' ? '/404' : `/${route.name}`
     const canonicalUrl = `${SITE_URL}${canonicalPath}`
-    const imageUrl = project ? `${SITE_URL}${project.image}` : `${SITE_URL}/images/profile.jpg`
+    const imageUrl = project ? `${SITE_URL}${project.image}` : `${SITE_URL}/images/amalki-profile-img.webp`
     const setMeta = (selector, attribute, content) => {
       let element = document.head.querySelector(selector)
       if (!element) { element = document.createElement('meta'); document.head.appendChild(element) }
@@ -155,8 +149,10 @@ function usePageMeta(route) {
     canonical.setAttribute('rel', 'canonical')
     canonical.setAttribute('href', canonicalUrl)
     const graph = [{ '@type': 'Person', '@id': `${SITE_URL}/#person`, name: 'Amalki Nayanathara', jobTitle: 'Graphic Designer & Digital Illustrator', address: { '@type': 'PostalAddress', addressCountry: 'LK' }, email: 'mailto:nayanatharaamalki99@gmail.com', telephone: '+94761195709' }, { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: 'AMALKI Portfolio', publisher: { '@id': `${SITE_URL}/#person` } }]
-    if (project) graph.push({ '@type': 'CreativeWork', '@id': `${canonicalUrl}#creativework`, name: project.title, description, image: imageUrl, url: canonicalUrl, genre: portfolioCategoryFor(project), creator: { '@id': `${SITE_URL}/#person` } })
-    if (project || service) graph.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` }, { '@type': 'ListItem', position: 2, name: project ? 'Portfolio' : 'Services', item: `${SITE_URL}/${project ? 'portfolio' : 'services'}` }, { '@type': 'ListItem', position: 3, name: project?.title || service.label, item: canonicalUrl }] })
+    if (route.name === 'portfolio') graph.push({ '@type': 'CollectionPage', '@id': `${canonicalUrl}#collection`, name: title, description, url: canonicalUrl, isPartOf: { '@id': `${SITE_URL}/#website` }, about: 'Graphic design and digital illustration portfolio' })
+    if (project) graph.push({ '@type': 'CreativeWork', '@id': `${canonicalUrl}#creativework`, name: project.title, description, image: imageUrl, url: canonicalUrl, genre: portfolioCategoryFor(project), creator: { '@id': `${SITE_URL}/#person` }, inLanguage: 'en' })
+    if (service) graph.push({ '@type': 'Service', '@id': `${canonicalUrl}#service`, name: service.label, description, serviceType: service.label, provider: { '@id': `${SITE_URL}/#person` }, url: canonicalUrl })
+    if (route.name !== 'home' && route.name !== 'not-found') graph.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` }, { '@type': 'ListItem', position: 2, name: project ? 'Portfolio' : service ? 'Services' : title.split(' | ')[0], item: `${SITE_URL}/${project ? 'portfolio' : service ? 'services' : route.name}` }, ...(project || service ? [{ '@type': 'ListItem', position: 3, name: project?.title || service.label, item: canonicalUrl }] : [])] })
     const structuredData = document.getElementById('structured-data') || document.head.appendChild(document.createElement('script'))
     structuredData.id = 'structured-data'
     structuredData.type = 'application/ld+json'

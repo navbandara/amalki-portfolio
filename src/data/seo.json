@@ -1,0 +1,14 @@
+{
+  "home": { "title": "Amalki Nayanathara | Graphic Designer & Digital Illustrator Sri Lanka", "description": "Amalki Nayanathara is a Sri Lankan graphic designer and digital illustrator creating expressive illustrations, posters and social media designs with thoughtful visual storytelling." },
+  "about": { "title": "About Amalki Nayanathara | Sri Lankan Graphic Designer", "description": "Meet Amalki Nayanathara, a graphic designer and digital illustrator based in Sri Lanka, creating expressive visuals through imagination, careful composition and attention to detail." },
+  "portfolio": { "title": "Graphic Design Portfolio Sri Lanka | Amalki Nayanathara", "description": "Explore Amalki Nayanathara's graphic design portfolio from Sri Lanka, featuring digital illustrations, character art, children's book artwork, poster designs and social media posts." },
+  "services": { "title": "Graphic Design Services Sri Lanka | Amalki Nayanathara", "description": "Explore graphic design services in Sri Lanka by Amalki Nayanathara, including digital illustration, character art, children's book illustration, poster design and social media post design." },
+  "contact": { "title": "Contact a Graphic Designer in Sri Lanka | Amalki Nayanathara", "description": "Contact Amalki Nayanathara to discuss graphic design, digital illustration, poster design or social media post design for your next creative project in Sri Lanka." },
+  "service": {
+    "illustrations": { "title": "Digital Illustrator Sri Lanka | Amalki Nayanathara", "description": "Explore digital illustration services by Amalki Nayanathara, a Sri Lankan digital illustrator creating expressive compositions, atmospheric scenes and meaningful visual stories." },
+    "character-illustrations": { "title": "Character Illustrator Sri Lanka | Amalki Nayanathara", "description": "Discover character illustration services by Amalki Nayanathara, creating distinctive characters with personality, expressive detail and a strong visual identity." },
+    "childrens-book-illustrations": { "title": "Children's Book Illustrator Sri Lanka | Amalki Nayanathara", "description": "Explore children's book illustration services by Amalki Nayanathara, bringing imaginative characters and story-led artwork to life for young readers." },
+    "poster-designs": { "title": "Poster Designers in Sri Lanka | Amalki Nayanathara", "description": "Explore poster design services by Amalki Nayanathara, combining bold typography, visual composition and purposeful communication for editorial, promotional and cultural posters." },
+    "social-media-post-design": { "title": "Social Media Post Designer Sri Lanka | Amalki Nayanathara", "description": "Explore social media post design services by Amalki Nayanathara, creating clear, engaging visuals for digital campaigns, promotions and brand communication." }
+  }
+}
